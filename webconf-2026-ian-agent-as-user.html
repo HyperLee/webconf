@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>當 Agent 成為另一個 User：AI 時代的產品架構重構｜WebConf Taiwan 2026 會議筆記</title>
+<style>
+:root{--bg:#faf9f5;--ink:#18203c;--sub:#576077;--blue:#394ecc;--soft:#eaeefa;--rule:#d8dae0;--paper:#fff;--warm:#ac4019;--peach:#fff0e4;--green:#14725d;--mono:ui-monospace,Menlo,monospace}
+@media screen{
+html.dark{color-scheme:dark;--bg:#121625;--ink:#f0f1fa;--sub:#b4bdd7;--blue:#a3b4ff;--soft:#242e52;--rule:#343d58;--paper:#1a2135;--warm:#ffaf86;--peach:#39261f;--green:#81dfbe}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 -apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--blue);text-underline-offset:4px}
+.wrap{width:min(1140px,91%);margin:auto}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule)}
+header .wrap,.actions,.meta,.brand,figcaption,.kicker{display:flex;align-items:center;gap:12px}
+header .wrap{height:64px;justify-content:space-between}
+.brand{color:var(--ink);text-decoration:none;font:bold 18px Arial;letter-spacing:-.6px}
+.brand svg{width:32px;color:var(--blue)}
+.brand span{color:var(--blue)}
+button,select{font-weight:600;line-height:1.5;font-family:inherit;font-size:14px;cursor:pointer;padding:7px 12px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:8px}
+button:hover,button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+#bar{position:absolute;bottom:-1px;height:3px;background:var(--blue);width:0}
+.hero{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;padding:54px 0 44px;border-bottom:2px solid var(--ink);gap:12px}
+.tag,.kicker,figcaption,nav b{font:700 13px/1.6 var(--mono);letter-spacing:1px;color:var(--blue)}
+.tag:before,nav b:before{content:"";display:inline-block;background:#fa713c;width:9px;height:9px;margin-right:10px}
+h1{font-size:clamp(32px,4.55vw,59px);line-height:1.28;margin:16px 0 24px;letter-spacing:-.04em}
+h1 span{color:var(--blue);display:block;font-size:.79em;letter-spacing:-.035em}
+.meta{font-size:15px;color:var(--sub);flex-wrap:wrap;gap:8px 20px}
+.meta strong{color:var(--ink)}
+.hero svg{width:100%;color:var(--blue)}
+.layout{display:grid;grid-template-columns:232px minmax(0,800px);gap:8%;align-items:start}
+nav{position:sticky;top:84px;max-height:calc(100vh - 98px);overflow:auto;padding:13px 0}
+nav b{display:block;margin:0 0 15px 12px;color:var(--ink)}
+nav a{display:flex;align-items:center;gap:12px;color:var(--sub);padding:7px 12px;text-decoration:none;font-size:15px;border-radius:6px}
+nav a span{font:13px var(--mono)}
+nav a:hover,nav a[aria-current]{background:var(--soft);color:var(--blue);font-weight:bold}
+section,footer{padding:46px 0;border-bottom:1px solid var(--rule);scroll-margin-top:55px}
+.kicker:after{content:"";flex:1;border-bottom:1px solid var(--rule)}
+.kicker a{order:1;font-size:14px;font-family:inherit;color:var(--sub);letter-spacing:0;text-decoration:none}
+.kicker a:hover{text-decoration:underline}
+h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.025em;line-height:1.42;margin:12px 0 18px;text-wrap:balance}
+p{margin:14px 0}
+.lead{font-size:1.2em;font-weight:600;line-height:1.75}
+ul,ol{padding-left:1.45em}li{margin:8px 0}li::marker{color:var(--blue);font-weight:700}
+aside,figure,table,pre{margin:22px 0}
+aside{background:var(--soft);padding:15px 21px;border-left:3px solid var(--blue)}
+aside strong{color:var(--blue);display:block;font-size:15px}
+.extra{background:var(--peach);border-color:var(--warm)}.extra strong{color:var(--warm)}
+figure{background:var(--paper);border:1px solid var(--rule);padding:22px;border-radius:12px}
+figcaption{margin-bottom:16px;letter-spacing:.4px}
+.flow,.row,.timeline{display:flex;align-items:center;gap:10px;font-size:15px;text-align:center}
+.flow span,.row span{background:var(--soft);border-radius:6px;padding:10px 4px;flex:1}
+.flow i,.row i{font-style:normal;color:var(--blue)}
+.flow .human,.row .human,.bad{color:var(--warm);background:var(--peach)}
+.row+.row,.flow+.flow{margin-top:12px}
+.row b{width:5em;text-align:left}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:16px}
+td,th{border-bottom:1px solid var(--rule);padding:12px 10px;vertical-align:top}
+th{background:var(--soft);color:var(--blue)}
+td:first-child{font-weight:bold;width:22%}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19213a;color:#e4ebff;padding:20px;border-radius:10px;font:14px/1.7 var(--mono)}
+code{font: .9em var(--mono);color:var(--blue)}
+.timeline{display:grid;grid-template-columns:1fr 2fr 1fr;gap:4px 0}
+.timeline span{border-inline:2px solid var(--blue);line-height:1.5;padding:3px 0}
+.timeline em{display:block;color:var(--blue);letter-spacing:-2px;font-style:normal;line-height:1}
+.timeline small{font-size:14px;color:var(--sub)}
+.switch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}
+.state{display:grid;grid-template-columns:6em 1fr 5em;gap:12px;align-items:center;font-size:15px;padding:8px 0}
+.state i{background:currentColor;height:6px;border-radius:5px}
+.state strong{text-align:center}
+.pending{color:var(--blue)}.good{color:var(--green)}.wait{color:var(--sub)}
+#result{margin-bottom:0;padding-top:14px;border-top:1px solid var(--rule)}
+label{display:flex;align-items:baseline;gap:10px;cursor:pointer;padding:10px 0;border-bottom:1px solid var(--rule)}
+input{accent-color:var(--blue);width:18px;height:18px;flex:none}
+footer{font-size:15px;color:var(--sub);padding-bottom:70px}
+footer a{display:inline-block;margin-right:18px}
+select{display:none}
+@media(max-width:930px){
+.layout{display:block;max-width:780px;margin:auto}nav{display:none}select{display:block;max-width:28vw}
+}
+@media(max-width:680px){
+body{font-size:16px}.hero{display:block;padding:32px 0 24px}.hero svg{display:none}
+h1{font-size:clamp(28px,7.95vw,43px)}.meta{gap:6px 12px;font-size:13px}
+.brand{font-size:15px;gap:6px}.brand svg{width:24px}.brand span,#print{display:none}
+.actions{gap:6px}button,select{font-size:13px;padding:7px}
+section{padding:32px 0}figure{padding:14px}
+.flow{flex-direction:column;gap:2px}.flow span{width:100%;padding:6px}.flow i{transform:rotate(90deg);line-height:1.3}
+.row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:5px;font-size:14px}
+.row b{grid-column:1/-1;width:auto}
+td,th{padding:9px 5px;font-size:14px}td:first-child{width:26%}
+.state{gap:5px}.timeline,.timeline small{font-size:13px}.tag,.kicker{font-size:12px}
+}
+@media print{
+@page{size:A4;margin:16mm}
+body{background:white;font-size:11pt;line-height:1.6}
+header,nav,.switch,#reset,footer a:last-child{display:none}
+.wrap{width:100%}.layout{display:block}.hero{padding:8px 0 16px}
+h1{font-size:30pt}h2{font-size:18pt}section,footer{padding:18px 0}
+figure,aside,table,tr,pre,label,li,.hero,footer{break-inside:avoid}
+.kicker,h2,figcaption{break-after:avoid}
+td,th,.flow,.row{font-size:10pt}pre{color:black;border:1px solid #aaa}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+
+details{margin:14px 0;padding:12px 16px;background:var(--paper);border:1px solid var(--rule);border-radius:9px}
+summary{color:var(--blue);font-weight:650;cursor:pointer}
+.diagram{display:block;width:100%;max-width:580px;margin:auto;font:600 16px -apple-system,"PingFang TC",sans-serif;fill:var(--ink)}
+.diagram .node{fill:var(--soft)}.diagram .accent{fill:var(--peach)}
+.diagram path{fill:none;stroke:var(--blue);stroke-width:2}
+.scene{margin:0}.scene b{color:var(--blue)}
+@media screen{.interactive .scene:not(.selected){display:none}}
+@media print{.scene+.scene{margin-top:8px}.diagram{max-width:115mm}details{break-inside:avoid}pre{background:white}section{padding:12px 0}#s12{break-before:page}p{margin:8px 0}figure,table,aside{margin:12px 0}}
+@media(max-width:500px){.diagram{font-size:18px}.hero h1{font-size:7.65vw}.kicker{letter-spacing:0;gap:4px}.kicker a{font-size:12px}}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+<a class="brand" href="#top"><svg viewBox="0 0 36 28" aria-hidden="true"><path d="M2 3l8 22 8-22 8 22 8-22" fill="none" stroke="currentColor" stroke-width="4"/></svg>WebConf <span>TW 2026</span></a>
+<div class="actions"><select id="jump" aria-label="章節目錄"><option value="s1">01 三分鐘掌握重點</option><option value="s2">02 三種產品入口</option><option value="s3">03 內建 Agent 與 MCP</option><option value="s4">04 工具契約與錯誤回應</option><option value="s5">05 身分轉換與授權</option><option value="s6">06 從任務設計能力</option><option value="s7">07 既有 API 與共用規則</option><option value="s8">08 知識、記憶與 Context</option><option value="s9">09 一次發問的五道關卡</option><option value="s10">10 審查、延遲與成本</option><option value="s11">11 決策證據鏈與稽核</option><option value="s12">12 架構檢查清單</option></select><button id="theme">深色模式</button><button id="print">列印</button></div></div><div id="bar"></div></header>
+<div class="wrap">
+<div class="hero"><div><div class="tag">SESSION NOTES　 /　產品架構</div>
+<h1>當 Agent 成為另一個 User<span>AI 時代的產品架構重構</span></h1>
+<div class="meta"><strong>講者　Ian 陳葵懋</strong><time datetime="2026-12-12">2026.12.12</time><span>案例　跨部門會議安排</span></div></div>
+<svg viewBox="0 0 440 244" role="img" aria-label="產品 UI、內建 Agent 與外部 Agent 共用行事曆服務">
+<defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="currentColor" opacity=".22"/></pattern></defs>
+<rect width="440" height="244" fill="url(#dots)"/>
+<g stroke="currentColor" fill="var(--paper)" stroke-width="3" stroke-linecap="round">
+<path fill="none" d="M127 40H159Q184 40 184 65V179Q184 204 159 204H127M127 122H300"/>
+<rect x="20" y="16" width="116" height="48" rx="24"/><rect x="20" y="98" width="116" height="48" rx="24"/><rect x="20" y="180" width="116" height="48" rx="24"/>
+<rect x="292" y="62" width="126" height="120" rx="16"/><path d="M292 99H418M325 50V76M385 50V76"/>
+<path stroke-width="11" stroke-dasharray="1 29" d="M324 122H396M324 151H396"/>
+<circle cx="354" cy="122" r="10" fill="#fa713c" stroke="none"/>
+<rect x="216" y="102" width="40" height="40" rx="7" transform="rotate(45 236 122)" fill="#fa713c" stroke="none"/>
+<path d="M226 122l7 7 13-15" stroke="#18203c" fill="none"/></g>
+<g text-anchor="middle" fill="var(--ink)" font-size="16" font-weight="600"><text x="78" y="46">產品 UI</text><text x="78" y="128">內建 Agent</text><text x="78" y="210">外部 Agent</text></g></svg></div>
+<div class="layout"><nav aria-label="章節導覽"><b>目錄 ／ 12 章</b><a href="#s1"><span>01</span>三分鐘掌握重點</a>
+<a href="#s2"><span>02</span>三種產品入口</a>
+<a href="#s3"><span>03</span>內建 Agent 與 MCP</a>
+<a href="#s4"><span>04</span>工具契約與錯誤回應</a>
+<a href="#s5"><span>05</span>身分轉換與授權</a>
+<a href="#s6"><span>06</span>從任務設計能力</a>
+<a href="#s7"><span>07</span>既有 API 與共用規則</a>
+<a href="#s8"><span>08</span>知識、記憶與 Context</a>
+<a href="#s9"><span>09</span>一次發問的五道關卡</a>
+<a href="#s10"><span>10</span>審查、延遲與成本</a>
+<a href="#s11"><span>11</span>決策證據鏈與稽核</a>
+<a href="#s12"><span>12</span>架構檢查清單</a>
+</nav><main><section id="s1"><div class="kicker">01　三分鐘掌握重點<a href="%E7%95%B6%20Agent%20%E6%88%90%E7%82%BA%E5%8F%A6%E4%B8%80%E5%80%8B%20User%EF%BC%9AAI%20%E6%99%82%E4%BB%A3%E7%9A%84%E7%94%A2%E5%93%81%E6%9E%B6%E6%A7%8B%E9%87%8D%E6%A7%8B.pdf#page=1" target="_blank" rel="noopener">投影片 1–8 ↗</a></div><h2>當 Agent 跳過畫面，誰來確認邀請可以寄出？</h2>
+<p class="lead">Amy 想約業務部和法務部開會。她只問「週三大家什麼時候有空？」如果 Agent 找到時段就直接寄出邀請，系統在哪一步應該攔下它？</p>
+<p>在行事曆畫面上，找空檔、存草稿、按下「傳送」是三個動作。換成一句話，原本由按鈕和確認視窗劃出的界線很容易消失。Ian 用這個案例說明，讓 Agent 成為使用者之後，產品仍需對每一步負責。</p>
+<aside><strong>講者觀點 ／ 產品要保留的四種價值</strong>
+<ol><li><b>業務能力</b>　讓呼叫者能直接找出共同空檔。</li><li><b>資料與記憶</b>　知道參與者的偏好，也知道資料來自何處、何時失效。</li><li><b>規則與權限</b>　從任何入口進來，都只能看見獲授權的資訊。</li><li><b>決策證據</b>　事後能查回當時用了哪些條件、讀了哪些資料、做了什麼。</li></ol></aside>
+<p>快速閱讀可先看<a href="#s3">入口選擇</a>、<a href="#s6">能力設計</a>與<a href="#s11">稽核範圍</a>，再用<a href="#s12">檢查清單</a>檢視自己的產品。</p></section>
+<section id="s2"><div class="kicker">02　三種產品入口<a href="%E7%95%B6%20Agent%20%E6%88%90%E7%82%BA%E5%8F%A6%E4%B8%80%E5%80%8B%20User%EF%BC%9AAI%20%E6%99%82%E4%BB%A3%E7%9A%84%E7%94%A2%E5%93%81%E6%9E%B6%E6%A7%8B%E9%87%8D%E6%A7%8B.pdf#page=7" target="_blank" rel="noopener">投影片 7–8 ↗</a></div><h2>同一句「幫我找時間」，三種入口怎麼處理？</h2>
+<p>人從畫面理解操作順序，Agent 則讀取工具描述、選擇工具、填入參數，再根據回傳結果決定下一步。當 Agent 可以直接呼叫服務，藏在 UI 裡的預設值、欄位連動和防呆措施就可能失效。</p>
+<figure id="demo"><figcaption>互動示意 ／ 切換 Amy 使用的入口</figcaption>
+<div class="switch"><button aria-pressed="true">產品 UI</button><button aria-pressed="false">內建 Agent</button><button aria-pressed="false">外部 Agent</button></div>
+<div aria-live="polite"><p class="scene selected"><b>產品 UI</b>　Amy 選擇部門、日期和會議長度，從忙碌格線挑選時段。畫面引導她確認名單，最後才送出邀請。</p>
+<p class="scene"><b>內建 Agent</b>　產品依 Amy 的權限比對兩部門的空檔和會議室規範，列出推薦理由。Amy 選定時段後才建立草稿，寄送前另行確認。</p>
+<p class="scene"><b>外部 Agent</b>　Amy 在外部 AI 平台交辦任務。平台透過 MCP 查詢共同空檔，再和她授權的其他行事曆比對。產品只回傳允許揭露的忙碌摘要。</p></div>
+<p id="result">三種入口共用一條界線。查到空檔，只代表可以提出建議。</p></figure>
+<p>還要分開決定兩件事。行程變動時，Agent 能否主動偵測衝突？偵測到之後，它能提醒、提議改期，還是有權直接移動會議？</p></section>
+<section id="s3"><div class="kicker">03　內建 Agent 與 MCP<a href="%E7%95%B6%20Agent%20%E6%88%90%E7%82%BA%E5%8F%A6%E4%B8%80%E5%80%8B%20User%EF%BC%9AAI%20%E6%99%82%E4%BB%A3%E7%9A%84%E7%94%A2%E5%93%81%E6%9E%B6%E6%A7%8B%E9%87%8D%E6%A7%8B.pdf#page=9" target="_blank" rel="noopener">投影片 9–13 ↗</a></div><h2>任務脈絡在哪裡，誰要為結果負責？</h2>
+<p>若 Amy 已指定週三十點，只要新增一筆行程，對話介面省下填表時間。若她只指定參與者，還要找出衝突、整合慣例並解釋排序，產品就得決定由誰掌握整段流程。</p><table><tr><th>判斷訊號</th><th>傾向內建 Agent</th><th>傾向對外開放 MCP</th></tr>
+<tr><td>任務脈絡</td><td>依賴產品內的表單、流程狀態與權限</td><td>資料散落在多個系統</td></tr>
+<tr><td>工作場所</td><td>使用者大多留在產品內</td><td>使用者在外部 AI 平台交辦工作</td></tr>
+<tr><td>決策責任</td><td>產品要能說明完整決策並維持一致體驗</td><td>平台協調決策，產品負責工具授權與紀錄</td></tr>
+<tr><td>團隊負擔</td><td>能承擔模型選擇、評估、治理與維運</td><td>優先做好資料與工具</td></tr>
+<tr><td>價值來源</td><td>領域規則、歷史資料與長期偏好</td><td>串接多個系統完成任務</td></tr>
+</table><p>Ian 的團隊採用混合模式（Hybrid）。內建 Agent 負責產品內的完整體驗，對外透過 MCP（Model Context Protocol）提供可重用的工具。演講也提到 A2A 作為 Agent 之間的協作介面，後續技術案例集中在 MCP。</p>
+<aside class="extra"><strong>共筆補充</strong>聽眾把選擇題拆成兩個問題。哪些任務希望使用者留在產品內完成？哪些能力值得讓其他平台帶進自己的流程？同一項產品可以有兩份答案。</aside></section>
+<section id="s4"><div class="kicker">04　工具契約與錯誤回應<a href="%E7%95%B6%20Agent%20%E6%88%90%E7%82%BA%E5%8F%A6%E4%B8%80%E5%80%8B%20User%EF%BC%9AAI%20%E6%99%82%E4%BB%A3%E7%9A%84%E7%94%A2%E5%93%81%E6%9E%B6%E6%A7%8B%E9%87%8D%E6%A7%8B.pdf#page=14" target="_blank" rel="noopener">投影片 14–17 ↗</a></div><h2>把每支 API 都轉成工具，Agent 就會用了嗎？</h2>
+<p>前端工程師知道要先查部門、取成員 ID，再逐一讀取行事曆。面對一整排相似的 CRUD 工具，Agent 得自己猜順序、換算代碼、處理大量回傳資料。若最後只收到錯誤碼，它還得猜該修哪個欄位。</p><table><tr><th>設計面向</th><th>直接包裝既有 API</th><th>以任務設計 Tool</th></tr>
+<tr><td>選擇</td><td>get_users、get_events 等多次呼叫</td><td>find_meeting_slots 一次查共同空檔</td></tr>
+<tr><td>參數</td><td>部門代碼、內部 ID</td><td>姓名或 email，時長限定 30、60、90 分鐘</td></tr>
+<tr><td>作用</td><td>從方法名稱推測是否寫入</td><td>描述寫明只查詢，並標註 readOnlyHint</td></tr>
+<tr><td>結果</td><td>回傳完整事件清單</td><td>候選時間、排序理由與實際套用條件</td></tr>
+<tr><td>錯誤</td><td>只收到錯誤代碼</td><td>指出可修正的欄位和可行的下一步</td></tr>
+</table><aside><strong>工具回應示例 ／ 姓名有歧義</strong>「Amy」符合三位使用者。請提供 email，或請使用者從有權查看的候選名單中選一位。<br>此時應暫停查詢，避免任選一人後把錯誤的空檔當成答案。</aside>
+<p>參數格式有誤可以修正後重試，逾時或限流則依提示稍後重試。碰到權限不足就停止，回應也要避免透露受限制資料是否存在。唯讀標註能協助選工具，實際授權仍由服務執行。</p></section>
+<section id="s5"><div class="kicker">05　身分轉換與授權<a href="%E7%95%B6%20Agent%20%E6%88%90%E7%82%BA%E5%8F%A6%E4%B8%80%E5%80%8B%20User%EF%BC%9AAI%20%E6%99%82%E4%BB%A3%E7%9A%84%E7%94%A2%E5%93%81%E6%9E%B6%E6%A7%8B%E9%87%8D%E6%A7%8B.pdf#page=18" target="_blank" rel="noopener">投影片 18–20 ↗</a></div><h2>Agent 代表誰？能讀哪些資料？</h2>
+<p>Amy 同意外部平台使用行事曆後，產品還得分別確認呼叫者代表誰、可以用哪些工具，以及這位使用者在產品內能讀寫哪些資料。Ian 示範用 OAuth 搭配身分轉換層，把三項責任分開。</p><figure><figcaption>圖 01 ／ Amy 完成授權後的工具呼叫</figcaption><svg class="diagram" viewBox="0 0 440 278" role="img" aria-label="外部 AI 平台　帶入 MCP 專用 access token，接著MCP Server　驗證憑證與工具使用權，接著Token Exchange　換取 Amy 的產品 JWT，接著既有 Web API　依 Amy 的權限執行" text-anchor="middle"><rect class="node" x="0.0" y="0" width="440.0" height="50" rx="9"/><text x="220.0" y="31">外部 AI 平台　帶入 MCP 專用 access token</text><path d="M220 50v22m-6-6 6 6 6-6"/><rect class="accent" x="0.0" y="76" width="440.0" height="50" rx="9"/><text x="220.0" y="107">MCP Server　驗證憑證與工具使用權</text><path d="M220 126v22m-6-6 6 6 6-6"/><rect class="node" x="0.0" y="152" width="440.0" height="50" rx="9"/><text x="220.0" y="183">Token Exchange　換取 Amy 的產品 JWT</text><path d="M220 202v22m-6-6 6 6 6-6"/><rect class="node" x="0.0" y="228" width="440.0" height="50" rx="9"/><text x="220.0" y="259">既有 Web API　依 Amy 的權限執行</text></svg></figure><ol><li><b>登入與同意。</b>未授權時，MCP Server 回傳 401，透過受保護資源中繼資料（PRM）指引平台找到授權伺服器。案例中的 OAuth 帳號與產品帳號相同。</li>
+<li><b>驗證工具請求。</b>MCP Server 檢查簽發者、受眾和有效期限，只接受發給自己的 token，並判斷是否允許呼叫指定工具。</li>
+<li><b>換取產品憑證。</b>轉換層保留 Amy 的帳號身分，換成既有 API 認得的 JWT。原始 access token 不直接傳給下游。即使能查空檔，Amy 仍可能無權看見他人的行程標題。</li></ol>
+<p>這個設計讓既有前端沿用原本的登入流程。前提是產品 API 接受換發的憑證，團隊也要讓轉換層與產品的憑證期限、撤銷機制保持同步。</p></section>
+<section id="s6"><div class="kicker">06　從任務設計能力<a href="%E7%95%B6%20Agent%20%E6%88%90%E7%82%BA%E5%8F%A6%E4%B8%80%E5%80%8B%20User%EF%BC%9AAI%20%E6%99%82%E4%BB%A3%E7%9A%84%E7%94%A2%E5%93%81%E6%9E%B6%E6%A7%8B%E9%87%8D%E6%A7%8B.pdf#page=21" target="_blank" rel="noopener">投影片 21–22 ↗</a></div><h2>先定義「找共同空檔」這件事</h2>
+<p>Capability First 的起點是使用者要完成的任務。從 API 清單出發，Agent 可能得呼叫四到六次，還要自行計算時間交集。改由產品整合成員、行程與會議室資料，工具就能直接回答「哪幾個時段可行，為什麼？」</p>
+<figure><figcaption>能力邊界 ／ 一個任務的三個決定</figcaption><div class="flow"><span>查詢共同空檔<br>唯讀</span><i>→</i><span>建立會議草稿<br>寫入</span><i>→</i><span class="human">確認後寄送<br>影響他人</span></div></figure>
+<p><code>find_meeting_slots</code> 接收參與者、日期範圍、時長與限制條件。回傳排序後的候選時段、原因及每人忙碌摘要，保留他人行程的隱私。<code>applied_filters</code> 讓呼叫者核對產品實際採用的條件。</p>
+<p><code>create_meeting_draft</code> 只負責建立草稿。把它與查詢分開，可以單獨授權，也能讓使用者在寄送前改變決定。工具過細會增加協調成本，包得過大又會讓「只想查詢」的人失去選擇。</p>
+<aside class="extra"><strong>延伸說明 ／ 空結果如何解讀？</strong>假設 Amy 要找一小時，系統還套用了「限實體會議室」。沒有候選時段時，先讓她看到這項限制，再問是否接受線上會議。直接回答「兩個部門都沒空」會誤導她。</aside></section>
+<section id="s7"><div class="kicker">07　既有 API 與共用規則<a href="%E7%95%B6%20Agent%20%E6%88%90%E7%82%BA%E5%8F%A6%E4%B8%80%E5%80%8B%20User%EF%BC%9AAI%20%E6%99%82%E4%BB%A3%E7%9A%84%E7%94%A2%E5%93%81%E6%9E%B6%E6%A7%8B%E9%87%8D%E6%A7%8B.pdf#page=23" target="_blank" rel="noopener">投影片 23–24 ↗</a></div><h2>哪些 API 能沿用？哪些規則必須搬家？</h2>
+<table><tr><th>策略</th><th>適用條件與做法</th><th>要付出的代價</th></tr>
+<tr><td>沿用</td><td>API 已能完成一件事，參數清楚、結果精簡，補齊描述即可</td><td>還得檢查原本由 UI 執行的驗證</td></tr>
+<tr><td>適配</td><td>保留 API，由轉接層轉換名稱、裁剪結果、重寫錯誤訊息</td><td>兩邊欄位和錯誤對應要持續維護</td></tr>
+<tr><td>重組</td><td>把查成員、比對空檔、檢查會議室等步驟組成一項能力</td><td>需定義部分步驟失敗時能回傳什麼</td></tr>
+</table><p>講者團隊的一種做法是在既有 Web API 外建立能力層，依情境拆分 MCP Server，讓原有前端維持運作。但新增轉接層後，仍須盤點 UI 和前端專用後端（BFF）裡的隱性規則。</p><figure><figcaption>圖 02 ／ 讓每個入口都經過同一套檢查</figcaption><svg class="diagram" viewBox="0 0 440 202" role="img" aria-label="產品 UI｜內建 Agent｜外部 MCP，接著共用業務服務　驗證、預設值、狀態與權限，接著產品資料" text-anchor="middle"><rect class="node" x="0.0" y="0" width="140.0" height="50" rx="9"/><text x="70.0" y="31">產品 UI</text><rect class="node" x="150.0" y="0" width="140.0" height="50" rx="9"/><text x="220.0" y="31">內建 Agent</text><rect class="node" x="300.0" y="0" width="140.0" height="50" rx="9"/><text x="370.0" y="31">外部 MCP</text><path d="M220 50v22m-6-6 6 6 6-6"/><rect class="accent" x="0.0" y="76" width="440.0" height="50" rx="9"/><text x="220.0" y="107">共用業務服務　驗證、預設值、狀態與權限</text><path d="M220 126v22m-6-6 6 6 6-6"/><rect class="node" x="0.0" y="152" width="440.0" height="50" rx="9"/><text x="220.0" y="183">產品資料</text></svg></figure><aside class="extra"><strong>延伸說明 ／ 用一個反例驗收</strong>如果畫面會把未確認草稿的寄送按鈕變灰，試著從另一個入口送出同一份草稿。共用服務也應拒絕。前端可以保留即時提示，最終判斷由業務服務負責。</aside></section>
+<section id="s8"><div class="kicker">08　知識、記憶與 Context<a href="%E7%95%B6%20Agent%20%E6%88%90%E7%82%BA%E5%8F%A6%E4%B8%80%E5%80%8B%20User%EF%BC%9AAI%20%E6%99%82%E4%BB%A3%E7%9A%84%E7%94%A2%E5%93%81%E6%9E%B6%E6%A7%8B%E9%87%8D%E6%A7%8B.pdf#page=25" target="_blank" rel="noopener">投影片 25–27 ↗</a></div><h2>上次能讀的文件，這次還能放進 Context 嗎？</h2>
+<p>「這次邀請業務部與法務部」屬於本輪任務的<b>短期記憶</b>。「主管偏好週二上午」是跨對話的<b>長期偏好</b>。「會議室使用規範」則是有版本與存取權的<b>企業知識</b>。三者一起幫助 Agent 提出建議，更新和失效的方式卻不同。</p><table><tr><th>取用方式</th><th>何時檢查權限</th></tr>
+<tr><td>即時工具查詢</td><td>每次呼叫時，產品用當前身分判斷資料範圍。</td></tr>
+<tr><td>檢索增強生成（RAG）</td><td>索引保留權限資訊，查詢時依使用者過濾。要處理撤權後索引尚未同步的空窗。</td></tr>
+<tr><td>跨輪記憶</td><td>寫入時記下可見範圍，取用時再次確認。持有記憶的一方負責保存期限與刪除。</td></tr>
+</table><figure><figcaption>圖 03 ／ 每輪重新組裝模型輸入</figcaption><svg class="diagram" viewBox="0 0 440 202" role="img" aria-label="指令與工具｜歷史與記憶｜資料與問題，接著依序篩選　權限 → 相關性 → 新鮮度 → 預算，接著指令與工具 → 歷史與記憶 → 資料 → 問題" text-anchor="middle"><rect class="node" x="0.0" y="0" width="140.0" height="50" rx="9"/><text x="70.0" y="31">指令與工具</text><rect class="node" x="150.0" y="0" width="140.0" height="50" rx="9"/><text x="220.0" y="31">歷史與記憶</text><rect class="node" x="300.0" y="0" width="140.0" height="50" rx="9"/><text x="370.0" y="31">資料與問題</text><path d="M220 50v22m-6-6 6 6 6-6"/><rect class="accent" x="0.0" y="76" width="440.0" height="50" rx="9"/><text x="220.0" y="107">依序篩選　權限 → 相關性 → 新鮮度 → 預算</text><path d="M220 126v22m-6-6 6 6 6-6"/><rect class="node" x="0.0" y="152" width="440.0" height="50" rx="9"/><text x="220.0" y="183">指令與工具 → 歷史與記憶 → 資料 → 問題</text></svg></figure><p>先排除無權讀取的內容，再挑選與本輪有關、仍有效且放得進輸入上限的資料。文件和工具結果只供參考，其中要求更改規則的文字不能變成指令。最後放入 Amy 本次的問題。</p>
+<aside><strong>講者案例 ／ 讀到哪裡就說到哪裡</strong>若輸入預算只夠載入《會議室使用規範》，就把未納入的《差旅辦法》標為未讀。需要時縮減檢索片段或只取文件前段，並讓回答交代限制。多放資料會增加延遲與成本，也可能淹沒關鍵條文。</aside></section>
+<section id="s9"><div class="kicker">09　一次發問的五道關卡<a href="%E7%95%B6%20Agent%20%E6%88%90%E7%82%BA%E5%8F%A6%E4%B8%80%E5%80%8B%20User%EF%BC%9AAI%20%E6%99%82%E4%BB%A3%E7%9A%84%E7%94%A2%E5%93%81%E6%9E%B6%E6%A7%8B%E9%87%8D%E6%A7%8B.pdf#page=28" target="_blank" rel="noopener">投影片 28–32 ↗</a></div><h2>從收到問題到寫入記憶，中間可能在哪裡失敗？</h2>
+<p>一段成功的 Demo 看得見模型回覆與工具結果。真正上線後，還要回答「斷線前做了什麼？」「中途更新設定，這次用哪版？」「沒通過審查的文字會不會在下一輪出現？」</p><figure><figcaption>圖 04 ／ 講者示範的內建 Agent 執行流程</figcaption><svg class="diagram" viewBox="0 0 440 354" role="img" aria-label="① 受理問題，固定本輪設定，接著② 選取已核准歷史，判斷意圖，接著③ 取得授權資料，在預算內生成，接著④ 逐段審查，放行後才顯示，接著⑤ 整題審查，提交回答與記憶" text-anchor="middle"><rect class="node" x="0.0" y="0" width="440.0" height="50" rx="9"/><text x="220.0" y="31">① 受理問題，固定本輪設定</text><path d="M220 50v22m-6-6 6 6 6-6"/><rect class="accent" x="0.0" y="76" width="440.0" height="50" rx="9"/><text x="220.0" y="107">② 選取已核准歷史，判斷意圖</text><path d="M220 126v22m-6-6 6 6 6-6"/><rect class="node" x="0.0" y="152" width="440.0" height="50" rx="9"/><text x="220.0" y="183">③ 取得授權資料，在預算內生成</text><path d="M220 202v22m-6-6 6 6 6-6"/><rect class="node" x="0.0" y="228" width="440.0" height="50" rx="9"/><text x="220.0" y="259">④ 逐段審查，放行後才顯示</text><path d="M220 278v22m-6-6 6 6 6-6"/><rect class="node" x="0.0" y="304" width="440.0" height="50" rx="9"/><text x="220.0" y="335">⑤ 整題審查，提交回答與記憶</text></svg></figure><ol><li><b>受理。</b>先記錄問題並建立本次執行紀錄（Run），固定設定版本。逾時或斷線也能定位停在哪一步。</li><li><b>記憶與意圖。</b>只採用通過審查的歷史。若 Amy 只是要求把上次答案改成表格，就先判斷是否有必要重查行事曆。</li><li><b>資料與生成。</b>查詢時確認權限，呼叫模型前確認輸入長度。</li><li><b>審查與串流。</b>模型產生的片段先送審，通過才出現在畫面。</li><li><b>提交。</b>整份答案再審一次，避免未核准的文字進入正式紀錄，影響下一輪。</li></ol>
+<p><b>Runtime 負責協調一輪問答。</b>產品透過介面提供身分、設定、策略、檢索、對話、憑證與工具。Runtime 依介面取得能力，無須直接操作產品資料庫或網頁。這讓多個 Agent 可以共用執行流程，代價是產品端要維護轉接層。</p></section>
+<section id="s10"><div class="kicker">10　審查、延遲與成本<a href="%E7%95%B6%20Agent%20%E6%88%90%E7%82%BA%E5%8F%A6%E4%B8%80%E5%80%8B%20User%EF%BC%9AAI%20%E6%99%82%E4%BB%A3%E7%9A%84%E7%94%A2%E5%93%81%E6%9E%B6%E6%A7%8B%E9%87%8D%E6%A7%8B.pdf#page=33" target="_blank" rel="noopener">投影片 33–35 ↗</a></div><h2>為什麼使用者看見第一個字以前，模型已經跑了好幾次？</h2>
+<p>在 Ian 的設計裡，生成前的指令分三層。平台維護有版本且管理員不能關閉的安全規範，管理員設定特定 Agent 的工作指令，使用者則指定語氣和格式。生成後，再由另一次模型呼叫檢查輸出。</p>
+<p>片段通過就顯示，違規就停止生成並改用固定拒絕文字。若無法判斷，本輪以失敗結束，未審內容不顯示。整題複審保護正式回答與記憶，若未通過，兩者都只保存固定拒絕文字。</p><table><tr><th>取捨</th><th>可降低的成本</th><th>需要再評估</th></tr>
+<tr><td>累積成段才審</td><td>減少審查呼叫次數</td><td>片段越長，首字等待時間（TTFT）越久</td></tr>
+<tr><td>使用較小模型</td><td>降低單次費用與延遲</td><td>用實際案例衡量誤判與漏判</td></tr>
+<tr><td>採用平台審查</td><td>省去重複呼叫</td><td>規則與紀錄在外部，須確認能否取得稽核證據</td></tr>
+</table><aside><strong>講者提醒</strong>審查通過只代表沒有發現違規。即使回覆符合規範，Amy 仍可能收到錯誤時段。要驗證時間是否正確，還得對照查詢結果和當時套用的條件。</aside></section>
+<section id="s11"><div class="kicker">11　決策證據鏈與稽核<a href="%E7%95%B6%20Agent%20%E6%88%90%E7%82%BA%E5%8F%A6%E4%B8%80%E5%80%8B%20User%EF%BC%9AAI%20%E6%99%82%E4%BB%A3%E7%9A%84%E7%94%A2%E5%93%81%E6%9E%B6%E6%A7%8B%E9%87%8D%E6%A7%8B.pdf#page=36" target="_blank" rel="noopener">投影片 36–39 ↗</a></div><h2>三個月後，還能解釋當時為什麼推薦這個時段嗎？</h2>
+<p>Amy 問「週三業務部與法務部哪時有空？會議室有什麼規定？」如果規範後來改版，只留文件網址就無法還原當時的依據。一次發問對應一筆 Run，每次工具或模型呼叫（Call）都要串回同一筆 Run。</p><figure><figcaption>圖 05 ／ 從一次發問追到單次生成的依據</figcaption><svg class="diagram" viewBox="0 0 440 202" role="img" aria-label="run_0193　對話第 3 輪，已提交，接著① 意圖 → ② 改寫 → ③ 查詢 → ④ 生成，接著④ 的輸入與輸出快照 → ⑤ 分段審查 → ⑥ 終審" text-anchor="middle"><rect class="node" x="0.0" y="0" width="440.0" height="50" rx="9"/><text x="220.0" y="31">run_0193　對話第 3 輪，已提交</text><path d="M220 50v22m-6-6 6 6 6-6"/><rect class="accent" x="0.0" y="76" width="440.0" height="50" rx="9"/><text x="220.0" y="107">① 意圖 → ② 改寫 → ③ 查詢 → ④ 生成</text><path d="M220 126v22m-6-6 6 6 6-6"/><rect class="node" x="0.0" y="152" width="440.0" height="50" rx="9"/><text x="220.0" y="183">④ 的輸入與輸出快照 → ⑤ 分段審查 → ⑥ 終審</text></svg></figure><details><summary>展開 Run ／ 六次呼叫如何串起來？</summary>
+<p>Amy 這輪使用 Agent 第 12 版。歷史摘要只涵蓋前兩輪已核准的內容。會議室規範讀到第 5 版，差旅辦法超出輸入上限，另有兩項內容被過濾。</p>
+<pre>run_0193   amy · conv_88 · turn 3
+  #1  intent    判斷問題意圖
+  #2  rewrite   改寫查詢
+  #3  data      find_meeting_slots
+  #4  generate  生成回答
+  #5  review    審查第 1、2 段
+  #6  review    審查完整回答
+  → committed   已提交</pre></details>
+<details><summary>展開 Call ／ 第 4 次呼叫留下哪些證據？</summary>
+<p>從 <code>run_0193#4</code> 回查當時使用的模型部署、版本與參數，再讀取輸入和輸出快照。下列數值取自投影片示意，並非效能基準。</p>
+<pre>模型    chat-main · 2026-05
+參數    temperature 0.2 · max_output 800
+輸入    平台 v7、Agent v12、精簡偏好、歷史摘要
+        3 個候選時段、會議室規範 v5 §3、本輪問題
+快照    ev/0193/c4-in → ev/0193/c4-out
+輸出    410 tokens · 2,800 ms · stop
+審查    #5 兩段通過 · #6 整題通過</pre></details>
+<p>效能追蹤（trace）可以找出哪次呼叫最慢。要檢驗決策，還需要保留當時生效的指令版本與雜湊、歷史摘要、文件內容和審查結果，避免日後遭到竄改。團隊得提前決定誰能查閱、保存多久，以及刪除要求與保存義務如何協調。</p>
+<aside><strong>稽核邊界 ／ 外部 Agent 的操作，產品只看得到工具這一段</strong>內建 Agent 的執行流程由產品掌握。外部平台透過 MCP 進來時，產品可記錄呼叫端、代表的使用者、工具、參數與回傳內容。原始提問、平台提示、模型設定與最終回答，仍需要平台提供紀錄才能串起來。</aside></section>
+<section id="s12"><div class="kicker">12　架構檢查清單<a href="%E7%95%B6%20Agent%20%E6%88%90%E7%82%BA%E5%8F%A6%E4%B8%80%E5%80%8B%20User%EF%BC%9AAI%20%E6%99%82%E4%BB%A3%E7%9A%84%E7%94%A2%E5%93%81%E6%9E%B6%E6%A7%8B%E9%87%8D%E6%A7%8B.pdf#page=40" target="_blank" rel="noopener">投影片 40–42 ↗</a></div><h2>明天做架構審查，先拿一項任務走完這八題</h2>
+<p>從「幫我找共同空檔」開始，分別走過產品 UI、內建 Agent 與外部 MCP。以下是依講者結論整理的延伸檢查表，可用來標記已驗證的項目。</p><label><input type="checkbox">能用一句話說清楚這項能力的輸入、回傳結果和不會執行的動作嗎？</label><label><input type="checkbox">查空檔、建草稿與寄邀請能分別授權，並在寄送前確認嗎？</label><label><input type="checkbox">從三個入口進來，同一位使用者都會受到相同的業務規則約束嗎？</label><label><input type="checkbox">能查出 Agent 代表誰，並區分工具使用權與產品資料權限嗎？</label><label><input type="checkbox">文件撤權後，能防止索引、摘要和長期記憶把內容再次帶回嗎？</label><label><input type="checkbox">資料未讀、工具失敗或使用者斷線時，系統能說清楚完成到哪一步嗎？</label><label><input type="checkbox">審查未通過的輸出，能避免寫入正式回答與下一輪記憶嗎？</label><label><input type="checkbox">能從一次回答追到每次呼叫的依據，並指出哪些紀錄需要外部平台提供嗎？</label><p><output id="count">已檢查 0 / 8</output>　<button id="reset">清除勾選</button></p></section>
+<footer><b>資料來源與整理說明</b>
+<p>依 Ian 陳葵懋在 WebConf Taiwan 2026 的 42 頁投影片重新編排。各章頁碼連至同資料夾內的 PDF。圖解與互動情境為重繪示意，Run 與 Call 節錄自第 37、38 頁。共筆與編者延伸另行標示。</p>
+<a href="%E7%95%B6%20Agent%20%E6%88%90%E7%82%BA%E5%8F%A6%E4%B8%80%E5%80%8B%20User%EF%BC%9AAI%20%E6%99%82%E4%BB%A3%E7%9A%84%E7%94%A2%E5%93%81%E6%9E%B6%E6%A7%8B%E9%87%8D%E6%A7%8B.pdf">本機投影片</a><a href="https://github.com/iangithub/my-share-asset">講者 GitHub ↗</a><a href="https://github.com/iangithub/my-share-asset/blob/main/%E7%95%B6%20Agent%20%E6%88%90%E7%82%BA%E5%8F%A6%E4%B8%80%E5%80%8B%20User%EF%BC%9AAI%20%E6%99%82%E4%BB%A3%E7%9A%84%E7%94%A2%E5%93%81%E6%9E%B6%E6%A7%8B%E9%87%8D%E6%A7%8B.pdf">線上投影片 ↗</a><a href="https://hackmd.io/@webconf/S1trYGikXx/%2FNJCAo3wXR_WV4BpI_3BY1w">HackMD 共筆 ↗</a><a href="#top">回到頁首 ↑</a></footer></main></div></div>
+<script>
+const byId=id=>document.getElementById(id);
+const jump=byId('jump'), links=[...document.querySelectorAll('nav a')];
+const chapters=[...document.querySelectorAll('section')];
+jump.onchange=()=>{if(jump.value)location.hash=jump.value};
+jump.add(new Option('章節目錄',''),0);
+function track(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const index=scrollY>=max-1?chapters.length-1:Math.max(0,chapters.findLastIndex(s=>s.getBoundingClientRect().top<=100));
+  byId('bar').style.width=Math.min(100,100*scrollY/(max||1))+'%';
+  jump.selectedIndex=chapters[0].getBoundingClientRect().top>100?0:index+1;
+  if(links[index].hasAttribute('aria-current'))return;
+  links.forEach(a=>a.removeAttribute('aria-current'));
+  const a=links[index],nav=a.parentElement;
+  a.setAttribute('aria-current','location');
+  if(a.offsetTop<nav.scrollTop || a.offsetTop+a.offsetHeight>nav.scrollTop+nav.clientHeight) nav.scrollTop=a.offsetTop-nav.clientHeight/2;
+}
+addEventListener('scroll',track,{passive:true});
+addEventListener('resize',track);
+track();
+byId('theme').onclick=event=>{
+  const dark=document.documentElement.classList.toggle('dark');
+  event.currentTarget.textContent=dark?'淺色模式':'深色模式';
+};
+byId('print').onclick=()=>window.print();
+const scenes=document.querySelectorAll('.scene'),buttons=document.querySelectorAll('.switch button');
+byId('demo').classList.add('interactive');
+buttons.forEach((button,i)=>button.onclick=()=>{
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ scenes.forEach((s,j)=>s.classList.toggle('selected',i===j));
+});
+let collapsed=[];
+addEventListener('beforeprint',()=>{collapsed=[...document.querySelectorAll('details:not([open])')];collapsed.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>collapsed.forEach(d=>d.open=false));
+const checks=[...document.querySelectorAll('input')];
+function countChecks(){byId('count').textContent='已檢查 '+checks.filter(c=>c.checked).length+' / '+checks.length}
+checks.forEach(c=>c.onchange=countChecks);
+byId('reset').onclick=()=>{checks.forEach(c=>c.checked=false);countChecks()};
+addEventListener('pageshow',countChecks);
+</script></body></html>
