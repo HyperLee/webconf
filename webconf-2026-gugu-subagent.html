@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一個 AI 不夠，那就再來幾個：Subagent 的分工與協作｜古古 · WebConf Taiwan 2026</title>
+<style>
+:root{--bg:#faf9f5;--ink:#18203c;--sub:#576077;--blue:#394ecc;--soft:#eaeefa;--rule:#d8dae0;--paper:#fff;--warm:#ac4019;--peach:#fff0e4;--green:#14725d;--mono:ui-monospace,Menlo,monospace}
+@media screen{
+html.dark{color-scheme:dark;--bg:#121625;--ink:#f0f1fa;--sub:#b4bdd7;--blue:#a3b4ff;--soft:#242e52;--rule:#343d58;--paper:#1a2135;--warm:#ffaf86;--peach:#39261f;--green:#81dfbe}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 -apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--blue);text-underline-offset:4px}
+.wrap{width:min(1140px,91%);margin:auto}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule)}
+header .wrap,.actions,.meta,.brand,figcaption,.kicker{display:flex;align-items:center;gap:12px}
+header .wrap{height:64px;justify-content:space-between}
+.brand{color:var(--ink);text-decoration:none;font:bold 18px Arial;letter-spacing:-.6px}
+.brand svg{width:32px;color:var(--blue)}
+.brand span{color:var(--blue)}
+button,select{font-weight:600;line-height:1.5;font-family:inherit;font-size:14px;cursor:pointer;padding:7px 12px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:8px}
+button:hover,button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+#bar{position:absolute;bottom:-1px;height:3px;background:var(--blue);width:0}
+.hero{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;padding:54px 0 44px;border-bottom:2px solid var(--ink);gap:12px}
+.tag,.kicker,figcaption,nav b{font:700 13px/1.6 var(--mono);letter-spacing:1px;color:var(--blue)}
+.tag:before,nav b:before{content:"";display:inline-block;background:#fa713c;width:9px;height:9px;margin-right:10px}
+h1{font-size:clamp(32px,3.85vw,49px);line-height:1.28;margin:16px 0 24px;letter-spacing:-.04em}
+h1 span{color:var(--blue);display:block;font-size:.79em;letter-spacing:-.035em}
+.meta{font-size:15px;color:var(--sub);flex-wrap:wrap;gap:8px 20px}
+.meta strong{color:var(--ink)}
+.hero svg{width:100%;color:var(--blue)}
+.layout{display:grid;grid-template-columns:232px minmax(0,800px);gap:8%;align-items:start}
+nav{position:sticky;top:84px;max-height:calc(100vh - 98px);overflow:auto;padding:13px 0}
+nav b{display:block;margin:0 0 15px 12px;color:var(--ink)}
+nav a{display:flex;align-items:center;gap:12px;color:var(--sub);padding:7px 12px;text-decoration:none;font-size:15px;border-radius:6px}
+nav a span{font:13px var(--mono)}
+nav a:hover,nav a[aria-current]{background:var(--soft);color:var(--blue);font-weight:bold}
+section,footer{padding:46px 0;border-bottom:1px solid var(--rule);scroll-margin-top:55px}
+.kicker:after{content:"";flex:1;border-bottom:1px solid var(--rule)}
+.kicker a{order:1;font-size:14px;font-family:inherit;color:var(--sub);letter-spacing:0;text-decoration:none}
+.kicker a:hover{text-decoration:underline}
+h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.025em;line-height:1.42;margin:12px 0 18px;text-wrap:balance}
+p{margin:14px 0}
+.lead{font-size:1.2em;font-weight:600;line-height:1.75}
+ul,ol{padding-left:1.45em}li{margin:8px 0}li::marker{color:var(--blue);font-weight:700}
+aside,figure,table,pre{margin:22px 0}
+aside{background:var(--soft);padding:15px 21px;border-left:3px solid var(--blue)}
+aside strong{color:var(--blue);display:block;font-size:15px}
+.extra{background:var(--peach);border-color:var(--warm)}.extra strong{color:var(--warm)}
+figure{background:var(--paper);border:1px solid var(--rule);padding:22px;border-radius:12px}
+figcaption{margin-bottom:16px;letter-spacing:.4px}
+.flow,.row,.timeline{display:flex;align-items:center;gap:10px;font-size:15px;text-align:center}
+.flow span,.row span{background:var(--soft);border-radius:6px;padding:10px 4px;flex:1}
+.flow i,.row i{font-style:normal;color:var(--blue)}
+.flow .human,.row .human,.bad{color:var(--warm);background:var(--peach)}
+.row+.row,.flow+.flow{margin-top:12px}
+.row b{width:5em;text-align:left}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:16px}
+td,th{border-bottom:1px solid var(--rule);padding:12px 10px;vertical-align:top}
+th{background:var(--soft);color:var(--blue)}
+td:first-child{font-weight:bold;width:22%}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19213a;color:#e4ebff;padding:20px;border-radius:10px;font:14px/1.7 var(--mono)}
+code{font: .9em var(--mono);color:var(--blue)}
+.switch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}
+label{display:flex;align-items:baseline;gap:10px;cursor:pointer;padding:10px 0;border-bottom:1px solid var(--rule)}
+input{accent-color:var(--blue);width:18px;height:18px;flex:none}
+footer{font-size:15px;color:var(--sub);padding-bottom:70px}
+footer a{display:inline-block;margin-right:18px}
+select{display:none}
+@media(max-width:930px){
+.layout{display:block;max-width:780px;margin:auto}nav{display:none}select{display:block;max-width:28vw}
+}
+@media(max-width:680px){
+body{font-size:16px}.hero{display:block;padding:32px 0 24px}.hero svg{display:none}
+h1{font-size:clamp(28px,7.95vw,43px)}.meta{gap:6px 12px;font-size:13px}
+.brand{font-size:15px;gap:6px}.brand svg{width:24px}.brand span,#print{display:none}
+.actions{gap:6px}button,select{font-size:13px;padding:7px}
+section{padding:32px 0}figure{padding:14px}
+.flow{flex-direction:column;gap:2px}.flow span{width:100%;padding:6px}.flow i{transform:rotate(90deg);line-height:1.3}
+.row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:5px;font-size:14px}
+.row b{grid-column:1/-1;width:auto}
+td,th{padding:9px 5px;font-size:14px}td:first-child{width:26%}
+.tag,.kicker{font-size:12px}
+}
+@media print{
+@page{size:A4;margin:16mm}
+body{background:white;font-size:11pt;line-height:1.6}
+header,nav,.switch,#reset,button{display:none}
+.wrap{width:100%}.layout{display:block}.hero{padding:8px 0 16px}
+h1{font-size:30pt}h2{font-size:18pt}section,footer{padding:18px 0}
+figure,aside,table,tr,pre,label,li,.hero,footer{break-inside:avoid}
+.kicker,h2,figcaption{break-after:avoid}
+td,th,.flow,.row{font-size:10pt}pre{background:white;color:black;border:1px solid #aaa}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+
+h1{text-wrap:balance}
+h3{font-size:1.05em;margin:18px 0 5px}
+.panel p,figure pre{margin:8px 0}
+.panel b{color:var(--blue)}
+.lane{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap;align-items:center;font-size:14px}
+.lane b{width:5em}
+.lane span{padding:4px 9px;background:var(--peach);color:var(--warm);border-radius:4px}
+.lane em{font-style:normal;padding:4px 9px;background:var(--soft);border-radius:4px}
+small{color:var(--sub)}
+.prompt{position:relative}
+.prompt h3{padding-right:6em}
+.prompt button{position:absolute;right:0;top:0}
+.prompt pre{margin:12px 0 30px}
+@media screen and (max-width:680px){
+h1{font-size:clamp(24px,6.65vw,39px)}
+.lane b{width:100%}
+}
+@media print{
+.panel[hidden]{display:block}
+.panel+.panel{border-top:1px solid var(--rule);margin-top:10px;padding-top:10px}
+h3{break-after:avoid}
+.prompt{break-inside:avoid}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+<a class="brand" href="#top"><svg viewBox="0 0 36 28" aria-hidden="true"><path d="M2 3l8 22 8-22 8 22 8-22" fill="none" stroke="currentColor" stroke-width="4"/></svg>WebConf <span>TW 2026</span></a>
+<div class="actions"><select id="jump" aria-label="章節目錄"><option value="s1">01 三分鐘掌握重點</option><option value="s2">02 對話與上下文</option><option value="s3">03 單一代理的瓶頸</option><option value="s4">04 Subagent</option><option value="s5">05 的分工</option><option value="s6">06 代理之間的溝通</option><option value="s7">07 品質、時間與成本</option><option value="s8">08 三方辯論</option><option value="s9">09 程式碼審查</option><option value="s10">10 多代理研究系統</option><option value="s11">11 如何拆分任務</option><option value="s12">12 實用提示詞</option><option value="s13">13 實務檢查清單</option></select><button id="theme">深色模式</button><button id="print">列印</button></div></div><div id="bar"></div></header>
+<div class="wrap">
+<div class="hero"><div><div class="tag">SESSION NOTES　 /　AI 協作</div>
+<h1>一個 AI 不夠，那就再來幾個<span>Subagent 的分工與協作</span></h1>
+<div class="meta"><strong>講者　古古</strong><time datetime="2026-12-12T10:00:00+08:00">2026.12.12　10:00–10:45</time><span>F 棟</span></div>
+<div class="meta">古古的後端筆記 · Software Engineer</div></div>
+<svg viewBox="0 0 440 244" role="img" aria-label="主 Agent 將問題分派給正方、反方、折衷方，再彙整三份回報">
+<defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="currentColor" opacity=".23"/></pattern>
+<marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="currentColor"/></marker></defs>
+<rect width="440" height="244" fill="url(#dots)"/>
+<g stroke="currentColor" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M66 122C132 122 92 38 162 38"/><path d="M66 122H162"/><path d="M66 122C132 122 92 206 162 206"/>
+<path d="M274 38C342 38 299 122 365 122"/><path d="M274 122H365"/><path d="M274 206C342 206 299 122 365 122"/></g>
+<g fill="var(--paper)" stroke="currentColor" stroke-width="2.5">
+<rect x="166" y="14" width="108" height="48" rx="24"/><rect x="166" y="98" width="108" height="48" rx="24"/><rect x="166" y="182" width="108" height="48" rx="24"/>
+<rect x="370" y="90" width="52" height="64" rx="7"/><path d="M381 106h30m-30 14h30m-30 14h18"/></g>
+<circle cx="44" cy="122" r="25" fill="#fa713c"/><path d="M31 122h26m-10-10 10 10-10 10" stroke="#18203c" stroke-width="3" fill="none"/>
+<g fill="var(--ink)" text-anchor="middle" font-size="17" font-weight="bold"><text x="220" y="44">正方</text><text x="220" y="128">反方</text><text x="220" y="212">折衷方</text><text x="44" y="177">分派</text><text x="396" y="181">彙整</text></g></svg>
+</div>
+<div class="layout"><nav aria-label="章節導覽"><b>目錄 ／ 12 章</b>
+<a href="#s1"><span>01</span>三分鐘掌握重點</a>
+<a href="#s2"><span>02</span>對話與上下文</a>
+<a href="#s3"><span>03</span>單一代理的瓶頸</a>
+<a href="#s4"><span>04</span>Subagent</a>
+<a href="#s5"><span>05</span>的分工</a>
+<a href="#s6"><span>06</span>代理之間的溝通</a>
+<a href="#s7"><span>07</span>品質、時間與成本</a>
+<a href="#s8"><span>08</span>三方辯論</a>
+<a href="#s9"><span>09</span>程式碼審查</a>
+<a href="#s10"><span>10</span>多代理研究系統</a>
+<a href="#s11"><span>11</span>如何拆分任務</a>
+<a href="#s12"><span>12</span>實用提示詞</a>
+<a href="#s13"><span>13</span>實務檢查清單</a>
+</nav><main>
+<section id="s1">
+<div class="kicker">01 ／ 三分鐘掌握重點</div>
+<h2>工程師還需要刷 LeetCode 嗎？</h2>
+<p class="lead">古古把同一個問題交給三位 Subagent，分別替正方、反方和折衷方辯護。主 Agent 最後要做的事，是找出哪些條件會改變答案。</p>
+<p>換成開發工作，寫完程式的 Agent 也可以請另一位從頭審查。兩個示範都利用了 Subagent 的獨立上下文，讓它能從另一個角度檢查原本的想法。</p>
+<figure><figcaption>01 ／ 一次委派，三個決定</figcaption>
+<div class="flow"><span>主 Agent<br>說清楚問題</span><i>→</i><span class="human">Subagent<br>獨立調查或審查</span><i>→</i><span>主 Agent<br>核對證據、整合答案</span></div></figure>
+<aside><strong>這場分享最值得帶走的問題</strong>哪些細節只在執行時需要？哪些資訊一定得回到主對話，才能做出下一個決定？</aside>
+</section>
+<section id="s2">
+<div class="kicker">02 ／ 對話與上下文</div>
+<h2>第二次提問時，模型怎麼知道「它」指什麼？</h2>
+<p>先問「請用 C# 寫一個搜尋函式」，接著問「它找不到資料時會回傳什麼？」只看到第二句的模型，無法確定「它」是哪個函式，更不知道前一版程式怎麼寫。</p>
+<p>一次模型推論能使用的資訊稱為 <b>Context（上下文）</b>。模型推論本身是無狀態的，聊天工具會把先前的訊息、程式碼、工具結果或摘要帶入本次請求，讓模型接續工作。</p>
+<aside class="extra"><strong>延伸說明｜Token 與上下文視窗</strong>模型把文字切分成 Token。上下文視窗限制一次能容納的 Token 數量。即使還沒達到上限，先前的工具輸出也可能佔去大量篇幅。</aside>
+</section>
+<section id="s3">
+<div class="kicker">03 ／ 單一代理的瓶頸</div>
+<h2>真正要修的只有一行，為什麼對話愈來愈長？</h2>
+<p>假設需求是「修正搜尋結果，但保留既有回傳格式」。調查過程讀了十個檔案，跑了幾輪測試，又貼進整份錯誤紀錄。等到準備修改時，那句相容性要求已經埋在大量輸出之間。</p>
+<p>共筆整理出三種風險。前面的規範容易被忽略、推理品質可能下降、處理更多輸入也可能增加等待時間與費用。</p>
+<figure class="demo"><figcaption>02 ／ 教學示意 · 同一次錯誤調查</figcaption>
+<div class="panel" data-label="單一 Agent"><b>調查過程都留在主對話</b>
+<div class="lane"><b>主 Agent</b><em>需求</em><span>檔案內容</span><span>測試輸出</span><span>錯誤紀錄</span><em>定位原因</em></div>
+<p>下一步要修改程式時，主 Agent 仍可能收到前面整段調查紀錄。</p></div>
+<div class="panel" data-label="委派調查"><b>主對話保留需求與調查結果</b>
+<div class="lane"><b>主 Agent</b><em>需求</em><em>委派調查</em><em>原因與證據</em></div>
+<div class="lane"><b>Subagent</b><span>檔案內容</span><span>測試輸出</span><span>錯誤紀錄</span></div>
+<p>主 Agent 拿到重現方法、出錯位置與原因，便能對照原本的相容性要求進行修正。</p></div>
+<small>每個色塊代表一類資訊，長度不代表 Token 用量。</small></figure>
+</section>
+<section id="s4">
+<div class="kicker">04 ／ Subagent</div>
+<h2>Subagent 接手工作時，需要知道多少？</h2>
+<p>在古古示範的分工方式中，主 Agent 負責拆解問題、分派任務與整合結果。Subagent 在自己的上下文中執行任務，主對話不會自動收進它的每一步操作。</p>
+<p>這種隔離也有代價。若「保留回傳格式」只出現在主對話，負責調查的 Subagent 可能根本不知道有這項限制。</p>
+<aside class="extra"><strong>委派示例｜把限制和交付內容一起交代</strong>請調查搜尋不到資料時，回傳值為何從空陣列變成 null。只讀取程式與測試，保留現有 API 格式。請回報最小重現步驟、相關檔案位置，以及你還不能確定的部分。</aside>
+</section>
+<section id="s5">
+<div class="kicker">05 ／ 的分工</div>
+<h2>主 Agent 為什麼答不出調查細節？</h2>
+<p>如果回報只有「找到原因了」，主 Agent 就無法回答「哪一個測試證明了這件事？」此時可以要求補充證據，支援代理間傳訊的工具也能直接追問。</p>
+<figure><figcaption>03 ／ 延伸示例 · 一次有用的追問</figcaption>
+<p><b>主 Agent</b>　你如何確認是新版本改變了行為？</p>
+<p><b>Subagent</b>　我用同一個不存在的關鍵字測試。舊版回傳空陣列，新版回傳 null。差異出現在查無結果時的提前回傳分支。</p>
+<p><b>主 Agent</b>　請附上該分支的位置與測試指令，我會重跑一次。</p></figure>
+<aside><strong>共筆提醒｜何時需要完整紀錄？</strong>若主 Agent 每次都讀回 Subagent 的完整對話檔（例如 <code>transcript.jsonl</code>），大量中間資訊又會回到主對話。先索取與決策有關的片段，證據不足時再查原始紀錄。</aside>
+</section>
+<section id="s6">
+<div class="kicker">06 ／ 代理之間的溝通</div>
+<h2>多開幾個 Agent，真的比較划算嗎？</h2>
+<p>依共筆記錄，古古更重視正確性，願意多花時間換取一次獨立檢查。評估分工效果時，可以把品質、時間與成本分開看。</p>
+<table><thead><tr><th>觀察項目</th><th>可能的收益</th><th>要付出的代價</th></tr></thead><tbody>
+<tr><td>答案品質</td><td>不同立場容易揭露隱藏假設。</td><td>若大家依賴同一份錯誤資料，仍可能一起答錯。</td></tr>
+<tr><td>完成時間</td><td>互不相依的調查可以同時進行。</td><td>分派、等待最慢的一方和彙整都需要時間。</td></tr>
+<tr><td>Token 用量</td><td>主對話可以少帶入重複的調查細節。</td><td>每個子任務仍會使用 Token，還要計入重複提供的背景。</td></tr></tbody></table>
+<p>主對話變短，整體用量仍可能增加。比較時要把所有代理的消耗加總，並檢查最終結果是否通過同一組驗收條件。</p>
+</section>
+<section id="s7">
+<div class="kicker">07 ／ 品質、時間與成本</div>
+<h2>三方辯論如何改變刷題建議？</h2>
+<p>現場題目是「工程師還需要刷 LeetCode 嗎？」共筆記下正方、反方和折衷方的安排。讓每一方負責提出不同論據，有助於檢查 AI 是否只順著提問者的偏好回答。</p>
+<figure class="demo"><figcaption>04 ／ 辯論模擬 · 以下發言為教學示意</figcaption>
+<div class="panel" data-label="正方"><b>正方｜面試有演算法關卡，就值得練</b><p>限時面試要同時完成解題、說明複雜度和測試。反覆練習常見題型，能讓你有餘裕說清楚為什麼選這個資料結構。</p></div>
+<div class="panel" data-label="反方"><b>反方｜每晚刷題，會擠掉什麼？</b><p>假如目標職缺以專案實作為主，花兩晚練習追查慢查詢、撰寫測試和說明設計取捨，可能更貼近面試內容。</p></div>
+<div class="panel" data-label="折衷方"><b>折衷方｜先做一次模擬面試</b><p>如果卡在想不到解法，就練習辨識題型。如果能解題卻說不清取捨，就找人追問設計理由，練習口頭表達。</p></div>
+<div class="panel" data-label="主 Agent 彙整"><b>分歧點是面試形式與目前的弱項</b><p>先查目標職缺的考核方式，再用一場模擬面試定位弱項。有演算法關卡且常超時，就安排限時練習。以作品審查為主，就優先準備專案決策與測試證據。</p></div></figure>
+<p>共筆也提到採用奇數位角色的建議。這個例子裡，三個角色最有價值的地方，是讓讀者看見各自主張成立的條件。票數本身無法驗證結論。</p>
+</section>
+<section id="s8">
+<div class="kicker">08 ／ 三方辯論</div>
+<h2>開 PR 前，請另一位 Agent 找出反例</h2>
+<p>第二個示範由主 Agent 寫程式，再交給 Subagent 做 Code Review。審查者拿到需求和變更，可以獨立檢查實作有沒有漏掉情境。主 Agent 收到意見後，再逐項確認與修改。</p>
+<figure class="demo"><figcaption>05 ／ C# 教學示例 · 找不到資料時要回傳空陣列</figcaption>
+<div class="panel" data-label="1 撰寫"><b>主 Agent 提交初稿</b><pre>static string[]? Search(string[] items, string key)
+{
+    var hits = Array.FindAll(items, x => x == key);
+    return hits.Length == 0 ? null : hits;
+}</pre><p>用存在的關鍵字查詢時，結果看起來正確。</p></div>
+<div class="panel" data-label="2 審查"><b>Subagent 提出最小反例</b><pre>Search(new[] { "A" }, "B")</pre><p>預期得到空陣列，實際會得到 null。呼叫端若直接讀取結果的 Length，就會觸發例外。請檢查最後一行的三元運算式。</p></div>
+<div class="panel" data-label="3 修正"><b>主 Agent 核對後移除多餘的分支</b><pre>static string[] Search(string[] items, string key)
+{
+    return Array.FindAll(items, x => x == key);
+}</pre><p>沒有符合條件的元素時，Array.FindAll 已經會回傳空陣列。同步更新回傳型別的可空註記。</p></div>
+<div class="panel" data-label="4 驗證"><b>用反例建立回歸測試</b><pre>Assert.Empty(Search(new[] { "A" }, "B"));
+Assert.Empty(Search(Array.Empty&lt;string&gt;(), "A"));
+Assert.Equal(new[] { "A" }, Search(new[] { "A" }, "A"));</pre><p>以上為 xUnit 測試示意。先確認舊版會在查無結果時失敗，再用修正版重跑，並確認原本能找到的資料仍可取回。</p></div></figure>
+<aside><strong>審查完成的判準</strong>每項修改都能對應到需求與可重現的行為。若審查意見與既有規格衝突，應先釐清規格。</aside>
+</section>
+<section id="s9">
+<div class="kicker">09 ／ 程式碼審查</div>
+<h2>誰決定資料已經足夠，可以停止調查？</h2>
+<p>共筆用交響樂團的指揮家來比喻 Orchestrator。主 Agent 要安排各方負責的範圍，還得聽出缺口。若兩份報告都只引用同一個消息來源，就需要繼續查證。</p>
+<figure><figcaption>06 ／ 延伸閱讀 · Anthropic 的多代理研究流程</figcaption>
+<div class="flow"><span>主代理規劃<br>拆成研究子題</span><i>→</i><span>子代理並行<br>搜尋與篩選</span><i>→</i><span class="human">主代理評估<br>追查缺口或撰稿</span><i>→</i><span>引用代理<br>對照來源</span></div></figure>
+<p>在 <a href="https://www.anthropic.com/research/multi-agent-research-system">Anthropic 的研究系統</a> 中，主代理會讀取回報、判斷是否需要新一輪調查，最後再由專責代理配對報告中的主張與引用。這套做法適合能分成多條線索的研究題。</p>
+<aside class="extra"><strong>延伸思考｜怎麼知道可以收尾？</strong>假設要比較三套工具的離線功能，先約定每套都要有適用版本、可離線的操作與來源。缺一項就針對那一項補查，找不到證據就標為未確認。</aside>
+</section>
+<section id="s10">
+<div class="kicker">10 ／ 多代理研究系統</div>
+<h2>哪些工作可以同時做，哪些必須等？</h2>
+<p>延伸示例：團隊打算調整搜尋 API。先列出每一項工作開始前需要的資訊，就能看出哪些人可以同時動手。</p>
+<table><thead><tr><th>安排方式</th><th>工作內容</th><th>判斷依據</th></tr></thead><tbody>
+<tr><td>平行調查</td><td>一位盤點呼叫端，一位找現有測試。</td><td>讀取同一版本，兩邊都能獨立提出證據。</td></tr>
+<tr><td>先做決定</td><td>確認查無結果的回傳格式，再調整實作。</td><td>規格會影響程式和測試，先取得一致結論。</td></tr>
+<tr><td>交叉審查</td><td>完成修改後，另一位比對變更與原始需求。</td><td>審查需要實際差異，且應保有獨立判斷。</td></tr>
+<tr><td>直接完成</td><td>修正已知位置的一個錯字。</td><td>範圍明確，交代背景可能比修改更費時。</td></tr></tbody></table>
+</section>
+<section id="s11">
+<div class="kicker">11 ／ 如何拆分任務</div>
+<h2>怎麼寫出可以直接交辦的提示詞？</h2>
+<p>前兩則根據現場示範的意圖改寫，後兩則是延伸練習。使用前請依工具支援的代理功能，換成自己的問題、限制與驗收條件。</p><div class="prompt"><h3>01　三方辯論</h3><pre>工程師還需要刷 LeetCode 嗎？請開三個 Subagent，分別代表正方、反方與折衷方。各自提出理由與成立條件，再交換論點，回應最有力的反對意見。最後由主 Agent 依面試形式與準備時間整理建議，列出仍有爭議的地方。</pre></div>
+<div class="prompt"><h3>02　獨立 Code Review</h3><pre>請開一個 Subagent，依原始需求審查目前的程式差異，先不要修改檔案。請列出問題位置、最小重現步驟與預期結果。由主 Agent 驗證每項意見，修正已確認的問題，補上回歸測試並回報執行結果。</pre></div>
+<div class="prompt"><h3>03　平行調查</h3><pre>請針對搜尋 API 查無結果時的行為，分派兩個唯讀任務。一位盤點所有呼叫端對回傳值的假設，另一位整理測試與規格。各自附檔案位置和證據。主 Agent 彙整衝突與缺口，先不要修改程式。</pre></div>
+<div class="prompt"><h3>04　交叉驗證</h3><pre>請把「搜尋不到資料時一律回傳空陣列」交給兩個 Subagent 獨立驗證。第一位追蹤程式分支，第二位設計邊界案例並執行可用的測試。主 Agent 比對兩份結果，標明已驗證、互相矛盾及尚未驗證的部分。</pre></div>
+
+</section>
+<section id="s12">
+<div class="kicker">12 ／ 實用提示詞</div>
+<h2>下一次分派任務前，先檢查這六件事</h2>
+<p class="lead">值得委派的工作，能讓主對話少帶一批無關細節，或讓團隊多得到一份能檢驗的觀點。</p>
+<form id="check"><label><input type="checkbox">我能說明這次分工要解決的問題。</label>
+<label><input type="checkbox">每個子任務都有明確的範圍、必要背景與限制。</label>
+<label><input type="checkbox">我已找出相依的步驟，避免同時修改同一段程式。</label>
+<label><input type="checkbox">每位 Subagent 都知道要回報哪些證據與不確定性。</label>
+<label><input type="checkbox">我已決定何時停止調查，以及如何處理矛盾的回報。</label>
+<label><input type="checkbox">主 Agent 能用原始需求、測試或來源驗證結果。</label>
+<p><output></output>　<button type="reset">重新檢查</button></p></form>
+</section>
+<footer><b>資料來源與整理說明</b>
+<p>本文依 WebConf Taiwan 2026 官方議程與古古場次的 HackMD 共筆重新編排。現場案例為 LeetCode 辯論及程式碼審查。圖解、模擬發言、搜尋功能範例與檢查清單均為編者補充。互動內容在本機切換，不會呼叫 AI 服務。</p>
+<a href="https://webconf.tw/agenda?speaker=gugu">官方議程介紹 ↗</a>
+<a href="https://hackmd.io/@webconf/S1trYGikXx/%2FW1xDaGM6SiOI2cbUkdJTlQ">HackMD 共筆 ↗</a>
+<a href="https://kucw.io/">古古的後端筆記 ↗</a>
+<a href="https://www.anthropic.com/research/multi-agent-research-system">Anthropic 多代理研究系統 ↗</a>
+</footer></main></div></div>
+<script>
+const byId=id=>document.getElementById(id);
+const jump=byId('jump'), links=[...document.querySelectorAll('nav a')];
+const chapters=[...document.querySelectorAll('section')];
+jump.onchange=()=>{if(jump.value)location.hash=jump.value};
+jump.add(new Option('章節目錄',''),0);
+function track(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const index=scrollY>=max-1?chapters.length-1:Math.max(0,chapters.findLastIndex(s=>s.getBoundingClientRect().top<=100));
+  byId('bar').style.width=Math.min(100,100*scrollY/(max||1))+'%';
+  jump.selectedIndex=chapters[0].getBoundingClientRect().top>100?0:index+1;
+  if(links[index].hasAttribute('aria-current'))return;
+  links.forEach(a=>a.removeAttribute('aria-current'));
+  const a=links[index],nav=a.parentElement;
+  a.setAttribute('aria-current','location');
+  if(a.offsetTop<nav.scrollTop || a.offsetTop+a.offsetHeight>nav.scrollTop+nav.clientHeight) nav.scrollTop=a.offsetTop-nav.clientHeight/2;
+}
+addEventListener('scroll',track,{passive:true});
+addEventListener('resize',track);
+track();
+byId('theme').onclick=event=>{
+  const dark=document.documentElement.classList.toggle('dark');
+  event.currentTarget.textContent=dark?'淺色模式':'深色模式';
+};
+byId('print').onclick=()=>window.print();
+
+document.querySelectorAll('.demo').forEach(figure=>{
+  const panels=[...figure.querySelectorAll('.panel')];
+  const controls=document.createElement('div');
+  controls.className='switch';
+  panels[0].before(controls);
+  function show(index){
+    panels.forEach((panel,i)=>{
+      panel.hidden=i!==index;
+      controls.children[i].setAttribute('aria-pressed',String(i===index));
+    });
+    track();
+  }
+  panels.forEach((panel,i)=>{
+    const button=document.createElement('button');
+    button.textContent=panel.dataset.label;
+    button.onclick=()=>show(i);
+    controls.append(button);
+  });
+  show(0);
+});
+document.querySelectorAll('.prompt').forEach(prompt=>{
+  const button=document.createElement('button');
+  const pre=prompt.querySelector('pre');
+  button.textContent='複製';
+  button.setAttribute('aria-live','polite');
+  prompt.append(button);
+  button.onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(pre.textContent);
+      button.textContent='已複製';
+    }catch{
+      const range=document.createRange();
+      range.selectNodeContents(pre);
+      getSelection().removeAllRanges();
+      getSelection().addRange(range);
+      button.textContent='請手動複製';
+    }
+    setTimeout(()=>button.textContent='複製',2200);
+  };
+});
+const check=byId('check');
+function count(){
+  check.querySelector('output').textContent='已確認 '+check.querySelectorAll(':checked').length+' / '+check.querySelectorAll('input').length+' 項';
+}
+check.onchange=count;
+check.onreset=()=>requestAnimationFrame(count);
+count();
+track();
+</script>
+</body>
+</html>
