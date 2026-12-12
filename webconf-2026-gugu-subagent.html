@@ -123,7 +123,7 @@ h3{break-after:avoid}
 <body id="top">
 <header><div class="wrap">
 <a class="brand" href="#top"><svg viewBox="0 0 36 28" aria-hidden="true"><path d="M2 3l8 22 8-22 8 22 8-22" fill="none" stroke="currentColor" stroke-width="4"/></svg>WebConf <span>TW 2026</span></a>
-<div class="actions"><select id="jump" aria-label="章節目錄"><option value="s1">01 三分鐘掌握重點</option><option value="s2">02 對話與上下文</option><option value="s3">03 單一代理的瓶頸</option><option value="s4">04 Subagent</option><option value="s5">05 的分工</option><option value="s6">06 代理之間的溝通</option><option value="s7">07 品質、時間與成本</option><option value="s8">08 三方辯論</option><option value="s9">09 程式碼審查</option><option value="s10">10 多代理研究系統</option><option value="s11">11 如何拆分任務</option><option value="s12">12 實用提示詞</option><option value="s13">13 實務檢查清單</option></select><button id="theme">深色模式</button><button id="print">列印</button></div></div><div id="bar"></div></header>
+<div class="actions"><select id="jump" aria-label="章節目錄"><option value="s1">01 三分鐘掌握重點</option><option value="s2">02 對話與上下文</option><option value="s3">03 單一代理的瓶頸</option><option value="s4">04 Subagent 的分工</option><option value="s5">05 代理之間的溝通</option><option value="s6">06 品質、時間與成本</option><option value="s7">07 三方辯論</option><option value="s8">08 程式碼審查</option><option value="s9">09 多代理研究系統</option><option value="s10">10 如何拆分任務</option><option value="s11">11 實用提示詞</option><option value="s12">12 實務檢查清單</option></select><button id="theme">深色模式</button><button id="print">列印</button></div></div><div id="bar"></div></header>
 <div class="wrap">
 <div class="hero"><div><div class="tag">SESSION NOTES　 /　AI 協作</div>
 <h1>一個 AI 不夠，那就再來幾個<span>Subagent 的分工與協作</span></h1>
@@ -146,16 +146,15 @@ h3{break-after:avoid}
 <a href="#s1"><span>01</span>三分鐘掌握重點</a>
 <a href="#s2"><span>02</span>對話與上下文</a>
 <a href="#s3"><span>03</span>單一代理的瓶頸</a>
-<a href="#s4"><span>04</span>Subagent</a>
-<a href="#s5"><span>05</span>的分工</a>
-<a href="#s6"><span>06</span>代理之間的溝通</a>
-<a href="#s7"><span>07</span>品質、時間與成本</a>
-<a href="#s8"><span>08</span>三方辯論</a>
-<a href="#s9"><span>09</span>程式碼審查</a>
-<a href="#s10"><span>10</span>多代理研究系統</a>
-<a href="#s11"><span>11</span>如何拆分任務</a>
-<a href="#s12"><span>12</span>實用提示詞</a>
-<a href="#s13"><span>13</span>實務檢查清單</a>
+<a href="#s4"><span>04</span>Subagent 的分工</a>
+<a href="#s5"><span>05</span>代理之間的溝通</a>
+<a href="#s6"><span>06</span>品質、時間與成本</a>
+<a href="#s7"><span>07</span>三方辯論</a>
+<a href="#s8"><span>08</span>程式碼審查</a>
+<a href="#s9"><span>09</span>多代理研究系統</a>
+<a href="#s10"><span>10</span>如何拆分任務</a>
+<a href="#s11"><span>11</span>實用提示詞</a>
+<a href="#s12"><span>12</span>實務檢查清單</a>
 </nav><main>
 <section id="s1">
 <div class="kicker">01 ／ 三分鐘掌握重點</div>
@@ -189,14 +188,14 @@ h3{break-after:avoid}
 <small>每個色塊代表一類資訊，長度不代表 Token 用量。</small></figure>
 </section>
 <section id="s4">
-<div class="kicker">04 ／ Subagent</div>
+<div class="kicker">04 ／ Subagent 的分工</div>
 <h2>Subagent 接手工作時，需要知道多少？</h2>
 <p>在古古示範的分工方式中，主 Agent 負責拆解問題、分派任務與整合結果。Subagent 在自己的上下文中執行任務，主對話不會自動收進它的每一步操作。</p>
 <p>這種隔離也有代價。若「保留回傳格式」只出現在主對話，負責調查的 Subagent 可能根本不知道有這項限制。</p>
 <aside class="extra"><strong>委派示例｜把限制和交付內容一起交代</strong>請調查搜尋不到資料時，回傳值為何從空陣列變成 null。只讀取程式與測試，保留現有 API 格式。請回報最小重現步驟、相關檔案位置，以及你還不能確定的部分。</aside>
 </section>
 <section id="s5">
-<div class="kicker">05 ／ 的分工</div>
+<div class="kicker">05 ／ 代理之間的溝通</div>
 <h2>主 Agent 為什麼答不出調查細節？</h2>
 <p>如果回報只有「找到原因了」，主 Agent 就無法回答「哪一個測試證明了這件事？」此時可以要求補充證據，支援代理間傳訊的工具也能直接追問。</p>
 <figure><figcaption>03 ／ 延伸示例 · 一次有用的追問</figcaption>
@@ -206,7 +205,7 @@ h3{break-after:avoid}
 <aside><strong>共筆提醒｜何時需要完整紀錄？</strong>若主 Agent 每次都讀回 Subagent 的完整對話檔（例如 <code>transcript.jsonl</code>），大量中間資訊又會回到主對話。先索取與決策有關的片段，證據不足時再查原始紀錄。</aside>
 </section>
 <section id="s6">
-<div class="kicker">06 ／ 代理之間的溝通</div>
+<div class="kicker">06 ／ 品質、時間與成本</div>
 <h2>多開幾個 Agent，真的比較划算嗎？</h2>
 <p>依共筆記錄，古古更重視正確性，願意多花時間換取一次獨立檢查。評估分工效果時，可以把品質、時間與成本分開看。</p>
 <table><thead><tr><th>觀察項目</th><th>可能的收益</th><th>要付出的代價</th></tr></thead><tbody>
@@ -216,7 +215,7 @@ h3{break-after:avoid}
 <p>主對話變短，整體用量仍可能增加。比較時要把所有代理的消耗加總，並檢查最終結果是否通過同一組驗收條件。</p>
 </section>
 <section id="s7">
-<div class="kicker">07 ／ 品質、時間與成本</div>
+<div class="kicker">07 ／ 三方辯論</div>
 <h2>三方辯論如何改變刷題建議？</h2>
 <p>現場題目是「工程師還需要刷 LeetCode 嗎？」共筆記下正方、反方和折衷方的安排。讓每一方負責提出不同論據，有助於檢查 AI 是否只順著提問者的偏好回答。</p>
 <figure class="demo"><figcaption>04 ／ 辯論模擬 · 以下發言為教學示意</figcaption>
@@ -227,7 +226,7 @@ h3{break-after:avoid}
 <p>共筆也提到採用奇數位角色的建議。這個例子裡，三個角色最有價值的地方，是讓讀者看見各自主張成立的條件。票數本身無法驗證結論。</p>
 </section>
 <section id="s8">
-<div class="kicker">08 ／ 三方辯論</div>
+<div class="kicker">08 ／ 程式碼審查</div>
 <h2>開 PR 前，請另一位 Agent 找出反例</h2>
 <p>第二個示範由主 Agent 寫程式，再交給 Subagent 做 Code Review。審查者拿到需求和變更，可以獨立檢查實作有沒有漏掉情境。主 Agent 收到意見後，再逐項確認與修改。</p>
 <figure class="demo"><figcaption>05 ／ C# 教學示例 · 找不到資料時要回傳空陣列</figcaption>
@@ -247,7 +246,7 @@ Assert.Equal(new[] { "A" }, Search(new[] { "A" }, "A"));</pre><p>以上為 xUnit
 <aside><strong>審查完成的判準</strong>每項修改都能對應到需求與可重現的行為。若審查意見與既有規格衝突，應先釐清規格。</aside>
 </section>
 <section id="s9">
-<div class="kicker">09 ／ 程式碼審查</div>
+<div class="kicker">09 ／ 多代理研究系統</div>
 <h2>誰決定資料已經足夠，可以停止調查？</h2>
 <p>共筆用交響樂團的指揮家來比喻 Orchestrator。主 Agent 要安排各方負責的範圍，還得聽出缺口。若兩份報告都只引用同一個消息來源，就需要繼續查證。</p>
 <figure><figcaption>06 ／ 延伸閱讀 · Anthropic 的多代理研究流程</figcaption>
@@ -256,7 +255,7 @@ Assert.Equal(new[] { "A" }, Search(new[] { "A" }, "A"));</pre><p>以上為 xUnit
 <aside class="extra"><strong>延伸思考｜怎麼知道可以收尾？</strong>假設要比較三套工具的離線功能，先約定每套都要有適用版本、可離線的操作與來源。缺一項就針對那一項補查，找不到證據就標為未確認。</aside>
 </section>
 <section id="s10">
-<div class="kicker">10 ／ 多代理研究系統</div>
+<div class="kicker">10 ／ 如何拆分任務</div>
 <h2>哪些工作可以同時做，哪些必須等？</h2>
 <p>延伸示例：團隊打算調整搜尋 API。先列出每一項工作開始前需要的資訊，就能看出哪些人可以同時動手。</p>
 <table><thead><tr><th>安排方式</th><th>工作內容</th><th>判斷依據</th></tr></thead><tbody>
@@ -266,7 +265,7 @@ Assert.Equal(new[] { "A" }, Search(new[] { "A" }, "A"));</pre><p>以上為 xUnit
 <tr><td>直接完成</td><td>修正已知位置的一個錯字。</td><td>範圍明確，交代背景可能比修改更費時。</td></tr></tbody></table>
 </section>
 <section id="s11">
-<div class="kicker">11 ／ 如何拆分任務</div>
+<div class="kicker">11 ／ 實用提示詞</div>
 <h2>怎麼寫出可以直接交辦的提示詞？</h2>
 <p>前兩則根據現場示範的意圖改寫，後兩則是延伸練習。使用前請依工具支援的代理功能，換成自己的問題、限制與驗收條件。</p><div class="prompt"><h3>01　三方辯論</h3><pre>工程師還需要刷 LeetCode 嗎？請開三個 Subagent，分別代表正方、反方與折衷方。各自提出理由與成立條件，再交換論點，回應最有力的反對意見。最後由主 Agent 依面試形式與準備時間整理建議，列出仍有爭議的地方。</pre></div>
 <div class="prompt"><h3>02　獨立 Code Review</h3><pre>請開一個 Subagent，依原始需求審查目前的程式差異，先不要修改檔案。請列出問題位置、最小重現步驟與預期結果。由主 Agent 驗證每項意見，修正已確認的問題，補上回歸測試並回報執行結果。</pre></div>
@@ -275,7 +274,7 @@ Assert.Equal(new[] { "A" }, Search(new[] { "A" }, "A"));</pre><p>以上為 xUnit
 
 </section>
 <section id="s12">
-<div class="kicker">12 ／ 實用提示詞</div>
+<div class="kicker">12 ／ 實務檢查清單</div>
 <h2>下一次分派任務前，先檢查這六件事</h2>
 <p class="lead">值得委派的工作，能讓主對話少帶一批無關細節，或讓團隊多得到一份能檢驗的觀點。</p>
 <form id="check"><label><input type="checkbox">我能說明這次分工要解決的問題。</label>

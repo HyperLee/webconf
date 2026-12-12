@@ -1,6 +1,15 @@
-# WebConf Taiwan 2026｜AI Agent 議程筆記
+# WebConf Taiwan 2026｜AI Agent 議程筆記與跨場心得
 
-這裡收錄 2026 年 12 月 11、12 日的五場繁體中文互動筆記。從讓人與 AI 讀懂網頁，到拆分任務、呈現執行進度、確認操作與追查決策，每篇都用一個案例說明設計取捨。
+這裡收錄 WebConf Taiwan 2026（12 月 11、12 日）的 **5 場議程互動筆記、1 篇跨場心得與 2 份講者投影片**。筆記與心得以繁體中文撰寫，搭配圖解、互動示範與實務檢查清單。
+
+## 建議從這篇開始閱讀
+
+[從傳統網站走向 Agentic AI｜當人類與 AI 都成為網站的使用者](./webconf-2026-agentic-ai-insights.html) 從一句「幫我把王小明上週的訂單退掉」出發，串起四場演講的觀點。蔡承軒談人與 AI 如何辨識網頁操作，Summer Tang 談如何呈現任務進度，PJCHENder 示範工具呼叫與人工確認，Ian 陳葵懋則從產品架構說明不同入口如何共用授權規則。
+
+- **想動手試**　先看 [Browser Agent 如何操作沒有 MCP Server 的網站](./webconf-2026-agentic-ai-insights.html#browser-agent)，再到[收藏議程示範](./webconf-2026-agentic-ai-insights.html#accessibility)按一次收藏，對照畫面文字、`aria-pressed` 與模擬無障礙樹。若再次收到「請確保已收藏」，還要再按一次嗎？
+- **準備導入既有網站**　從 [ASP.NET Core 訂單網站的分階段導入路線](./webconf-2026-agentic-ai-insights.html#s9)挑一項任務，再用[文末十個設計審查情境](./webconf-2026-agentic-ai-insights.html#s10)檢查斷線、重複操作與權限撤銷等情況。
+
+想進一步了解多位 Agent 如何分工與互相驗證，可接著讀[古古的 Subagent 筆記](./webconf-2026-gugu-subagent.html)。
 
 ## 從你想解決的問題開始
 
@@ -11,6 +20,19 @@
 | 三位顧問只有兩位完成，畫面該顯示哪些結果？ | Summer Tang · [從畫資料到畫過程：Agentic AI 如何改寫前端](./webconf-2026-agentic-ai-frontend.html) | [PDF · 20 頁](./how-agentic-ai-rewrites-frontend.pdf) |
 | Agent 提出退款後，怎麼讓使用者確認或拒絕？ | PJCHENder 陳柏融 · [AI 都會寫程式了，前端還剩下什麼？從串接 Agent 看前端的新戰場](./webconf-2026-pjchender-agent.html) | [場次共筆](https://hackmd.io/@webconf/S1trYGikXx/%2FskWnpXILT3201qLNHUaezg) |
 | 產品 UI、內建 Agent 和外部 Agent 如何遵守同一套權限規則？ | Ian 陳葵懋 · [當 Agent 成為另一個 User：AI 時代的產品架構重構](./webconf-2026-ian-agent-as-user.html) | [PDF · 42 頁](./當%20Agent%20成為另一個%20User：AI%20時代的產品架構重構.pdf) |
+
+## 依技術主題閱讀
+
+| 主題 | 章節直達 |
+| --- | --- |
+| 網頁無障礙（Web Accessibility） | [無障礙樹](./webconf-2026-web-a11y.html#s4) · [鍵盤操作](./webconf-2026-web-a11y.html#s5) · [ARIA 使用原則](./webconf-2026-web-a11y.html#s6) |
+| Browser Agent | [透過瀏覽器操作網站](./webconf-2026-agentic-ai-insights.html#browser-agent) · [判斷收藏狀態](./webconf-2026-agentic-ai-insights.html#accessibility) |
+| Subagent | [任務拆分](./webconf-2026-gugu-subagent.html#s10) · [獨立審查](./webconf-2026-gugu-subagent.html#s8) · [交叉驗證提示詞](./webconf-2026-gugu-subagent.html#s11) |
+| SSE | [串流事件設計](./webconf-2026-agentic-ai-insights.html#s3) · [區分完成、斷線與主動停止](./webconf-2026-agentic-ai-frontend.html#s6) |
+| MCP | [從任務設計工具](./webconf-2026-ian-agent-as-user.html#s6) · [MCP 與 SSE 的分工](./webconf-2026-agentic-ai-insights.html#s5) |
+| 工具呼叫（Tool Calling） | [三種工具執行方式](./webconf-2026-pjchender-agent.html#s11) · [退款前的人工確認](./webconf-2026-pjchender-agent.html#s10) |
+| 脈絡與記憶（Context、Memory） | [跨對話記憶](./webconf-2026-agentic-ai-frontend.html#s9) · [文件權限變更後的處理](./webconf-2026-ian-agent-as-user.html#s8) |
+| ASP.NET Core | [既有訂單網站如何從唯讀查詢開始](./webconf-2026-agentic-ai-insights.html#s9) |
 
 ## 如何閱讀
 
@@ -24,7 +46,7 @@ cd webconf
 每篇都把樣式、圖解和 JavaScript 放在同一份 HTML，無需安裝套件、啟動伺服器或設定 API 金鑰。正文與互動範例可離線使用，外部共筆、照片與講者網站則需要網路。
 
 - **查閱投影片**　請保留兩份 PDF 的原檔名，並與 HTML 放在同一層。Summer 和 Ian 篇的章節頁碼會連到對應投影片。若閱讀器未自動跳頁，可依連結標示手動翻頁。
-- **快速複習**　每篇都從「三分鐘掌握重點」開始。可用章節目錄跳讀、切換深色模式，或用「列印」開啟瀏覽器的列印預覽。
+- **快速複習**　五篇議程筆記都從「三分鐘掌握重點」開始。筆記與跨場心得都可用章節目錄跳讀、切換深色模式，或用「列印」開啟瀏覽器的列印預覽。
 - **自我檢查**　各篇文末都有可勾選、計數與重設的清單。頁面沒有永久儲存勾選進度的功能。
 
 ## 五個值得動手試的案例
@@ -35,9 +57,7 @@ cd webconf
 
 ### 讓 Subagent 找出反例
 
-在古古的[程式碼審查示範](./webconf-2026-gugu-subagent.html#s8)依序切換「撰寫、審查、修正、驗證」，看看審查者提出的反例如何變成測試。接著到[提示詞範本](./webconf-2026-gugu-subagent.html#s11)，複製三方辯論、獨立 Code Review、平行調查或交叉驗證的指令，換成自己的任務。
-
-> 古古篇的目錄列出 13 項，正文有 12 節，部分目錄標題與正文錯位。以上連結直接指向正文。找不到檢查清單時，可直接前往[最後一節](./webconf-2026-gugu-subagent.html#s12)。
+在古古的[程式碼審查示範](./webconf-2026-gugu-subagent.html#s8)依序切換「撰寫、審查、修正、驗證」，看看審查者提出的反例如何變成測試。接著到[提示詞範本](./webconf-2026-gugu-subagent.html#s11)，複製三方辯論、獨立 Code Review、平行調查或交叉驗證的指令，換成自己的任務。最後用[六項檢查清單](./webconf-2026-gugu-subagent.html#s12)確認分工是否清楚。
 
 ### 看懂部分失敗與中途停止
 
@@ -54,5 +74,7 @@ cd webconf
 ## 來源與示範範圍
 
 各篇頁尾列出整理依據與延伸閱讀。Summer 篇可對照講者逐字稿與投影片，Ian 篇可對照講者分享的簡報。蔡承軒、古古與 PJCHENder 三篇以官方議程和 HackMD 共筆為主，PJCHENder 篇另附現場投影片照片連結。
+
+跨場心得以四篇議程筆記為基礎，整體架構圖、收藏互動、事件範例與 ASP.NET Core 導入路線均為編者延伸整理。
 
 圖解、互動情境與延伸練習包含編者整理的教學內容。頁面使用預設資料在瀏覽器中模擬流程，不會呼叫 AI 服務、執行退款或寄出會議邀請。
