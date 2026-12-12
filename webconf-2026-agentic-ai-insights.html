@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>從傳統網站走向 Agentic AI｜WebConf Taiwan 2026 三場演講心得</title>
+<title>從傳統網站走向 Agentic AI｜WebConf Taiwan 2026 四場演講心得</title>
 <style>
 :root{--bg:#faf9f5;--ink:#18203c;--sub:#576077;--blue:#394ecc;--soft:#eaeefa;--rule:#d8dae0;--paper:#fff;--warm:#ac4019;--peach:#fff0e4;--green:#14725d;--mono:ui-monospace,Menlo,monospace}
 @media screen{
@@ -109,16 +109,41 @@ h3{font-size:1.15em;margin:28px 0 6px;break-after:avoid}
 .arch strong{background:var(--peach);color:var(--warm)}.arch small{font-size:14px;color:var(--sub);display:block}
 .arch em{display:block;font-style:normal;color:var(--blue);padding:6px 0}.arch p{margin:6px}
 @media(max-width:500px){.arch div{gap:4px}.arch,.arch small{font-size:13px}.brand{flex-shrink:0}.actions{min-width:0}select{max-width:24vw}}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+main,section,:focus{scroll-margin-top:78px}
+.skip{position:fixed;top:8px;left:8px;z-index:5;background:var(--paper);padding:8px 16px;transform:translateY(-160%)}
+.skip:focus{transform:none}
+nav{padding-inline:5px}
+.demo button{font-size:16px;margin-right:12px}
+.demo pre{margin:6px 0 12px}
+.demo h3{font-size:15px;margin:16px 0 0}
+.arch div{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media screen and (max-width:680px){.arch div{grid-template-columns:repeat(2,minmax(0,1fr))}.arch span{background:var(--soft);padding:4px;border-radius:6px;grid-row:span 3}.arch span em:last-child{display:none}.arch strong:before{content:"↓ ";}}
+@media print{.skip{display:none}.arch,.arch small{font-size:10pt}.demo{break-inside:avoid}}
 </style>
 </head>
 <body id="top">
+<a class="skip" href="#content">跳至主要內容</a>
 <header><div class="wrap">
 <a class="brand" href="#top"><svg viewBox="0 0 36 28" aria-hidden="true"><path d="M2 3l8 22 8-22 8 22 8-22" fill="none" stroke="currentColor" stroke-width="4"/></svg>WebConf <span>TW 2026</span></a>
-<div class="actions"><select id="jump" aria-label="章節目錄"><option value="s1">01 從操作到委託</option><option value="s2">02 前端與任務狀態</option><option value="s3">03 SSE 與事件設計</option><option value="s4">04 MCP 與業務能力</option><option value="s5">05 整體架構</option><option value="s6">06 人工確認</option><option value="s7">07 脈絡與記憶</option><option value="s8">08 工程師的能力</option><option value="s9">09 既有網站導入路線</option><option value="s10">10 三場演講的啟發</option></select><button id="theme">深色模式</button><button id="print">列印</button></div></div><div id="bar"></div></header>
+<div class="actions"><select id="jump" aria-label="章節目錄">
+<option value="s1">01 從操作到委託</option>
+<option value="s2">02 前端與任務狀態</option>
+<option value="s3">03 SSE 與事件設計</option>
+<option value="s4">04 MCP 與業務能力</option>
+<option value="browser-agent">05 當 AI 操作網站</option>
+<option value="accessibility">06 無障礙與語意化 HTML</option>
+<option value="s5">07 整體系統架構</option>
+<option value="s6">08 人工確認</option>
+<option value="s7">09 脈絡與記憶</option>
+<option value="s8">10 工程師的能力</option>
+<option value="s9">11 既有網站導入路線</option>
+<option value="s10">12 四場演講的啟發</option>
+</select><button id="theme">深色模式</button><button id="print">列印</button></div></div><div id="bar"></div></header>
 <div class="wrap">
 <div class="hero"><div><div class="tag">WebConf TW 2026　 /　跨場心得</div>
-<h1>從傳統網站走向 Agentic AI<span>當人與 Agent 都能操作網站</span></h1>
-<div class="meta"><time datetime="2026-12-12">2026.12.12</time><strong>前端體驗 × 工具呼叫 × 產品架構</strong></div></div><svg viewBox="0 0 440 244" role="img" aria-label="從三場演講的不同觀點整理出一份心得">
+<h1>從傳統網站走向 Agentic AI<span>當人類與 AI 都成為網站的使用者</span></h1>
+<div class="meta"><time datetime="2026-12-11">2026.12.11</time>–<time datetime="2026-12-12">12.12</time><strong>無障礙 × 前端體驗 × 工具呼叫 × 產品架構</strong></div></div><svg viewBox="0 0 440 244" role="img" aria-label="從四場演講的不同觀點整理出一份心得">
 <defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="currentColor" opacity=".2"/></pattern></defs>
 <rect width="440" height="244" fill="url(#dots)"/>
 <g fill="none" stroke="currentColor" stroke-width="3">
@@ -129,20 +154,34 @@ h3{font-size:1.15em;margin:28px 0 6px;break-after:avoid}
 <rect x="144" y="101" width="42" height="42" rx="6" transform="rotate(45 165 122)" fill="#fa713c"/>
 <path d="M187 43l9 9 17-19M238 201l9 9 17-19" fill="none" stroke="var(--bg)" stroke-width="4"/>
 <g fill="#17203b"><circle cx="156" cy="122" r="2.5"/><circle cx="165" cy="122" r="2.5"/><circle cx="174" cy="122" r="2.5"/></g></svg></div><div class="layout">
-<nav aria-label="閱讀目錄"><b>目錄 ／ 10 章</b><a href="#s1"><span>01</span>從操作到委託</a><a href="#s2"><span>02</span>前端與任務狀態</a><a href="#s3"><span>03</span>SSE 與事件設計</a><a href="#s4"><span>04</span>MCP 與業務能力</a><a href="#s5"><span>05</span>整體架構</a><a href="#s6"><span>06</span>人工確認</a><a href="#s7"><span>07</span>脈絡與記憶</a><a href="#s8"><span>08</span>工程師的能力</a><a href="#s9"><span>09</span>既有網站導入路線</a><a href="#s10"><span>10</span>三場演講的啟發</a></nav>
-<main>
-<section id="s1"><div class="kicker">01　從操作到委託</div>
+<nav aria-label="閱讀目錄"><b>目錄 ／ 12 章</b>
+<a href="#s1"><span>01</span>從操作到委託</a>
+<a href="#s2"><span>02</span>前端與任務狀態</a>
+<a href="#s3"><span>03</span>SSE 與事件設計</a>
+<a href="#s4"><span>04</span>MCP 與業務能力</a>
+<a href="#browser-agent"><span>05</span>當 AI 操作網站</a>
+<a href="#accessibility"><span>06</span>無障礙與語意化 HTML</a>
+<a href="#s5"><span>07</span>整體系統架構</a>
+<a href="#s6"><span>08</span>人工確認</a>
+<a href="#s7"><span>09</span>脈絡與記憶</a>
+<a href="#s8"><span>10</span>工程師的能力</a>
+<a href="#s9"><span>11</span>既有網站導入路線</a>
+<a href="#s10"><span>12</span>四場演講的啟發</a>
+</nav>
+<main id="content" tabindex="-1">
+<section id="s1" tabindex="-1"><div class="kicker">01　從操作到委託</div>
 <h2>當使用者說「幫我把王小明上週的訂單退掉」</h2>
 <p class="lead">一句話省下了搜尋、切換頁面和填表的時間，卻也省略了幾個重要決定。是哪一位王小明？哪張訂單？誰同意退這筆錢？</p>
-<p>讀完三場演講，我最在意的是，當人把操作委託給 Agent，網站要怎麼把這些決定交回正確的人手中？三位講者分別從畫面、執行流程和產品架構回答了這個問題。</p>
+<p>讀完四場演講，我最在意的是，當人把操作委託給 Agent，網站要怎麼把這些決定交回正確的人手中？前三篇談進度、核准與權限。讀完蔡承軒的無障礙筆記，我又想到，如果無法看見螢幕，客服人員還能自己核對並拒絕這筆退款嗎？</p>
 <table><thead>
 <tr><th scope="col">講者與筆記</th><th scope="col">案例</th><th scope="col">我帶走的問題</th></tr></thead><tbody>
 <tr><td><a href="webconf-2026-agentic-ai-frontend.html">Summer Tang</a></td><td>CareerWise 職涯諮詢</td><td>三位顧問只完成兩份分析，畫面該怎麼交代？</td></tr>
 <tr><td><a href="webconf-2026-pjchender-agent.html">PJCHENder 陳柏融</a></td><td>訂單退款</td><td>Agent 提出退款後，誰能讓它繼續？</td></tr>
-<tr><td><a href="webconf-2026-ian-agent-as-user.html">Ian 陳葵懋</a></td><td>跨部門會議</td><td>外部 Agent 跳過畫面後，誰來檢查寄送權限？</td></tr></tbody>
+<tr><td><a href="webconf-2026-ian-agent-as-user.html">Ian 陳葵懋</a></td><td>跨部門會議</td><td>外部 Agent 跳過畫面後，誰來檢查寄送權限？</td></tr>
+<tr><td><a href="webconf-2026-web-a11y.html">蔡承軒</a></td><td>議程收藏示例</td><td>人與瀏覽器工具怎麼知道某場議程已經收藏？</td></tr></tbody>
 </table>
 <figure><figcaption>傳統訂單頁 ／ 人逐步操作</figcaption><div class="flow"><span>搜尋客戶</span><i>→</i><span>選取訂單</span><i>→</i><span>核對金額</span><i>→</i><span>確認退款</span><i>→</i><span>查看結果</span></div></figure>
-<figure><figcaption>委託 Agent ／ 橘色為人需要做的決定</figcaption><div class="flow"><span>提出需求</span><i>→</i><span>查詢候選</span><i>→</i><span class="human">本人選擇客戶</span><i>→</i><span class="human">本人核准退款</span><i>→</i><span>執行並回報</span></div></figure>
+<figure><figcaption>委託 Agent ／ 橘色為人需要做的決定</figcaption><div class="flow"><span>提出需求</span><i>→</i><span>查詢候選</span><i>→</i><span class="human">客服選擇客戶</span><i>→</i><span class="human">授權人員核准</span><i>→</i><span>執行並回報</span></div></figure>
 <table><thead>
 <tr><th scope="col">設計面向</th><th scope="col">傳統網站</th><th scope="col">導入 Agent 後</th></tr></thead><tbody>
 <tr><td>操作方式</td><td>按鈕、表單與選單</td><td>自然語言搭配可以操作的元件</td></tr>
@@ -154,7 +193,7 @@ h3{font-size:1.15em;margin:28px 0 6px;break-after:avoid}
 </table>
 <aside><strong>我的取捨</strong>如果人已經在正確的訂單頁，保留退款按鈕更直接。當他只記得客戶姓名和大概的日期，Agent 才有機會替他省下跨頁查找的工作。</aside>
 </section>
-<section id="s2"><div class="kicker">02　前端與任務狀態</div>
+<section id="s2" tabindex="-1"><div class="kicker">02　前端與任務狀態</div>
 <h2>前端要讓人知道，哪些結果仍然可以用</h2>
 <p>CareerWise 同時請三位 AI 顧問分析「該辭職學前端，還是邊工作邊學？」每位顧問的速度不同。假如整頁共用一個載入狀態，最後一位逾時就可能讓前兩份成果一起消失。</p>
 <table><thead>
@@ -165,8 +204,9 @@ h3{font-size:1.15em;margin:28px 0 6px;break-after:avoid}
 </table>
 <p>我會用步驟識別碼追蹤每位顧問，收到新事件就更新原來那一列。使用者中途停止時，保留已完成的分析，只把仍在執行的項目標為「已停止」。</p>
 <aside><strong>畫面該呈現什麼？</strong>如果知識庫查詢失敗，模型仍能回答，使用者需要知道這次缺少資料佐證。這會影響他如何採信答案。內部除錯紀錄則留給工程團隊。</aside>
+<p>把同一張報告交給螢幕閱讀器使用者，也應該能聽出「市場分析師完成、成長顧問完成、實戰教練逾時」。因此每一列都要有顧問名稱和文字狀態，即使移除綠色和紅色，仍能判斷缺了哪份建議。</p>
 </section>
-<section id="s3"><div class="kicker">03　SSE 與事件設計</div>
+<section id="s3" tabindex="-1"><div class="kicker">03　SSE 與事件設計</div>
 <h2>SSE 讓使用者提早看到進展</h2>
 <p>Summer 和 PJCHENder 都談到 Server-Sent Events（SSE）。使用者送出一次提問後，伺服器可以沿著同一份 HTTP 回應持續傳回進度和文字。需要人做決定時，前端再送出下一次請求。</p>
 <table><thead>
@@ -198,8 +238,12 @@ data: {"type":"done"}
 <tr><td>done</td><td>表示這輪回應完成，退款狀態另看交易結果</td></tr></tbody>
 </table>
 <aside><strong>實作時容易忽略的細節</strong>CareerWise 用 fetch 送出 POST 並讀取串流。網路片段可能切在中文字或事件中間，必須逐段解碼、收齊事件再解析。使用者停止生成時，後端也要把取消訊號傳給模型。若退款已送出，停止接收串流無法撤銷交易，仍須查證結果。</aside>
+<h3>延伸設計 ／ 串流的每一個字都要朗讀嗎？</h3>
+<p>如果每段 <code>text-delta</code> 都觸發通知，使用者可能還沒聽完上一句，下一段就到了。我會把逐字更新的回答和進度提示分開。先在頁面放一個空的 ARIA 即時區域，再於重要階段更新它的文字。</p>
+<pre>&lt;div id="progress" role="status" aria-live="polite"&gt;&lt;/div&gt;</pre>
+<p>查詢開始時提示「正在查詢訂單」，結果到齊時改成「找到三筆訂單，請選擇」。完整回答保留在正文，讓使用者自己決定何時細讀。實際朗讀時機仍需用螢幕閱讀器確認。</p>
 </section>
-<section id="s4"><div class="kicker">04　MCP 與業務能力</div>
+<section id="s4" tabindex="-1"><div class="kicker">04　MCP 與業務能力</div>
 <h2>設計 MCP 工具時，從使用者要完成的任務開始</h2>
 <p>Ian 的會議案例讓我重新思考 API 的粒度。要找業務部和法務部的共同空檔，既有 API 可能要依序查部門、成員、行事曆、事件與會議室。若逐支包成工具，Agent 每次都得重新組合這套流程。</p>
 <figure><figcaption>以業務能力為起點 ／ Capability First</figcaption><div class="flow"><span>指定參與者與條件</span><i>→</i><span>產品計算交集</span><i>→</i><span>回傳候選時段與理由</span></div></figure>
@@ -212,12 +256,44 @@ data: {"type":"done"}
 <p>例如找不到空檔時，如果系統同時限制「必須有實體會議室」，就該把這個條件帶回來，讓人決定能否改成線上會議。只說「大家都沒空」會讓使用者做出錯誤判斷。</p>
 <aside><strong>我的心得</strong>把需要一起計算的工作封裝起來，把需要分別授權的動作拆開。既有服務負責業務規則，MCP（Model Context Protocol）讓其他 AI 平台也能使用這些能力。</aside>
 </section>
-<section id="s5"><div class="kicker">05　整體架構</div>
+<section id="browser-agent" tabindex="-1"><div class="kicker">05　當 AI 操作網站</div>
+<h2>網站沒有提供 MCP Server，Agent 還能幫我收藏議程嗎？</h2>
+<p class="lead">可以。只要瀏覽器工具能操作該頁面，Agent 就有機會走和人相同的路徑。這時，畫面上的星星叫什麼、代表哪一場、目前有沒有收藏，都會影響下一步。</p>
+<p>Ian 談的是把業務能力提供給外部平台。蔡承軒的筆記則讓我看見另一條路。以下用同一個收藏需求比較兩者，假設網站已提供對應的業務工具。</p>
+<figure><figcaption>路徑 A ／ 直接呼叫業務工具</figcaption><div class="flow"><span>Agent 選擇工具</span><i>→</i><span>業務 MCP Server</span><i>→</i><span>檢查權限並更新收藏</span><i>→</i><span>回傳結果</span></div></figure>
+<figure><figcaption>路徑 B ／ 藉由瀏覽器操作既有網站</figcaption><div class="flow"><span>Agent 使用瀏覽器工具</span><i>→</i><span>定位議程與按鈕</span><i>→</i><span>讀取狀態，必要時按下</span><i>→</i><span>核對收藏結果</span></div></figure>
+<table><thead><tr><th scope="col">比較項目</th><th scope="col">業務工具</th><th scope="col">瀏覽器操作</th></tr></thead><tbody>
+<tr><td>如何辨認目標</td><td>工具描述、參數結構與場次識別碼</td><td>場次標題、按鈕名稱與目前狀態</td></tr>
+<tr><td>網站要提供什麼</td><td>提供收藏能力的 MCP 服務</td><td>能操作的頁面，網站本身可以沒有 MCP Server</td></tr>
+<tr><td>容易出錯的地方</td><td>傳錯場次或誤解工具的寫入行為</td><td>點到別場的星星，或把已收藏的議程取消</td></tr>
+</tbody></table>
+<p>兩條路都可能用到 MCP。例如 Playwright MCP 提供瀏覽器操作工具，Agent 可以透過它讀取頁面語意快照。區分兩條路的關鍵是工具能直接修改收藏，還是需要先找到網頁上的控制項。</p>
+<h3>Agent 從哪裡取得畫面資訊？</h3>
+<ul><li><b>DOM</b> 保留網頁元素、文字和屬性，也包含許多排版用的容器。</li>
+<li><b>Accessibility Tree（AXTree，無障礙樹）</b> 由瀏覽器依網頁結構、樣式與語意計算而來。部分工具會將角色、名稱和狀態整理成語意快照。</li>
+<li><b>截圖</b> 能呈現星星的顏色、位置與周圍文字，單靠外觀卻難以確定它能否用鍵盤操作。</li></ul>
+<aside><strong>我的心得</strong>不同 Agent 會選用不同的資訊，也可能交叉比對。即使 Agent 代為操作，使用者仍需要能親自核對結果、取消收藏或修正錯誤。</aside>
+</section>
+<section id="accessibility" tabindex="-1"><div class="kicker">06　無障礙與語意化 HTML</div>
+<h2>請確保已收藏這場議程，應該按幾次？</h2>
+<p>如果已經收藏，答案是零次。要做出這個判斷，先要知道控制項的角色（Role）、名稱（Name）與狀態（State）。試著操作下方按鈕，觀察哪些資料改變了。</p>
+<figure class="demo"><figcaption>延伸互動 ／ Web a11y 場次</figcaption>
+<button id="star" type="button" aria-pressed="false">收藏議程 Web a11y</button><span id="state">未收藏</span>
+<h3>HTML</h3><pre id="markup"></pre>
+<h3>模擬無障礙樹</h3><pre id="tree"></pre>
+<p id="decision"></p>
+<small>本機模擬，依按鈕屬性產生示意內容。沒有讀取實際的瀏覽器無障礙樹、呼叫 AI 或 MCP，也不會寫入議程。</small></figure>
+<p>用 Tab 移到按鈕，按 Enter 收藏，再用空白鍵取消。兩次操作後焦點都應留在原處。按鈕名稱始終包含場次，<code>aria-pressed</code> 則依序為 false、true、false。</p>
+<p>原生 <code>&lt;button&gt;</code> 已支援鍵盤啟動。若只在 <code>&lt;div&gt;</code> 加上 <code>role="button"</code>，還需要自己補上焦點與按鍵行為。有清楚的可見文字時，讓它直接成為可存取名稱，可避免額外的 <code>aria-label</code> 把「收藏」誤讀成另一種操作。</p>
+<aside><strong>從收藏回頭看退款</strong>收藏是可以來回切換的狀態，適合用 pressed 表示。退款是一次交易，應清楚顯示對象、核准與交易結果，不能用按鈕的按下狀態推斷錢已退回。</aside>
+</section>
+<section id="s5" tabindex="-1"><div class="kicker">07　整體系統架構</div>
 <h2>SSE 和 MCP 在同一個產品裡如何分工？</h2>
-<p>前兩場具體示範 SSE，Ian 則聚焦內建 Agent 與對外提供的 MCP 工具。兩者可以獨立採用。網站可以串流回答，也可以讓模型直接選用內部工具，不必先建置 MCP Server。</p>
-<figure class="arch"><figcaption>三種入口，共用同一套業務規則 ／ 綜合示意</figcaption>
+<p>Summer 與 PJCHENder 具體示範 SSE，Ian 則聚焦內建 Agent 與對外提供的 MCP 工具。兩者可以獨立採用。網站可以串流回答，也可以讓模型直接選用內部工具，不必先建置 MCP Server。</p>
+<figure class="arch"><figcaption>四種使用情境，三種產品入口，共用同一套業務規則 ／ 綜合示意</figcaption>
 <div>
-<span><b>傳統網站<small>人操作表單</small></b><em>HTTP 請求與回應</em><b>Web API</b><em>↓</em></span>
+<span><b>人直接操作<small>鍵盤或滑鼠</small></b><em>網站 UI</em><b>Web API</b><em>↓</em></span>
+<span><b>Browser Agent<small>瀏覽器工具</small></b><em>同一個網站 UI</em><b>Web API</b><em>↓</em></span>
 <span><b>網站內建 AI<small>人提出任務</small></b><em>HTTP POST 提問<br>SSE 串流回應</em><b>Agent Runtime<small>協調模型與工具</small></b><em>↓</em></span>
 <span><b>外部 Agent<small>其他 AI 平台</small></b><em>MCP 工具呼叫</em><b>MCP Server<small>驗證工具請求</small></b><em>↓</em></span>
 </div>
@@ -235,9 +311,9 @@ data: {"type":"done"}
 <aside><strong>能呼叫工具，可以看到多少資料？</strong>Ian 把授權拆成三個問題。平台代表誰？獲准使用哪些工具？這個人在產品裡能讀取哪些資料？例如 Amy 可以查兩個部門的共同空檔，卻未必有權查看同事的行程標題。</aside>
 <p>例如模型提出查訂單，伺服器查完資料後，前端可以直接用工具結果繪製既有表格。若使用者說「打開這張」，則由瀏覽器執行導頁，等畫面切換成功再回報。內建 Agent 需要外部能力時，也能透過 MCP Client 連接其他 MCP Server。</p>
 </section>
-<section id="s6"><div class="kicker">06　人工確認</div>
+<section id="s6" tabindex="-1"><div class="kicker">08　人工確認</div>
 <h2>按下「同意退款」後，錢真的退了嗎？</h2>
-<figure><figcaption>Human in the Loop ／ 人在執行前有權拒絕</figcaption><div class="flow"><span>提出退款</span><i>→</i><span class="human">本人核對並同意</span><i>→</i><span>後端執行</span><i>→</i><span>查證結果</span></div></figure>
+<figure><figcaption>Human in the Loop ／ 人在執行前有權拒絕</figcaption><div class="flow"><span>提出退款</span><i>→</i><span class="human">授權人員核對並同意</span><i>→</i><span>後端執行</span><i>→</i><span>查證結果</span></div></figure>
 <p>訂單 A1005、金額 NT$ 7,490。使用者同意的是這一筆退款。確認後若連線中斷，交易可能已經完成。此時畫面應顯示「結果待確認」，先查詢原操作的狀態，避免重複送出。</p>
 <table><thead>
 <tr><th scope="col">操作類型</th><th scope="col">例子</th><th scope="col">建議的介入方式</th></tr></thead><tbody>
@@ -248,8 +324,10 @@ data: {"type":"done"}
 <tr><td>高影響操作</td><td>大量刪除、權限異動</td><td>額外驗證與嚴格授權</td></tr></tbody>
 </table>
 <aside class="extra"><strong>我會用這個情境驗收</strong>如果網頁把未核准草稿的寄送按鈕變灰，外部 Agent 直接呼叫寄送工具時，共用服務也應拒絕。前端負責提示，服務端負責守住規則。</aside>
+<h3>確認視窗也要讓人能夠拒絕</h3>
+<p>我會用鍵盤走一次退款流程。對話框開啟後，焦點進入框內，先停在「取消」。讓螢幕閱讀器使用者能確認訂單 A1005 與金額 NT$ 7,490，並用 Tab 和 Shift + Tab 在框內移動。按 Esc 或選擇取消後，焦點回到原按鈕，後端也不應收到退款執行請求。</p>
 </section>
-<section id="s7"><div class="kicker">07　脈絡與記憶</div>
+<section id="s7" tabindex="-1"><div class="kicker">09　脈絡與記憶</div>
 <h2>Agent 記住了什麼？下次還能使用嗎？</h2>
 <p>「第二張可以退款嗎？」需要上一輪的查詢結果。「打開這張訂單」則需要當前頁面的脈絡。如果等待期間使用者切換了頁面，操作卡仍應明確標出原本的目標。</p>
 <table><thead>
@@ -263,7 +341,7 @@ data: {"type":"done"}
 <p>Ian 的例子則是文件撤權。即使上個月可以閱讀，今天重新組裝 Context 時，也要檢查索引、摘要與記憶有沒有把已撤權的內容帶回來。</p>
 <aside><strong>我的心得</strong>我會把「應該忘記什麼」也寫進驗收條件。刪除錯誤的職涯目標後，再開新對話問相似問題，確認它沒有重新成為建議的前提。</aside>
 </section>
-<section id="s8"><div class="kicker">08　工程師的能力</div>
+<section id="s8" tabindex="-1"><div class="kicker">10　工程師的能力</div>
 <h2>工程師要能判斷，系統在哪一步做錯了</h2>
 <p>三個月後有人問「當時為什麼推薦週三上午？」只留下對話文字，可能已經查不到當時生效的會議室規則。Ian 用一次任務（Run）串起每次呼叫（Call），讓團隊回查採用的條件、資料版本、工具結果和審查紀錄。</p>
 <table><thead>
@@ -277,16 +355,19 @@ data: {"type":"done"}
 <tr><td>軟體交付</td><td>規格驅動開發、多代理協作與可重現的驗收條件</td></tr></tbody>
 </table>
 <p>外部 Agent 透過 MCP 使用服務時，產品能記錄自己接到的工具請求與回傳結果。要還原外部平台的完整決策，仍需平台提供相應紀錄。團隊也要先決定紀錄的讀取權限與保存期限。</p>
+<h3>把「好操作」改寫成可以重現的測試</h3>
+<p>以收藏議程為例，先用 axe-core 篩查缺少名稱等問題，再用 Playwright 從前一個控制項按 Tab，檢查焦點、按鍵行為及切換前後的語意快照。接著用 VoiceOver 或 NVDA 實際聽一次，確認能分辨場次與狀態。</p>
+<p>讓 Browser Agent 操作測試資料時，再從收藏清單獨立查證。重複提出「確保已收藏」，結果應維持不變，其他場次也要保持原狀。</p>
 </section>
-<section id="s9"><div class="kicker">09　既有網站導入路線</div>
+<section id="s9" tabindex="-1"><div class="kicker">11　既有網站導入路線</div>
 <h2>既有網站可以先挑一項任務試做</h2>
 <p>以 ASP.NET Core 訂單網站為例，我會先保留熟悉的操作頁面，從唯讀查詢開始。每一階段都用同一筆訂單驗證，等流程有明確效益再擴大範圍。</p>
 <table><thead>
 <tr><th scope="col">階段</th><th scope="col">實作內容</th><th scope="col">驗收重點</th></tr></thead><tbody>
-<tr><td>01　AI Chat</td><td>Razor Pages、Fetch、SSE</td><td>逐段顯示回答，能分辨取消與斷線</td></tr>
+<tr><td>01　AI Chat</td><td>Razor Pages 語意化 HTML、Fetch、SSE</td><td>回答逐段顯示，輔助技術只收到重要進度提示，能分辨取消與斷線</td></tr>
 <tr><td>02　工具呼叫</td><td>Agent Service 呼叫既有訂單服務</td><td>只回傳有權查閱的訂單，區分空結果與錯誤</td></tr>
-<tr><td>03　互動介面</td><td>訂單表、頁面脈絡、退款確認卡</td><td>同名客戶可選擇，拒絕後不執行退款</td></tr>
-<tr><td>04　對外整合</td><td>有跨平台需求時加入 MCP Server</td><td>三種入口都遵守相同業務規則</td></tr>
+<tr><td>03　互動介面</td><td>訂單表、頁面脈絡、退款確認卡</td><td>可用鍵盤選擇同名客戶、核對並拒絕退款，取消後焦點復原</td></tr>
+<tr><td>04　對外整合</td><td>有跨平台需求時加入 MCP Server</td><td>三種入口都檢查權限，Browser Agent 沿用網站 UI 的規則</td></tr>
 <tr><td>05　上線驗證</td><td>記憶、稽核、成本與監控</td><td>撤權後資料不再出現，斷線後可查回交易狀態</td></tr></tbody>
 </table>
 <h3>ASP.NET Core 專案分工示意</h3>
@@ -302,30 +383,50 @@ data: {"type":"done"}
 └─ Database / External API</pre>
 <p>這是我的導入順序建議。身分驗證與必要的操作紀錄要從第一次接觸真實資料就開始，最後一階段再整體驗證。</p>
 </section>
-<section id="s10"><div class="kicker">10　三場演講的啟發</div>
+<section id="s10" tabindex="-1"><div class="kicker">12　四場演講的啟發</div>
 <h2>把操作交給 Agent，讓人保有決策權</h2><ol><li><b>Summer Tang 讓我重新理解前端的責任。</b> 畫面要能交代過程，尤其在只有兩位顧問完成分析時，讓人知道手上的答案少了什麼。</li>
 <li><b>PJCHENder 讓我看見介入時機的重要性。</b> 顯示退款成功以前，系統要分清楚提案、核准、執行與結果。</li>
-<li><b>Ian 讓我把視角拉到整個產品。</b> 即使外部 Agent 完全跳過網頁，產品依然要能判斷誰有權執行，以及事後如何查證。</li></ol>
+<li><b>Ian 讓我把視角拉到整個產品。</b> 即使外部 Agent 完全跳過網頁，產品依然要能判斷誰有權執行，以及事後如何查證。</li>
+<li><b>蔡承軒提醒我保留使用者親自操作的選擇。</b> 清楚的控制項名稱與狀態，讓人能獨立確認結果，也能幫助讀取網頁語意的工具做出正確判斷。</li></ol>
+<h3>把六個概念放回同一筆退款</h3>
+<p><b>Agentic AI</b> 拆解「幫我退款」的需求，透過 <b>Tool Calling</b> 查詢訂單。若訂單服務由其他平台提供，可以用 <b>MCP</b> 串接。網站以 <b>SSE</b> 傳回查詢進度，透過 <b>Accessibility</b> 設計讓人能讀取選項、核對金額。<b>Human in the Loop</b> 則把最後的核准或拒絕留給有退款權限的操作人員。</p>
 <p class="lead">下次設計網站，我會同時走一次人的操作路徑和 Agent 的工具呼叫路徑，看看兩條路是否都能在該停下來的地方停下來。</p>
 <aside><strong>帶回團隊的一個問題</strong>如果明天拿掉這個頁面，哪些業務規則會跟著消失？從這些規則開始盤點，就能找出導入 Agent 前最需要補強的地方。</aside>
-<h3>設計審查時，試走這六個情境</h3>
+<h3>設計審查時，試走這十個情境</h3>
 <p>逐項測試後再勾選。進度只保留在目前頁面。</p>
 <label><input type="checkbox">一位顧問逾時，另外兩份分析仍可閱讀，且報告標出缺少的觀點。</label>
 <label><input type="checkbox">回答中途斷線，畫面保留已收到的文字，並提示內容可能不完整。</label>
 <label><input type="checkbox">查到同名客戶時，Agent 等待使用者選擇，沒有自行決定退款對象。</label>
 <label><input type="checkbox">核准退款後斷線，系統先查原交易狀態，避免重複退款。</label>
 <label><input type="checkbox">未確認的邀請從網站、內建 Agent 或外部 MCP 送出時，服務都會攔下。</label>
-<label><input type="checkbox">撤銷文件權限後，新對話無法從索引、摘要或記憶取回原文內容。</label>
-<div class="actions"><output id="count" aria-live="polite">已檢查 0 / 6</output><button id="reset">清除勾選</button></div>
+<label><input type="checkbox">撤銷文件權限後，新對話不會透過索引、摘要或記憶引用或轉述已無權讀取的資料。</label>
+<label><input type="checkbox">只用鍵盤能到達確認視窗、拒絕操作，並回到原來的控制項。</label>
+<label><input type="checkbox">收藏按鈕的角色與名稱清楚，切換後文字狀態和無障礙樹一致。</label>
+<label><input type="checkbox">螢幕閱讀器能聽到查詢開始與完成提示，逐字輸出不會反覆打斷閱讀。</label>
+<label><input type="checkbox">請 Agent 兩次確保已收藏同一場，核對收藏清單後確認目標仍在，其他場次也沒有改變。</label>
+<div class="actions"><output id="count" aria-live="polite">已檢查 0 / 10</output><button id="reset">清除勾選</button></div>
 </section>
 <footer><b>閱讀來源與整理說明</b>
-<p>本文綜合以下三份 WebConf Taiwan 2026 會議筆記。整體架構圖、事件範例與 ASP.NET Core 導入路線為延伸整理。</p>
+<p>本文綜合以下四份 WebConf Taiwan 2026 會議筆記。整體架構圖、收藏互動、事件範例與 ASP.NET Core 導入路線為延伸整理。</p>
 <a href="webconf-2026-agentic-ai-frontend.html">從畫資料到畫過程 ↗</a>
 <a href="webconf-2026-pjchender-agent.html">從串接 Agent 看前端的新戰場 ↗</a>
 <a href="webconf-2026-ian-agent-as-user.html">當 Agent 成為另一個 User ↗</a>
+<a href="webconf-2026-web-a11y.html">Web a11y: For Humans, and Now AI ↗</a>
 <p><a href="#top">回到頁首 ↑</a></p></footer></main></div></div>
 <script>
 const byId=id=>document.getElementById(id);
+const star=byId('star');
+function renderStar(pressed){
+  star.setAttribute('aria-pressed',String(pressed));
+  byId('state').textContent=pressed?'已收藏':'未收藏';
+  byId('markup').textContent=star.outerHTML;
+  byId('tree').textContent=`Role: button
+Name: ${star.textContent}
+Pressed: ${pressed}`;
+  byId('decision').textContent=pressed?'已收藏。再次收到相同要求時，保留現況即可。':'未收藏。確認場次後按一次，再核對結果。';
+}
+star.onclick=()=>renderStar(star.getAttribute('aria-pressed')!=='true');
+renderStar(false);
 const jump=byId('jump'), links=[...document.querySelectorAll('nav a')];
 const chapters=[...document.querySelectorAll('section')];
 jump.onchange=()=>{if(jump.value)location.hash=jump.value};
