@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>從傳統網站走向 Agentic AI｜WebConf Taiwan 2026 三場演講心得</title>
+<style>
+:root{--bg:#faf9f5;--ink:#18203c;--sub:#576077;--blue:#394ecc;--soft:#eaeefa;--rule:#d8dae0;--paper:#fff;--warm:#ac4019;--peach:#fff0e4;--green:#14725d;--mono:ui-monospace,Menlo,monospace}
+@media screen{
+html.dark{color-scheme:dark;--bg:#121625;--ink:#f0f1fa;--sub:#b4bdd7;--blue:#a3b4ff;--soft:#242e52;--rule:#343d58;--paper:#1a2135;--warm:#ffaf86;--peach:#39261f;--green:#81dfbe}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 -apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--blue);text-underline-offset:4px}
+.wrap{width:min(1140px,91%);margin:auto}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule)}
+header .wrap,.actions,.meta,.brand,figcaption,.kicker{display:flex;align-items:center;gap:12px}
+header .wrap{height:64px;justify-content:space-between}
+.brand{color:var(--ink);text-decoration:none;font:bold 18px Arial;letter-spacing:-.6px}
+.brand svg{width:32px;color:var(--blue)}
+.brand span{color:var(--blue)}
+button,select{font-weight:600;line-height:1.5;font-family:inherit;font-size:14px;cursor:pointer;padding:7px 12px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:8px}
+button:hover,button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+#bar{position:absolute;bottom:-1px;height:3px;background:var(--blue);width:0}
+.hero{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;padding:54px 0 44px;border-bottom:2px solid var(--ink);gap:12px}
+.tag,.kicker,figcaption,nav b{font:700 13px/1.6 var(--mono);letter-spacing:1px;color:var(--blue)}
+.tag:before,nav b:before{content:"";display:inline-block;background:#fa713c;width:9px;height:9px;margin-right:10px}
+h1{font-size:clamp(32px,4.55vw,59px);line-height:1.28;margin:16px 0 24px;letter-spacing:-.04em}
+h1 span{color:var(--blue);display:block;font-size:.79em;letter-spacing:-.035em}
+.meta{font-size:15px;color:var(--sub);flex-wrap:wrap;gap:8px 20px}
+.meta strong{color:var(--ink)}
+.hero svg{width:100%;color:var(--blue)}
+.layout{display:grid;grid-template-columns:232px minmax(0,800px);gap:8%;align-items:start}
+nav{position:sticky;top:84px;max-height:calc(100vh - 98px);overflow:auto;padding:13px 0}
+nav b{display:block;margin:0 0 15px 12px;color:var(--ink)}
+nav a{display:flex;align-items:center;gap:12px;color:var(--sub);padding:7px 12px;text-decoration:none;font-size:15px;border-radius:6px}
+nav a span{font:13px var(--mono)}
+nav a:hover,nav a[aria-current]{background:var(--soft);color:var(--blue);font-weight:bold}
+section,footer{padding:46px 0;border-bottom:1px solid var(--rule);scroll-margin-top:55px}
+.kicker:after{content:"";flex:1;border-bottom:1px solid var(--rule)}
+.kicker a{order:1;font-size:14px;font-family:inherit;color:var(--sub);letter-spacing:0;text-decoration:none}
+.kicker a:hover{text-decoration:underline}
+h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.025em;line-height:1.42;margin:12px 0 18px;text-wrap:balance}
+p{margin:14px 0}
+.lead{font-size:1.2em;font-weight:600;line-height:1.75}
+ul,ol{padding-left:1.45em}li{margin:8px 0}li::marker{color:var(--blue);font-weight:700}
+aside,figure,table,pre{margin:22px 0}
+aside{background:var(--soft);padding:15px 21px;border-left:3px solid var(--blue)}
+aside strong{color:var(--blue);display:block;font-size:15px}
+.extra{background:var(--peach);border-color:var(--warm)}.extra strong{color:var(--warm)}
+figure{background:var(--paper);border:1px solid var(--rule);padding:22px;border-radius:12px}
+figcaption{margin-bottom:16px;letter-spacing:.4px}
+.flow,.row,.timeline{display:flex;align-items:center;gap:10px;font-size:15px;text-align:center}
+.flow span,.row span{background:var(--soft);border-radius:6px;padding:10px 4px;flex:1}
+.flow i,.row i{font-style:normal;color:var(--blue)}
+.flow .human,.row .human,.bad{color:var(--warm);background:var(--peach)}
+.row+.row,.flow+.flow{margin-top:12px}
+.row b{width:5em;text-align:left}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:16px}
+td,th{border-bottom:1px solid var(--rule);padding:12px 10px;vertical-align:top}
+th{background:var(--soft);color:var(--blue)}
+td:first-child{font-weight:bold;width:22%}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19213a;color:#e4ebff;padding:20px;border-radius:10px;font:14px/1.7 var(--mono)}
+code{font: .9em var(--mono);color:var(--blue)}
+.timeline{display:grid;grid-template-columns:1fr 2fr 1fr;gap:4px 0}
+.timeline span{border-inline:2px solid var(--blue);line-height:1.5;padding:3px 0}
+.timeline em{display:block;color:var(--blue);letter-spacing:-2px;font-style:normal;line-height:1}
+.timeline small{font-size:14px;color:var(--sub)}
+.switch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}
+.state{display:grid;grid-template-columns:6em 1fr 5em;gap:12px;align-items:center;font-size:15px;padding:8px 0}
+.state i{background:currentColor;height:6px;border-radius:5px}
+.state strong{text-align:center}
+.pending{color:var(--blue)}.good{color:var(--green)}.wait{color:var(--sub)}
+#result{margin-bottom:0;padding-top:14px;border-top:1px solid var(--rule)}
+label{display:flex;align-items:baseline;gap:10px;cursor:pointer;padding:10px 0;border-bottom:1px solid var(--rule)}
+input{accent-color:var(--blue);width:18px;height:18px;flex:none}
+footer{font-size:15px;color:var(--sub);padding-bottom:70px}
+footer a{display:inline-block;margin-right:18px}
+select{display:none}
+@media(max-width:930px){
+.layout{display:block;max-width:780px;margin:auto}nav{display:none}select{display:block;max-width:28vw}
+}
+@media(max-width:680px){
+body{font-size:16px}.hero{display:block;padding:32px 0 24px}.hero svg{display:none}
+h1{font-size:clamp(28px,7.95vw,43px)}.meta{gap:6px 12px;font-size:13px}
+.brand{font-size:15px;gap:6px}.brand svg{width:24px}.brand span,#print{display:none}
+.actions{gap:6px}button,select{font-size:13px;padding:7px}
+section{padding:32px 0}figure{padding:14px}
+.flow{flex-direction:column;gap:2px}.flow span{width:100%;padding:6px}.flow i{transform:rotate(90deg);line-height:1.3}
+.row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:5px;font-size:14px}
+.row b{grid-column:1/-1;width:auto}
+td,th{padding:9px 5px;font-size:14px}td:first-child{width:26%}
+.state{gap:5px}.timeline,.timeline small{font-size:13px}.tag,.kicker{font-size:12px}
+}
+@media print{
+@page{size:A4;margin:16mm}
+body{background:white;font-size:11pt;line-height:1.6}
+header,nav,.switch,#reset,footer a[href="#top"]{display:none}
+.wrap{width:100%}.layout{display:block}.hero{padding:8px 0 16px}
+h1{font-size:30pt}h2{font-size:18pt}section,footer{padding:18px 0}
+figure,aside,table,tr,pre,label,li,.hero,footer{break-inside:avoid}
+.kicker,h2,figcaption{break-after:avoid}
+td,th,.flow,.row{font-size:10pt}pre{background:white;color:black;border:1px solid #aaa}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+h3{font-size:1.15em;margin:28px 0 6px;break-after:avoid}
+.arch{text-align:center;font-size:15px}.arch div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.arch span{display:grid;grid-template-rows:subgrid;grid-row:span 4}.arch b,.arch strong{background:var(--soft);border-radius:6px;padding:10px 4px;display:block}
+.arch strong{background:var(--peach);color:var(--warm)}.arch small{font-size:14px;color:var(--sub);display:block}
+.arch em{display:block;font-style:normal;color:var(--blue);padding:6px 0}.arch p{margin:6px}
+@media(max-width:500px){.arch div{gap:4px}.arch,.arch small{font-size:13px}.brand{flex-shrink:0}.actions{min-width:0}select{max-width:24vw}}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+<a class="brand" href="#top"><svg viewBox="0 0 36 28" aria-hidden="true"><path d="M2 3l8 22 8-22 8 22 8-22" fill="none" stroke="currentColor" stroke-width="4"/></svg>WebConf <span>TW 2026</span></a>
+<div class="actions"><select id="jump" aria-label="章節目錄"><option value="s1">01 從操作到委託</option><option value="s2">02 前端與任務狀態</option><option value="s3">03 SSE 與事件設計</option><option value="s4">04 MCP 與業務能力</option><option value="s5">05 整體架構</option><option value="s6">06 人工確認</option><option value="s7">07 脈絡與記憶</option><option value="s8">08 工程師的能力</option><option value="s9">09 既有網站導入路線</option><option value="s10">10 三場演講的啟發</option></select><button id="theme">深色模式</button><button id="print">列印</button></div></div><div id="bar"></div></header>
+<div class="wrap">
+<div class="hero"><div><div class="tag">WebConf TW 2026　 /　跨場心得</div>
+<h1>從傳統網站走向 Agentic AI<span>當人與 Agent 都能操作網站</span></h1>
+<div class="meta"><time datetime="2026-12-12">2026.12.12</time><strong>前端體驗 × 工具呼叫 × 產品架構</strong></div></div><svg viewBox="0 0 440 244" role="img" aria-label="從三場演講的不同觀點整理出一份心得">
+<defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="currentColor" opacity=".2"/></pattern></defs>
+<rect width="440" height="244" fill="url(#dots)"/>
+<g fill="none" stroke="currentColor" stroke-width="3">
+<path d="M38 122H397M84 122C144 122 101 43 162 43H274C334 43 299 122 356 122M84 122C144 122 101 201 162 201H274C334 201 299 122 356 122"/>
+<g fill="var(--paper)"><circle cx="38" cy="122" r="22"/><rect x="362" y="90" width="55" height="64" rx="8"/></g>
+<path d="M26 122h23m-9-9 10 9-10 9M375 107h29m-29 12h29m-29 12h17"/>
+<g fill="currentColor"><circle cx="84" cy="122" r="5"/><circle cx="347" cy="122" r="5"/><circle cx="200" cy="43" r="24"/><circle cx="251" cy="201" r="24"/></g></g>
+<rect x="144" y="101" width="42" height="42" rx="6" transform="rotate(45 165 122)" fill="#fa713c"/>
+<path d="M187 43l9 9 17-19M238 201l9 9 17-19" fill="none" stroke="var(--bg)" stroke-width="4"/>
+<g fill="#17203b"><circle cx="156" cy="122" r="2.5"/><circle cx="165" cy="122" r="2.5"/><circle cx="174" cy="122" r="2.5"/></g></svg></div><div class="layout">
+<nav aria-label="閱讀目錄"><b>目錄 ／ 10 章</b><a href="#s1"><span>01</span>從操作到委託</a><a href="#s2"><span>02</span>前端與任務狀態</a><a href="#s3"><span>03</span>SSE 與事件設計</a><a href="#s4"><span>04</span>MCP 與業務能力</a><a href="#s5"><span>05</span>整體架構</a><a href="#s6"><span>06</span>人工確認</a><a href="#s7"><span>07</span>脈絡與記憶</a><a href="#s8"><span>08</span>工程師的能力</a><a href="#s9"><span>09</span>既有網站導入路線</a><a href="#s10"><span>10</span>三場演講的啟發</a></nav>
+<main>
+<section id="s1"><div class="kicker">01　從操作到委託</div>
+<h2>當使用者說「幫我把王小明上週的訂單退掉」</h2>
+<p class="lead">一句話省下了搜尋、切換頁面和填表的時間，卻也省略了幾個重要決定。是哪一位王小明？哪張訂單？誰同意退這筆錢？</p>
+<p>讀完三場演講，我最在意的是，當人把操作委託給 Agent，網站要怎麼把這些決定交回正確的人手中？三位講者分別從畫面、執行流程和產品架構回答了這個問題。</p>
+<table><thead>
+<tr><th scope="col">講者與筆記</th><th scope="col">案例</th><th scope="col">我帶走的問題</th></tr></thead><tbody>
+<tr><td><a href="webconf-2026-agentic-ai-frontend.html">Summer Tang</a></td><td>CareerWise 職涯諮詢</td><td>三位顧問只完成兩份分析，畫面該怎麼交代？</td></tr>
+<tr><td><a href="webconf-2026-pjchender-agent.html">PJCHENder 陳柏融</a></td><td>訂單退款</td><td>Agent 提出退款後，誰能讓它繼續？</td></tr>
+<tr><td><a href="webconf-2026-ian-agent-as-user.html">Ian 陳葵懋</a></td><td>跨部門會議</td><td>外部 Agent 跳過畫面後，誰來檢查寄送權限？</td></tr></tbody>
+</table>
+<figure><figcaption>傳統訂單頁 ／ 人逐步操作</figcaption><div class="flow"><span>搜尋客戶</span><i>→</i><span>選取訂單</span><i>→</i><span>核對金額</span><i>→</i><span>確認退款</span><i>→</i><span>查看結果</span></div></figure>
+<figure><figcaption>委託 Agent ／ 橘色為人需要做的決定</figcaption><div class="flow"><span>提出需求</span><i>→</i><span>查詢候選</span><i>→</i><span class="human">本人選擇客戶</span><i>→</i><span class="human">本人核准退款</span><i>→</i><span>執行並回報</span></div></figure>
+<table><thead>
+<tr><th scope="col">設計面向</th><th scope="col">傳統網站</th><th scope="col">導入 Agent 後</th></tr></thead><tbody>
+<tr><td>操作方式</td><td>按鈕、表單與選單</td><td>自然語言搭配可以操作的元件</td></tr>
+<tr><td>流程控制</td><td>預先定義步驟</td><td>依工具結果與規則決定下一步</td></tr>
+<tr><td>使用者角色</td><td>逐步操作</td><td>委託任務、補充資訊與核准</td></tr>
+<tr><td>前端呈現</td><td>查詢資料與操作結果</td><td>顯示進度、決策點和結果</td></tr>
+<tr><td>後端設計</td><td>提供頁面所需 API</td><td>將業務能力封裝為可重用的工具</td></tr>
+<tr><td>狀態管理</td><td>載入、成功、失敗</td><td>等待核准、部分完成、中斷、結果待確認</td></tr></tbody>
+</table>
+<aside><strong>我的取捨</strong>如果人已經在正確的訂單頁，保留退款按鈕更直接。當他只記得客戶姓名和大概的日期，Agent 才有機會替他省下跨頁查找的工作。</aside>
+</section>
+<section id="s2"><div class="kicker">02　前端與任務狀態</div>
+<h2>前端要讓人知道，哪些結果仍然可以用</h2>
+<p>CareerWise 同時請三位 AI 顧問分析「該辭職學前端，還是邊工作邊學？」每位顧問的速度不同。假如整頁共用一個載入狀態，最後一位逾時就可能讓前兩份成果一起消失。</p>
+<table><thead>
+<tr><th scope="col">AI 顧問</th><th scope="col">執行狀態</th><th scope="col">報告如何處理</th></tr></thead><tbody>
+<tr><td>市場分析師</td><td><span class="good">完成</span></td><td>保留就業市場分析</td></tr>
+<tr><td>成長顧問</td><td><span class="good">完成</span></td><td>保留學習規劃</td></tr>
+<tr><td>實戰教練</td><td><span class="bad">逾時</span></td><td>標明缺少實戰建議</td></tr></tbody>
+</table>
+<p>我會用步驟識別碼追蹤每位顧問，收到新事件就更新原來那一列。使用者中途停止時，保留已完成的分析，只把仍在執行的項目標為「已停止」。</p>
+<aside><strong>畫面該呈現什麼？</strong>如果知識庫查詢失敗，模型仍能回答，使用者需要知道這次缺少資料佐證。這會影響他如何採信答案。內部除錯紀錄則留給工程團隊。</aside>
+</section>
+<section id="s3"><div class="kicker">03　SSE 與事件設計</div>
+<h2>SSE 讓使用者提早看到進展</h2>
+<p>Summer 和 PJCHENder 都談到 Server-Sent Events（SSE）。使用者送出一次提問後，伺服器可以沿著同一份 HTTP 回應持續傳回進度和文字。需要人做決定時，前端再送出下一次請求。</p>
+<table><thead>
+<tr><th scope="col">PJCHENder 現場示範</th><th scope="col">首字出現</th><th scope="col">完整回答</th></tr></thead><tbody>
+<tr><td>一次性回應</td><td>8,141 ms</td><td>8,141 ms</td></tr>
+<tr><td>SSE 串流</td><td>145 ms</td><td>8,138 ms</td></tr></tbody>
+</table>
+<p>這次量測的總耗時只差 3 毫秒，首字卻提早了近 8 秒。Ian 的案例又提醒我，若文字必須先通過審查才顯示，分段大小也會影響等待時間。這組示範數字無法直接套用到所有產品。</p>
+<h3>前後端要一起定義事件的意思</h3>
+<p>以下用虛構訂單示範 SSE 格式。前端用工具回傳的訂單編號與金額繪製選項。每個事件以空行分隔，<code>data:</code> 裡的欄位由應用程式約定。</p>
+<pre>data: {"type":"status","message":"正在分析問題"}
+
+data: {"type":"tool-start","id":"q1","tool":"searchOrders"}
+
+data: {"type":"tool-result","id":"q1","orders":[{"id":"A1003","amountTWD":890},{"id":"A1004","amountTWD":1200},{"id":"A1005","amountTWD":7490}]}
+
+data: {"type":"text-delta","content":"已找到三筆訂單，請選擇。"}
+
+data: {"type":"done"}
+
+</pre>
+<table><thead>
+<tr><th scope="col">事件</th><th scope="col">前端回應</th></tr></thead><tbody>
+<tr><td>status</td><td>顯示目前進度</td></tr>
+<tr><td>tool-start / tool-result</td><td>依同一個識別碼更新工具卡，取得明細後顯示訂單表</td></tr>
+<tr><td>text-delta</td><td>把新增的文字接到同一則回答</td></tr>
+<tr><td>approval-required</td><td>在後續退款流程顯示確認卡</td></tr>
+<tr><td>error</td><td>交代失敗步驟與可行的下一步</td></tr>
+<tr><td>done</td><td>表示這輪回應完成，退款狀態另看交易結果</td></tr></tbody>
+</table>
+<aside><strong>實作時容易忽略的細節</strong>CareerWise 用 fetch 送出 POST 並讀取串流。網路片段可能切在中文字或事件中間，必須逐段解碼、收齊事件再解析。使用者停止生成時，後端也要把取消訊號傳給模型。若退款已送出，停止接收串流無法撤銷交易，仍須查證結果。</aside>
+</section>
+<section id="s4"><div class="kicker">04　MCP 與業務能力</div>
+<h2>設計 MCP 工具時，從使用者要完成的任務開始</h2>
+<p>Ian 的會議案例讓我重新思考 API 的粒度。要找業務部和法務部的共同空檔，既有 API 可能要依序查部門、成員、行事曆、事件與會議室。若逐支包成工具，Agent 每次都得重新組合這套流程。</p>
+<figure><figcaption>以業務能力為起點 ／ Capability First</figcaption><div class="flow"><span>指定參與者與條件</span><i>→</i><span>產品計算交集</span><i>→</i><span>回傳候選時段與理由</span></div></figure>
+<table><thead>
+<tr><th scope="col">能力</th><th scope="col">工具名稱示意</th><th scope="col">操作界線</th></tr></thead><tbody>
+<tr><td>找共同空檔</td><td>find_meeting_slots</td><td>唯讀，提供時段、忙碌摘要與實際篩選條件</td></tr>
+<tr><td>建立草稿</td><td>create_meeting_draft</td><td>寫入草稿，可修改</td></tr>
+<tr><td>寄送邀請</td><td>send_meeting_invitation</td><td>影響其他人，寄送前確認</td></tr></tbody>
+</table>
+<p>例如找不到空檔時，如果系統同時限制「必須有實體會議室」，就該把這個條件帶回來，讓人決定能否改成線上會議。只說「大家都沒空」會讓使用者做出錯誤判斷。</p>
+<aside><strong>我的心得</strong>把需要一起計算的工作封裝起來，把需要分別授權的動作拆開。既有服務負責業務規則，MCP（Model Context Protocol）讓其他 AI 平台也能使用這些能力。</aside>
+</section>
+<section id="s5"><div class="kicker">05　整體架構</div>
+<h2>SSE 和 MCP 在同一個產品裡如何分工？</h2>
+<p>前兩場具體示範 SSE，Ian 則聚焦內建 Agent 與對外提供的 MCP 工具。兩者可以獨立採用。網站可以串流回答，也可以讓模型直接選用內部工具，不必先建置 MCP Server。</p>
+<figure class="arch"><figcaption>三種入口，共用同一套業務規則 ／ 綜合示意</figcaption>
+<div>
+<span><b>傳統網站<small>人操作表單</small></b><em>HTTP 請求與回應</em><b>Web API</b><em>↓</em></span>
+<span><b>網站內建 AI<small>人提出任務</small></b><em>HTTP POST 提問<br>SSE 串流回應</em><b>Agent Runtime<small>協調模型與工具</small></b><em>↓</em></span>
+<span><b>外部 Agent<small>其他 AI 平台</small></b><em>MCP 工具呼叫</em><b>MCP Server<small>驗證工具請求</small></b><em>↓</em></span>
+</div>
+<strong>共用業務服務<small>驗證身分、權限、業務規則與執行狀態</small></strong>
+<p>↕</p><b>資料庫與外部服務</b></figure>
+<table><thead>
+<tr><th scope="col">角色</th><th scope="col">負責的工作</th></tr></thead><tbody>
+<tr><td>Frontend</td><td>呈現進度、可操作的資料與確認選項</td></tr>
+<tr><td>SSE</td><td>持續把伺服器事件送到前端</td></tr>
+<tr><td>LLM</td><td>理解意圖、提出工具呼叫、根據結果決定下一步</td></tr>
+<tr><td>Harness / Runtime</td><td>組裝脈絡、呼叫模型、分派工具、暫停與恢復流程</td></tr>
+<tr><td>MCP</td><td>讓用戶端探索並呼叫服務提供的工具，也可存取資源</td></tr>
+<tr><td>共用業務服務</td><td>執行權限檢查、資料驗證與真正的讀寫操作</td></tr></tbody>
+</table>
+<aside><strong>能呼叫工具，可以看到多少資料？</strong>Ian 把授權拆成三個問題。平台代表誰？獲准使用哪些工具？這個人在產品裡能讀取哪些資料？例如 Amy 可以查兩個部門的共同空檔，卻未必有權查看同事的行程標題。</aside>
+<p>例如模型提出查訂單，伺服器查完資料後，前端可以直接用工具結果繪製既有表格。若使用者說「打開這張」，則由瀏覽器執行導頁，等畫面切換成功再回報。內建 Agent 需要外部能力時，也能透過 MCP Client 連接其他 MCP Server。</p>
+</section>
+<section id="s6"><div class="kicker">06　人工確認</div>
+<h2>按下「同意退款」後，錢真的退了嗎？</h2>
+<figure><figcaption>Human in the Loop ／ 人在執行前有權拒絕</figcaption><div class="flow"><span>提出退款</span><i>→</i><span class="human">本人核對並同意</span><i>→</i><span>後端執行</span><i>→</i><span>查證結果</span></div></figure>
+<p>訂單 A1005、金額 NT$ 7,490。使用者同意的是這一筆退款。確認後若連線中斷，交易可能已經完成。此時畫面應顯示「結果待確認」，先查詢原操作的狀態，避免重複送出。</p>
+<table><thead>
+<tr><th scope="col">操作類型</th><th scope="col">例子</th><th scope="col">建議的介入方式</th></tr></thead><tbody>
+<tr><td>唯讀查詢</td><td>訂單、庫存</td><td>在授權範圍內自動執行</td></tr>
+<tr><td>分析建議</td><td>職涯分析、商品比較</td><td>提供依據與限制</td></tr>
+<tr><td>建立草稿</td><td>會議、郵件</td><td>依授權建立，允許修改</td></tr>
+<tr><td>重要寫入</td><td>退款、寄送邀請</td><td>執行前核對對象與內容</td></tr>
+<tr><td>高影響操作</td><td>大量刪除、權限異動</td><td>額外驗證與嚴格授權</td></tr></tbody>
+</table>
+<aside class="extra"><strong>我會用這個情境驗收</strong>如果網頁把未核准草稿的寄送按鈕變灰，外部 Agent 直接呼叫寄送工具時，共用服務也應拒絕。前端負責提示，服務端負責守住規則。</aside>
+</section>
+<section id="s7"><div class="kicker">07　脈絡與記憶</div>
+<h2>Agent 記住了什麼？下次還能使用嗎？</h2>
+<p>「第二張可以退款嗎？」需要上一輪的查詢結果。「打開這張訂單」則需要當前頁面的脈絡。如果等待期間使用者切換了頁面，操作卡仍應明確標出原本的目標。</p>
+<table><thead>
+<tr><th scope="col">資料來源</th><th scope="col">例子</th><th scope="col">使用前要確認</th></tr></thead><tbody>
+<tr><td>頁面脈絡</td><td>選取的訂單、尚未送出的表單</td><td>頁面或目標是否已改變</td></tr>
+<tr><td>短期記憶</td><td>本輪對話、查詢結果</td><td>指涉的資料是否仍有效</td></tr>
+<tr><td>長期記憶</td><td>職涯目標、個人偏好</td><td>本人能否更正、拒絕或刪除</td></tr>
+<tr><td>企業知識</td><td>會議室規定、內部文件</td><td>版本是否有效，使用者是否仍有權讀取</td></tr></tbody>
+</table>
+<p>Summer 的例子是替朋友詢問轉職，系統卻推斷本人想轉職。CareerWise 在使用者刪除錯誤記憶時同步記錄拒絕，避免相似的問題又把同一個推論寫回去。</p>
+<p>Ian 的例子則是文件撤權。即使上個月可以閱讀，今天重新組裝 Context 時，也要檢查索引、摘要與記憶有沒有把已撤權的內容帶回來。</p>
+<aside><strong>我的心得</strong>我會把「應該忘記什麼」也寫進驗收條件。刪除錯誤的職涯目標後，再開新對話問相似問題，確認它沒有重新成為建議的前提。</aside>
+</section>
+<section id="s8"><div class="kicker">08　工程師的能力</div>
+<h2>工程師要能判斷，系統在哪一步做錯了</h2>
+<p>三個月後有人問「當時為什麼推薦週三上午？」只留下對話文字，可能已經查不到當時生效的會議室規則。Ian 用一次任務（Run）串起每次呼叫（Call），讓團隊回查採用的條件、資料版本、工具結果和審查紀錄。</p>
+<table><thead>
+<tr><th scope="col">領域</th><th scope="col">值得練習的能力</th></tr></thead><tbody>
+<tr><td>前端</td><td>SSE、Fetch Streaming、狀態機與中斷處理</td></tr>
+<tr><td>AI 互動</td><td>Generative UI、Tool Calling、人工核准</td></tr>
+<tr><td>後端</td><td>Agent Runtime、非同步工作、取消與安全重試</td></tr>
+<tr><td>系統整合</td><td>MCP、API 設計、業務能力封裝</td></tr>
+<tr><td>資料管理</td><td>Context Engineering、RAG、記憶的更新與失效</td></tr>
+<tr><td>系統治理</td><td>身分授權、可觀測性、決策稽核與成本</td></tr>
+<tr><td>軟體交付</td><td>規格驅動開發、多代理協作與可重現的驗收條件</td></tr></tbody>
+</table>
+<p>外部 Agent 透過 MCP 使用服務時，產品能記錄自己接到的工具請求與回傳結果。要還原外部平台的完整決策，仍需平台提供相應紀錄。團隊也要先決定紀錄的讀取權限與保存期限。</p>
+</section>
+<section id="s9"><div class="kicker">09　既有網站導入路線</div>
+<h2>既有網站可以先挑一項任務試做</h2>
+<p>以 ASP.NET Core 訂單網站為例，我會先保留熟悉的操作頁面，從唯讀查詢開始。每一階段都用同一筆訂單驗證，等流程有明確效益再擴大範圍。</p>
+<table><thead>
+<tr><th scope="col">階段</th><th scope="col">實作內容</th><th scope="col">驗收重點</th></tr></thead><tbody>
+<tr><td>01　AI Chat</td><td>Razor Pages、Fetch、SSE</td><td>逐段顯示回答，能分辨取消與斷線</td></tr>
+<tr><td>02　工具呼叫</td><td>Agent Service 呼叫既有訂單服務</td><td>只回傳有權查閱的訂單，區分空結果與錯誤</td></tr>
+<tr><td>03　互動介面</td><td>訂單表、頁面脈絡、退款確認卡</td><td>同名客戶可選擇，拒絕後不執行退款</td></tr>
+<tr><td>04　對外整合</td><td>有跨平台需求時加入 MCP Server</td><td>三種入口都遵守相同業務規則</td></tr>
+<tr><td>05　上線驗證</td><td>記憶、稽核、成本與監控</td><td>撤權後資料不再出現，斷線後可查回交易狀態</td></tr></tbody>
+</table>
+<h3>ASP.NET Core 專案分工示意</h3>
+<pre>ASP.NET Core
+├─ Web UI / Razor Pages
+│  └─ 對話、SSE、訂單表與核准卡
+├─ Agent Service
+│  └─ 模型、工具分派、Context 與 Memory
+├─ MCP Server
+│  └─ 對外提供 Tools 與 Resources
+├─ Business Service
+│  └─ 共用驗證、授權與業務規則
+└─ Database / External API</pre>
+<p>這是我的導入順序建議。身分驗證與必要的操作紀錄要從第一次接觸真實資料就開始，最後一階段再整體驗證。</p>
+</section>
+<section id="s10"><div class="kicker">10　三場演講的啟發</div>
+<h2>把操作交給 Agent，讓人保有決策權</h2><ol><li><b>Summer Tang 讓我重新理解前端的責任。</b> 畫面要能交代過程，尤其在只有兩位顧問完成分析時，讓人知道手上的答案少了什麼。</li>
+<li><b>PJCHENder 讓我看見介入時機的重要性。</b> 顯示退款成功以前，系統要分清楚提案、核准、執行與結果。</li>
+<li><b>Ian 讓我把視角拉到整個產品。</b> 即使外部 Agent 完全跳過網頁，產品依然要能判斷誰有權執行，以及事後如何查證。</li></ol>
+<p class="lead">下次設計網站，我會同時走一次人的操作路徑和 Agent 的工具呼叫路徑，看看兩條路是否都能在該停下來的地方停下來。</p>
+<aside><strong>帶回團隊的一個問題</strong>如果明天拿掉這個頁面，哪些業務規則會跟著消失？從這些規則開始盤點，就能找出導入 Agent 前最需要補強的地方。</aside>
+<h3>設計審查時，試走這六個情境</h3>
+<p>逐項測試後再勾選。進度只保留在目前頁面。</p>
+<label><input type="checkbox">一位顧問逾時，另外兩份分析仍可閱讀，且報告標出缺少的觀點。</label>
+<label><input type="checkbox">回答中途斷線，畫面保留已收到的文字，並提示內容可能不完整。</label>
+<label><input type="checkbox">查到同名客戶時，Agent 等待使用者選擇，沒有自行決定退款對象。</label>
+<label><input type="checkbox">核准退款後斷線，系統先查原交易狀態，避免重複退款。</label>
+<label><input type="checkbox">未確認的邀請從網站、內建 Agent 或外部 MCP 送出時，服務都會攔下。</label>
+<label><input type="checkbox">撤銷文件權限後，新對話無法從索引、摘要或記憶取回原文內容。</label>
+<div class="actions"><output id="count" aria-live="polite">已檢查 0 / 6</output><button id="reset">清除勾選</button></div>
+</section>
+<footer><b>閱讀來源與整理說明</b>
+<p>本文綜合以下三份 WebConf Taiwan 2026 會議筆記。整體架構圖、事件範例與 ASP.NET Core 導入路線為延伸整理。</p>
+<a href="webconf-2026-agentic-ai-frontend.html">從畫資料到畫過程 ↗</a>
+<a href="webconf-2026-pjchender-agent.html">從串接 Agent 看前端的新戰場 ↗</a>
+<a href="webconf-2026-ian-agent-as-user.html">當 Agent 成為另一個 User ↗</a>
+<p><a href="#top">回到頁首 ↑</a></p></footer></main></div></div>
+<script>
+const byId=id=>document.getElementById(id);
+const jump=byId('jump'), links=[...document.querySelectorAll('nav a')];
+const chapters=[...document.querySelectorAll('section')];
+jump.onchange=()=>{if(jump.value)location.hash=jump.value};
+jump.add(new Option('章節目錄',''),0);
+jump.options[0].disabled=true;
+jump.add(new Option('回到頁首','top'));
+function track(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  let index=chapters.length-1;
+  if(scrollY<max-1) while(index>0 && chapters[index].getBoundingClientRect().top>100) index--;
+  byId('bar').style.width=Math.min(100,100*scrollY/(max||1))+'%';
+  jump.selectedIndex=chapters[0].getBoundingClientRect().top>100?0:index+1;
+  if(links[index].hasAttribute('aria-current'))return;
+  links.forEach(a=>a.removeAttribute('aria-current'));
+  const a=links[index],nav=a.parentElement;
+  a.setAttribute('aria-current','location');
+  if(a.offsetTop<nav.scrollTop || a.offsetTop+a.offsetHeight>nav.scrollTop+nav.clientHeight) nav.scrollTop=a.offsetTop-nav.clientHeight/2;
+}
+addEventListener('scroll',track,{passive:true});
+addEventListener('resize',track);
+track();
+byId('theme').onclick=event=>{
+  const dark=document.documentElement.classList.toggle('dark');
+  event.currentTarget.textContent=dark?'淺色模式':'深色模式';
+};
+byId('print').onclick=()=>window.print();
+const checks=[...document.querySelectorAll('input')];
+function countChecks(){byId('count').textContent='已檢查 '+checks.filter(c=>c.checked).length+' / '+checks.length}
+checks.forEach(c=>c.onchange=countChecks);
+byId('reset').onclick=()=>{checks.forEach(c=>c.checked=false);countChecks()};
+addEventListener('pageshow',countChecks);
+</script></body></html>
