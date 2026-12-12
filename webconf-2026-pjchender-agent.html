@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23394ecc'/%3E%3Cpath d='M10 8h4v16h-4zm8 0h4v16h-4z' fill='white'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 都會寫程式了，前端還剩下什麼？從串接 Agent 看前端的新戰場｜PJCHENder 陳柏融 · WebConf Taiwan 2026</title>
+<style>
+:root{--bg:#faf9f5;--ink:#18203c;--sub:#576077;--blue:#394ecc;--soft:#eaeefa;--rule:#d8dae0;--paper:#fff;--warm:#ac4019;--peach:#fff0e4;--green:#14725d;--mono:ui-monospace,Menlo,monospace}
+@media screen{
+html.dark{color-scheme:dark;--bg:#121625;--ink:#f0f1fa;--sub:#b4bdd7;--blue:#a3b4ff;--soft:#242e52;--rule:#343d58;--paper:#1a2135;--warm:#ffaf86;--peach:#39261f;--green:#81dfbe}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 -apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--blue);text-underline-offset:4px}
+.wrap{width:min(1140px,91%);margin:auto}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule)}
+header .wrap,.actions,.meta,.brand,figcaption,.kicker{display:flex;align-items:center;gap:12px}
+header .wrap{height:64px;justify-content:space-between}
+.brand{color:var(--ink);text-decoration:none;font:bold 18px Arial;letter-spacing:-.6px}
+.brand svg{width:32px;color:var(--blue)}
+.brand span{color:var(--blue)}
+button,select{font-weight:600;line-height:1.5;font-family:inherit;font-size:14px;cursor:pointer;padding:7px 12px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:8px}
+button:hover,button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+#bar{position:absolute;bottom:-1px;height:3px;background:var(--blue);width:0}
+.hero{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;padding:54px 0 44px;border-bottom:2px solid var(--ink);gap:12px}
+.tag,.kicker,figcaption,nav b{font:700 13px/1.6 var(--mono);letter-spacing:1px;color:var(--blue)}
+.tag:before,nav b:before{content:"";display:inline-block;background:#fa713c;width:9px;height:9px;margin-right:10px}
+h1{font-size:clamp(32px,4.55vw,59px);line-height:1.28;margin:16px 0 24px;letter-spacing:-.04em}
+h1 span{color:var(--blue);display:block;font-size:.79em;letter-spacing:-.035em}
+.meta{font-size:15px;color:var(--sub);flex-wrap:wrap;gap:8px 20px}
+.meta strong{color:var(--ink)}
+.hero svg{width:100%;color:var(--blue)}
+.layout{display:grid;grid-template-columns:232px minmax(0,800px);gap:8%;align-items:start}
+nav{position:sticky;top:84px;max-height:calc(100vh - 98px);overflow:auto;padding:13px 0}
+nav b{display:block;margin:0 0 15px 12px;color:var(--ink)}
+nav a{display:flex;align-items:center;gap:12px;color:var(--sub);padding:7px 12px;text-decoration:none;font-size:15px;border-radius:6px}
+nav a span{font:13px var(--mono)}
+nav a:hover,nav a[aria-current]{background:var(--soft);color:var(--blue);font-weight:bold}
+section,footer{padding:46px 0;border-bottom:1px solid var(--rule);scroll-margin-top:55px}
+.kicker:after{content:"";flex:1;border-bottom:1px solid var(--rule)}
+.kicker a{order:1;font-size:14px;font-family:inherit;color:var(--sub);letter-spacing:0;text-decoration:none}
+.kicker a:hover{text-decoration:underline}
+h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.025em;line-height:1.42;margin:12px 0 18px;text-wrap:balance}
+p{margin:14px 0}
+.lead{font-size:1.2em;font-weight:600;line-height:1.75}
+ul,ol{padding-left:1.45em}li{margin:8px 0}li::marker{color:var(--blue);font-weight:700}
+aside,figure,table,pre{margin:22px 0}
+aside{background:var(--soft);padding:15px 21px;border-left:3px solid var(--blue)}
+aside strong{color:var(--blue);display:block;font-size:15px}
+.extra{background:var(--peach);border-color:var(--warm)}.extra strong{color:var(--warm)}
+figure{background:var(--paper);border:1px solid var(--rule);padding:22px;border-radius:12px}
+figcaption{margin-bottom:16px;letter-spacing:.4px}
+.flow,.row,.timeline{display:flex;align-items:center;gap:10px;font-size:15px;text-align:center}
+.flow span,.row span{background:var(--soft);border-radius:6px;padding:10px 4px;flex:1}
+.flow i,.row i{font-style:normal;color:var(--blue)}
+.flow .human,.row .human,.bad{color:var(--warm);background:var(--peach)}
+.row+.row,.flow+.flow{margin-top:12px}
+.row b{width:5em;text-align:left}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:16px}
+td,th{border-bottom:1px solid var(--rule);padding:12px 10px;vertical-align:top}
+th{background:var(--soft);color:var(--blue)}
+td:first-child{font-weight:bold;width:22%}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19213a;color:#e4ebff;padding:20px;border-radius:10px;font:14px/1.7 var(--mono)}
+code{font: .9em var(--mono);color:var(--blue)}
+.timeline{display:grid;grid-template-columns:1fr 2fr 1fr;gap:4px 0}
+.timeline span{border-inline:2px solid var(--blue);line-height:1.5;padding:3px 0}
+.timeline em{display:block;color:var(--blue);letter-spacing:-2px;font-style:normal;line-height:1}
+.timeline small{font-size:14px;color:var(--sub)}
+.switch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}
+.state{display:grid;grid-template-columns:6em 1fr 5em;gap:12px;align-items:center;font-size:15px;padding:8px 0}
+.state i{background:currentColor;height:6px;border-radius:5px}
+.state strong{text-align:center}
+.pending{color:var(--blue)}.good{color:var(--green)}.wait{color:var(--sub)}
+#result{margin-bottom:0;padding-top:14px;border-top:1px solid var(--rule)}
+label{display:flex;align-items:baseline;gap:10px;cursor:pointer;padding:10px 0;border-bottom:1px solid var(--rule)}
+input{accent-color:var(--blue);width:18px;height:18px;flex:none}
+footer{font-size:15px;color:var(--sub);padding-bottom:70px}
+footer a{display:inline-block;margin-right:18px}
+select{display:none}
+@media(max-width:930px){
+.layout{display:block;max-width:780px;margin:auto}nav{display:none}select{display:block;max-width:28vw}
+}
+@media(max-width:680px){
+body{font-size:16px}.hero{display:block;padding:32px 0 24px}.hero svg{display:none}
+h1{font-size:clamp(28px,7.95vw,43px)}.meta{gap:6px 12px;font-size:13px}
+.brand{font-size:15px;gap:6px}.brand svg{width:24px}.brand span,#print{display:none}
+.actions{gap:6px}button,select{font-size:13px;padding:7px}
+section{padding:32px 0}figure{padding:14px}
+.flow{flex-direction:column;gap:2px}.flow span{width:100%;padding:6px}.flow i{transform:rotate(90deg);line-height:1.3}
+.row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:5px;font-size:14px}
+.row b{grid-column:1/-1;width:auto}
+td,th{padding:9px 5px;font-size:14px}td:first-child{width:26%}
+.state{gap:5px}.timeline,.timeline small{font-size:13px}.tag,.kicker{font-size:12px}
+}
+@media print{
+@page{size:A4;margin:16mm}
+body{background:white;font-size:11pt;line-height:1.6}
+header,nav,.switch,#reset,footer a:last-child{display:none}
+.wrap{width:100%}.layout{display:block}.hero{padding:8px 0 16px}
+h1{font-size:30pt}h2{font-size:18pt}section,footer{padding:18px 0}
+figure,aside,table,tr,pre,label,li,.hero,footer{break-inside:avoid}
+.kicker,h2,figcaption{break-after:avoid}
+td,th,.flow,.row{font-size:10pt}pre{color:black;border:1px solid #aaa}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+
+h1{font-size:clamp(29px,4.15vw,54px);text-wrap:balance}
+h1 span{margin-top:10px}
+.hero svg{max-width:430px}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:15px}
+.demo div{border-top:2px solid var(--blue);padding-top:10px}
+.demo output{display:block;min-height:4em;color:var(--blue);font-weight:bold}
+.demo small,figcaption small{color:var(--sub)}
+progress{display:block;width:100%;height:10px;margin:10px 0;accent-color:var(--blue)}
+button:disabled{opacity:.55;cursor:default;color:var(--sub);background:var(--paper)}
+#approve{background:var(--blue);color:var(--bg)}
+#approve:disabled{background:var(--soft);color:var(--sub)}
+@media(max-width:680px){h1{font-size:clamp(25px,8.1vw,40px)}.kicker{gap:4px;letter-spacing:0}.kicker a{font-size:12px}.demo{gap:10px}.demo output{min-height:6em}}
+@media print{.demo output,progress,.live,#result{display:none}pre{background:white}h1{font-size:24pt}}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+<a class="brand" href="#top"><svg viewBox="0 0 36 28" aria-hidden="true"><path d="M2 3l8 22 8-22 8 22 8-22" fill="none" stroke="currentColor" stroke-width="4"/></svg>WebConf <span>TW 2026</span></a>
+<div class="actions"><select id="jump" aria-label="章節目錄"><option value="s1">01 三分鐘掌握重點</option><option value="s2">02 前端的價值</option><option value="s3">03 退款的三條路徑</option><option value="s4">04 UI、Harness 與 Model</option><option value="s5">05 串流與等待時間</option><option value="s6">06 事件與對話紀錄</option><option value="s7">07 生成式 UI</option><option value="s8">08 工具呼叫的來回</option><option value="s9">09 前端工具與頁面情境</option><option value="s10">10 人工確認與退款</option><option value="s11">11 三種工具呼叫比較</option><option value="s12">12 設計審查清單</option></select><button id="theme">深色模式</button><button id="print">列印</button></div></div><div id="bar"></div></header>
+<div class="wrap">
+<div class="hero"><div><div class="tag">SESSION NOTES　 /　DAY 2　·　F 棟</div>
+<h1>AI 都會寫程式了，<br>前端還剩下什麼？<span>從串接 Agent 看前端的新戰場</span></h1>
+<div class="meta"><strong>PJCHENder 陳柏融</strong><span>TSMC 軟體工程師</span><time datetime="2026-12-12T16:15:00+08:00">2026.12.12　16:15–17:00</time></div></div>
+<svg viewBox="0 0 420 260" role="img" aria-label="查到訂單 A1005 後，退款流程停下來等待使用者決定">
+<defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="currentColor" opacity=".28"/></pattern></defs>
+<rect width="420" height="260" fill="url(#dots)"/>
+<g stroke="currentColor" stroke-width="3" fill="var(--paper)" stroke-linejoin="round">
+<rect x="18" y="37" width="204" height="151" rx="12"/><path d="M18 66H222"/>
+<path d="M36 51h4m6 0h4m6 0h4" stroke-width="5"/>
+<path d="M40 92h105m-105 46h90m-90 22h60" opacity=".32" stroke-width="7"/>
+<path d="M40 115H184" stroke-width="7"/>
+<rect x="151" y="97" width="239" height="130" rx="12"/>
+<rect x="173" y="177" width="86" height="30" rx="6"/><rect x="271" y="177" width="86" height="30" rx="6" fill="currentColor"/>
+<path d="M210 186l12 12m0-12-12 12M306 192l6 6 11-13" fill="none"/><path d="M306 192l6 6 11-13" stroke="var(--paper)" fill="none"/>
+</g><g font-family="monospace" fill="var(--ink)" font-weight="bold"><text x="174" y="126" font-size="14">REFUND / A1005</text><text x="174" y="158" font-size="25">NT$ 7,490</text></g>
+<circle cx="364" cy="97" r="25" fill="#fa713c"/><path d="M357 86v22m14-22v22" stroke="#18203c" stroke-width="6"/></svg></div>
+<div class="layout"><nav aria-label="章節導覽"><b>目錄 ／ 12 章</b>
+<a href="#s1"><span>01</span>三分鐘掌握重點</a>
+<a href="#s2"><span>02</span>前端的價值</a>
+<a href="#s3"><span>03</span>退款的三條路徑</a>
+<a href="#s4"><span>04</span>UI、Harness 與 Model</a>
+<a href="#s5"><span>05</span>串流與等待時間</a>
+<a href="#s6"><span>06</span>事件與對話紀錄</a>
+<a href="#s7"><span>07</span>生成式 UI</a>
+<a href="#s8"><span>08</span>工具呼叫的來回</a>
+<a href="#s9"><span>09</span>前端工具與頁面情境</a>
+<a href="#s10"><span>10</span>人工確認與退款</a>
+<a href="#s11"><span>11</span>三種工具呼叫比較</a>
+<a href="#s12"><span>12</span>設計審查清單</a>
+</nav><main>
+<section id="s1">
+<div class="kicker">01　三分鐘掌握重點<a href="https://webconf.tw/agenda?speaker=pjchender" target="_blank" rel="noopener">官方議程 ↗</a></div>
+<h2>幫客戶退款，畫面上只有「處理中」夠嗎？</h2>
+<p class="lead">「幫我把王小明上週那張訂單退掉。」如果查出兩位王小明、三張訂單，你希望 Agent 在哪一步停下來問你？</p>
+<p>這場演講用一筆退款帶出前端的三個決定。查詢期間要顯示什麼進度？找到多筆資料時，如何讓人選對訂單？執行退款之前，誰能按下確認？這些決定會影響後端需要送出哪些事件，也決定使用者能否及時介入。</p>
+<aside><strong>議程介紹 · 官方摘要</strong>PJCHENder 從開發 AI 助理的經驗出發，以 Vercel AI SDK 示範串流、工具呼叫、頁面情境與人工確認，探討前端怎麼把 Agent 的操作過程呈現給使用者。</aside>
+<table><thead><tr><th>目標會眾</th><th>帶著什麼問題來</th><th>預期收穫</th></tr></thead>
+<tbody><tr><td>正在串接 Agent 的前端工程師</td><td>熟悉 React 和 API，如何處理持續變化的回應？</td><td>讀懂事件，呈現進度和結果，整合頁面情境與人工確認。</td></tr>
+<tr><td>開發 Agent 的工程師</td><td>後端要提供哪些資訊，畫面才能跟上執行進度？</td><td>和前端約定工具名稱、執行狀態與結果的傳遞方式。</td></tr>
+<tr><td>重新思考職涯的工程師</td><td>AI 已經能生成元件，前端還能發揮什麼專長？</td><td>辨識協定設計、狀態管理與互動判斷的價值。</td></tr></tbody></table>
+</section>
+<section id="s2">
+<div class="kicker">02　前端的價值<a href="https://hackmd.io/_uploads/rJofVt5l7l.png" target="_blank" rel="noopener">現場照片 ↗</a></div>
+<h2>元件寫好了，使用者能判斷下一步嗎？</h2>
+<p>一張訂單表格很容易驗收。欄位是否正確、排序能不能點、金額有沒有對齊，都能直接看到。接上 Agent 後，即使表格長得一樣，使用者也可能分不清楚「找到可退款的訂單」和「錢已經退了」。</p>
+<p>前端可以先把這兩種狀態拆開。查詢成功時顯示訂單和可選操作，收到退款成功的結果後才顯示退款完成。若後端只回傳一句自然語言，介面就很難可靠地區分兩者。</p>
+<aside><strong>現場共筆 · 資訊取捨</strong>使用者需要看懂發生了什麼。挑選資訊時，可以先問「看到這一步，使用者能做什麼決定？」例如列出兩筆同名客戶讓人選擇，比顯示模型內部的每一段推理更有用。</aside>
+</section>
+<section id="s3">
+<div class="kicker">03　退款的三條路徑<a href="https://hackmd.io/_uploads/S1w0EY9xmx.png" target="_blank" rel="noopener">現場照片 ↗</a></div>
+<h2>同一句退款要求，為什麼會走出三條路？</h2>
+<figure><figcaption>01　傳統訂單頁 · 操作者決定每一步</figcaption>
+<div class="flow"><span>搜尋客戶</span><i>→</i><span>選擇訂單</span><i>→</i><span>點選退款</span><i>→</i><span class="human">確認送出</span></div></figure>
+<p>在傳統流程中，送出退款請求時，訂單編號通常已經確定。換成文字指令後，Agent 還得解讀「王小明」和「上週那張」各指誰、哪一筆。投影片用三次執行說明可能的分岔。</p>
+<table><thead><tr><th>可能路徑</th><th>Agent 的行為</th><th>畫面該怎麼接</th></tr></thead>
+<tbody><tr><td>追問</td><td>查到同名客戶，請使用者補充資訊。</td><td>列出可辨識的選項，保留原始需求。</td></tr>
+<tr><td>等待核准</td><td>推測要退 A1005，提出退款請求。</td><td>顯示訂單、金額、同意與拒絕按鈕。</td></tr>
+<tr><td>直接執行</td><td>未經確認就呼叫退款工具。</td><td>這是風險示例。事後顯示結果，已經錯過阻止誤退的時機。</td></tr></tbody></table>
+<aside class="extra"><strong>延伸 · 驗收條件</strong>如果產品規定退款前必須確認，就讓執行退款的程式檢查核准紀錄。即使模型跳過追問，也要能攔下尚未核准的操作。</aside>
+</section>
+<section id="s4">
+<div class="kicker">04　UI、Harness 與 Model<a href="https://hackmd.io/_uploads/BkpPHY5eXx.png" target="_blank" rel="noopener">現場照片 ↗</a></div>
+<h2>UI、Harness 和 Model 各自負責什麼？</h2>
+<p>這場示範把管理 Agent 執行流程的程式稱為 <b>Harness</b>。它負責組裝訊息與可用工具、呼叫模型、分派工具，並把過程送回瀏覽器。UI 只需要和 Harness 通訊。</p>
+<figure><figcaption>02　一次對話的兩條通訊路徑 · 依投影片重繪</figcaption>
+<div class="row"><b>送出</b><span>UI<br>使用者提問</span><i>→</i><span>Harness<br>訊息與工具</span><i>→</i><span>Model<br>選擇下一步</span></div>
+<div class="row"><b>回傳</b><span>UI<br>更新元件</span><i>←</i><span>Harness<br>事件串流</span><i>←</i><span>Model<br>文字或呼叫</span></div></figure>
+<p>例如模型可以提出「用王小明查訂單」的要求。查資料庫需要伺服器上的程式，切換頁面則需要瀏覽器的路由。Harness 根據工具定義分派工作，把執行結果交回模型，才能接著產生回答。</p>
+</section>
+<section id="s5">
+<div class="kicker">05　串流與等待時間<a href="https://hackmd.io/_uploads/B1FZ8YqgXe.png" target="_blank" rel="noopener">現場照片 ↗</a></div>
+<h2>一樣要等八秒，為什麼串流感覺比較快？</h2>
+<p>一次性回應等內容完整後才顯示。串流讓同一個 HTTP 回應保持開啟，陸續送出片段。現場示範中，兩種方式的完成時間只差 3 毫秒，看到第一個字的時間卻差了將近 8 秒。</p>
+<figure><figcaption>03　現場的一次量測 · 單位為毫秒</figcaption>
+<div class="demo"><div><b>一次性回應</b><br><small>首字 8,141 ／ 完成 8,141</small><progress max="8141" value="0" aria-label="一次性回應經過時間"></progress><output id="batch" aria-live="off">尚未送出</output></div>
+<div><b>SSE 串流</b><br><small>首字 145 ／ 完成 8,138</small><progress max="8138" value="0" aria-label="串流回應經過時間"></progress><output id="stream" aria-live="off">尚未送出</output></div></div>
+<div class="switch"><button id="play">播放比較（約 8 秒）</button><button id="stop">重設</button></div>
+<small class="live" id="timer" role="status">依首字與完成時間模擬，中間字速為示意。</small></figure>
+<table><thead><tr><th>傳輸方式</th><th>適合的互動</th><th>選擇時要留意</th></tr></thead>
+<tbody><tr><td>WebSocket</td><td>語音、多人協作，兩端持續交換訊息。</td><td>要約定訊息格式與斷線處理。</td></tr>
+<tr><td>HTTP + NDJSON</td><td>自家服務逐行傳送 JSON 物件。</td><td>換行可分隔資料，事件名稱與續傳規則要自行設計。</td></tr>
+<tr><td>HTTP + SSE</td><td>問一次，伺服器持續傳回多個事件。</td><td>有 data、event、id 等欄位。資料內容仍由雙方定義，續傳需要配合實作。</td></tr></tbody></table>
+<p>這次選 SSE，因為一輪提問送出後，主要流量是伺服器往畫面送進度。等使用者做出下一個決定，再發一個請求就可以。<a href="https://hackmd.io/_uploads/Hy_JLt5g7l.png">查看現場協定比較表 ↗</a></p>
+</section>
+<section id="s6">
+<div class="kicker">06　事件與對話紀錄<a href="https://hackmd.io/_uploads/BJ_oUYqx7x.png" target="_blank" rel="noopener">現場照片 ↗</a></div>
+<h2>每一小段字，怎麼變成同一則回答？</h2>
+<p>在瀏覽器開啟開發者工具，從 Network 找到聊天請求，查看 EventStream。共筆特別提到 <code>text-delta</code>，它代表一小段新增的文字。把同一段訊息的增量按順序接起來，就能逐步畫出回答。</p>
+<pre>data: {"type":"text-delta","id":"t1","delta":"查到"}
+
+data: {"type":"text-delta","id":"t1","delta":"三張訂單。"}</pre>
+<p>上例簡化了串流。外層的 <code>data:</code> 是 SSE 格式，裡面的 <code>type</code> 是應用程式約定的事件類型。遇到工具事件，前端就要更新工具卡片，不能把整包 JSON 貼到對話泡泡裡。</p>
+<aside><strong>現場共筆 · 對話紀錄放在哪裡？</strong>接著問「第二張呢？」時，模型需要上一輪的查詢結果。示範將對話紀錄隨請求送回，Harness 再組合模型所需的訊息。若只提供這句追問，模型就缺少「第二張」的依據。</aside>
+</section>
+<section id="s7">
+<div class="kicker">07　生成式 UI<a href="https://hackmd.io/_uploads/BkBUuK5emx.png" target="_blank" rel="noopener">現場照片 ↗</a></div>
+<h2>要讓 Agent 回傳一張能操作的訂單表，怎麼選？</h2>
+<p>生成式 UI（Generative UI）可以讓模型決定何時出現訂單表。至於表格的程式碼、金額和按鈕各由誰提供，會直接影響畫面的可靠性。</p>
+<table><thead><tr><th>做法</th><th>如何呈現</th><th>用在訂單頁的取捨</th></tr></thead>
+<tbody><tr><td>Markdown</td><td>模型輸出文字表格。</td><td>閱讀方便，串流中欄位可能跳動，還得處理金額轉抄與操作按鈕。</td></tr>
+<tr><td>生成 UI 程式碼</td><td>模型產生 HTML 或元件程式碼。</td><td>版面彈性高，需要處理執行隔離和樣式一致性。</td></tr>
+<tr><td>宣告式 JSON</td><td>模型描述元件樹，前端解析後繪製。</td><td>可以限制元件種類，需另訂結構與資料綁定方式。</td></tr>
+<tr><td>Tool Call</td><td>模型選擇工具，前端把工具結果交給預先寫好的元件。</td><td>直接顯示查詢回傳的金額，沿用產品既有的排序、選取與操作。</td></tr></tbody></table>
+<p>這個情境裡，訂單表的功能早就確定，真正會變的是「何時需要表格」和「表格裡有哪些訂單」。把這兩個問題分開，就能理解講者為何選用 Tool Call。</p>
+<aside class="extra"><strong>延伸 · React 與 TypeScript 簡化示意</strong>共筆提到用 useChat 取得訊息內容。下例只摘出一個工具片段，假設它已通過型別檢查，省略 SDK 初始化與元件定義。</aside>
+<pre>function OrderPart({ part }: { part: ChatPart }) {
+  if (part.type !== 'tool-searchOrders') return null
+  switch (part.state) {
+    case 'input-streaming': return &lt;p&gt;整理查詢條件中…&lt;/p&gt;
+    case 'input-available': return &lt;p&gt;查詢訂單中…&lt;/p&gt;
+    case 'output-available':
+      return &lt;OrderTable orders={part.output} /&gt;
+    case 'output-error': return &lt;p&gt;查詢失敗，請重試。&lt;/p&gt;
+    default: return null
+  }
+}</pre>
+<p><code>type</code> 讓畫面選到訂單元件，<code>state</code> 則決定現在能否顯示資料。查詢失敗和查無訂單也要分開處理。</p>
+</section>
+<section id="s8">
+<div class="kicker">08　工具呼叫的來回<a href="https://hackmd.io/_uploads/BJtLtKqlXe.png" target="_blank" rel="noopener">現場照片 ↗</a></div>
+<h2>查一次訂單，為什麼示範呼叫了兩次模型？</h2>
+<ol><li><b>第一次，決定查什麼。</b>Harness 送出問題和可用工具。模型根據工具說明與參數結構，提出查詢要求。</li></ol>
+<pre>{"type":"tool-call","toolName":"searchOrders",
+ "input":{"customer":"王小明"}}</pre>
+<ol start="2"><li><b>執行工具。</b>伺服器驗證參數與查詢權限，再執行 <code>searchOrders</code>。這時才拿到實際訂單資料，前端也有了畫表格的依據。</li>
+<li><b>第二次，根據結果作答。</b>Harness 把剛才的工具呼叫和對應結果加入訊息，再請模型判斷要回答、追問，或提出下一個操作。</li></ol>
+<aside><strong>投影片重點 · 誰有執行權？</strong>模型可以提出呼叫，實際執行的是應用程式提供的 <code>execute</code>。<a href="https://hackmd.io/_uploads/HkrVYF5g7l.png">工具定義照片</a>中，模型看到的描述和參數結構，與伺服器保留的執行程式分開。兩次呼叫是這個範例的流程，實際輪數會隨任務改變。</aside>
+</section>
+<section id="s9">
+<div class="kicker">09　前端工具與頁面情境<a href="https://hackmd.io/_uploads/SySUiK9e7e.png" target="_blank" rel="noopener">現場照片 ↗</a></div>
+<h2>「打開這張訂單」需要瀏覽器知道什麼？</h2>
+<p>查詢訂單需要資料庫，切換到 A1003 詳情頁則需要目前分頁的路由。填入地址要接觸尚未送出的表單，捲動到付款區要找到頁面上的 DOM 節點。這些狀態都在使用者眼前的瀏覽器裡。</p>
+<figure><figcaption>04　前端工具 · 以 navigateTo 為例</figcaption>
+<div class="flow"><span>模型提出<br>開啟 A1003</span><i>→</i><span>Harness<br>將要求送給 UI</span><i>→</i><span class="human">瀏覽器<br>執行導頁</span><i>→</i><span>回報結果<br>接續對話</span></div></figure>
+<p>在這場示範的工具定義中，前端工具省略伺服器端的 <code>execute</code>，瀏覽器接手執行。收到要求只代表「準備導頁」，等路由真的切換成功，才能回報「已開啟」。</p>
+<aside class="extra"><strong>延伸 · 讓「這張」有明確指涉</strong>使用者在訂單詳情頁送出問題時，可一併傳入頁面類型與訂單編號。如果等待期間已切到另一張訂單，操作卡仍要標明原始目標。遇到目標不一致，先請使用者重新確認。</aside>
+</section>
+<section id="s10">
+<div class="kicker">10　人工確認與退款<a href="https://hackmd.io/_uploads/HJG83KqgQg.png" target="_blank" rel="noopener">現場照片 ↗</a></div>
+<h2>按下確認之前，退款停在哪裡？</h2>
+<p>模型提出 <code>refundOrder</code> 後，Harness 先暫停執行，送出核准請求。前端顯示確認卡，使用者的決定再隨下一次請求送回。這段把人放進執行流程的設計稱為 Human in the Loop。</p>
+<figure><figcaption>05　互動示意 · 本機模擬，不會發生交易</figcaption>
+<b>退回 NT$ 7,490 給王小明？</b><p>訂單 A1005　／　原付款方式</p>
+<div class="switch"><button id="approve">同意退款</button><button id="reject">拒絕退款</button><button id="restart">重新示範</button></div>
+<p id="result" role="status">等待確認 · Harness 已暫停，尚未退款。</p></figure>
+<p><b>同意</b>後，Harness 才執行退款工具，拿到成功結果後再更新畫面。<b>拒絕</b>時，跳過工具執行並回報取消。核准回答的是「允許執行嗎」，工具結果才回答「執行成功了嗎」。</p>
+<aside class="extra"><strong>延伸 · 送出後遇到斷線</strong>如果沒有收到退款結果，畫面應標示「結果待確認」，先查詢這筆操作的狀態。直接讓人再按一次退款，可能重複送出同一筆交易。</aside>
+</section>
+<section id="s11">
+<div class="kicker">11　三種工具呼叫比較<a href="https://hackmd.io/_uploads/Syn02Yqemg.png" target="_blank" rel="noopener">現場照片 ↗</a></div>
+<h2>三種 Tool Call，差別在誰執行、何時執行</h2>
+<table><thead><tr><th>案例</th><th>執行位置與時機</th><th>前端的責任</th></tr></thead>
+<tbody><tr><td>查訂單 searchOrders</td><td>Harness 在伺服器執行查詢。</td><td>從查詢中切換到資料表、空結果或錯誤提示。</td></tr>
+<tr><td>開啟頁面 navigateTo</td><td>瀏覽器收到工具要求後，呼叫路由。</td><td>執行導頁，回報成功或失敗。</td></tr>
+<tr><td>退款 refundOrder</td><td>Harness 等待核准，同意後在伺服器執行。</td><td>提供確認卡，把決定送回，再等最終結果。</td></tr></tbody></table>
+<p>三條路徑都要讓後續對話知道操作結果。人工確認多了一道門檻，執行位置仍然可以在伺服器。設計新工具時，先找出哪一端掌握必要資料或操作能力，再決定哪些動作需要人點頭。</p>
+</section>
+<section id="s12">
+<div class="kicker">12　設計審查清單<a href="https://hackmd.io/@webconf/S1trYGikXx/%2FskWnpXILT3201qLNHUaezg" target="_blank" rel="noopener">現場共筆 ↗</a></div>
+<h2>Agent 做得到的事，都值得交給它嗎？</h2>
+<p class="lead">使用者已經看著正確的訂單，旁邊就有退款按鈕。這時讓他打一句話，還要再確認一次訂單，真的比較方便嗎？</p>
+<p>共筆記下講者最後的提問。當需求模糊、必須跨頁查找時，Agent 能幫忙縮小範圍。當目標已確定、操作只差一次點擊時，保留直接操作的介面，可能更容易掌握。前端工程師要能說清楚選擇背後的理由。</p>
+<figure><figcaption>06　延伸練習 · 下次設計審查逐項確認</figcaption>
+<label><input type="checkbox">有沒有比輸入指令更直接的操作方式？</label>
+<label><input type="checkbox">模型找出多筆候選資料時，使用者能否選擇或更正？</label>
+<label><input type="checkbox">前後端能否用事件區分提案、執行中、成功和失敗？</label>
+<label><input type="checkbox">工具結果能否對回正確的呼叫與畫面元件？</label>
+<label><input type="checkbox">需要瀏覽器狀態的工具，是否會回報實際執行結果？</label>
+<label><input type="checkbox">高影響操作能否在執行前拒絕，並清楚顯示操作對象與金額？</label>
+<label><input type="checkbox">斷線、拒絕或工具失敗後，使用者知道下一步可以做什麼嗎？</label>
+<p><b id="count" role="status">已檢查 0 / 7</b>　<button id="reset">清空勾選</button></p></figure>
+</section>
+<footer><b>資料來源與整理說明</b>
+<p>本文依 PJCHENder 陳柏融的 WebConf Taiwan 2026 官方議程、HackMD 共筆及其中的現場投影片照片整理。章節上方附有對應來源。整理時尚未找到講者公開的完整簡報或 Demo 原始碼。圖解為重繪，程式片段與互動為教學示意，延伸內容為編者補充。</p>
+<a href="https://webconf.tw/agenda?speaker=pjchender">官方議程 ↗</a><a href="https://hackmd.io/@webconf/S1trYGikXx/%2FskWnpXILT3201qLNHUaezg">HackMD 共筆 ↗</a><a href="https://hackmd.io/_uploads/SklYEF5lQl.png">退款案例照片 ↗</a><a href="https://hackmd.io/_uploads/Syn02Yqemg.png">工具比較照片 ↗</a><a href="#top">回到頁首 ↑</a></footer>
+</main></div></div>
+<script>
+const byId=id=>document.getElementById(id);
+const jump=byId('jump'), links=[...document.querySelectorAll('nav a')];
+const chapters=[...document.querySelectorAll('section')];
+jump.onchange=()=>{if(jump.value)location.hash=jump.value};
+jump.add(new Option('章節目錄',''),0);
+function track(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const index=scrollY>=max-1?chapters.length-1:Math.max(0,chapters.findLastIndex(s=>s.getBoundingClientRect().top<=100));
+  byId('bar').style.width=Math.min(100,100*scrollY/(max||1))+'%';
+  jump.selectedIndex=chapters[0].getBoundingClientRect().top>100?0:index+1;
+  if(links[index].hasAttribute('aria-current'))return;
+  links.forEach(a=>a.removeAttribute('aria-current'));
+  const a=links[index],nav=a.parentElement;
+  a.setAttribute('aria-current','location');
+  if(a.offsetTop<nav.scrollTop || a.offsetTop+a.offsetHeight>nav.scrollTop+nav.clientHeight) nav.scrollTop=a.offsetTop-nav.clientHeight/2;
+}
+addEventListener('scroll',track,{passive:true});
+addEventListener('resize',track);
+track();
+byId('theme').onclick=event=>{
+  const dark=document.documentElement.classList.toggle('dark');
+  event.currentTarget.textContent=dark?'淺色模式':'深色模式';
+};
+byId('print').onclick=()=>window.print();
+const bars=document.querySelectorAll('progress');
+const answer='依照您的訂單紀錄，目前有 3 筆訂單尚未出貨。';
+let frame;
+function clearDemo(){
+  cancelAnimationFrame(frame);
+  bars.forEach(bar=>bar.value=0);
+  byId('stream').textContent=byId('batch').textContent='尚未送出';
+  byId('timer').textContent='依首字與完成時間模擬，中間字速為示意。';
+  byId('play').disabled=false;
+}
+byId('stop').onclick=clearDemo;
+byId('play').onclick=()=>{
+  clearDemo();
+  byId('play').disabled=true;
+  const start=performance.now();
+  byId('timer').textContent='播放中 · 兩種回應同時開始';
+  function tick(){
+    const elapsed=performance.now()-start;
+    bars.forEach(bar=>bar.value=elapsed);
+    byId('batch').textContent=elapsed<8141?'等待中…':answer;
+    const length=1+Math.floor((elapsed-145)/(8138-145)*(answer.length-1));
+    byId('stream').textContent=elapsed<145?'等待中…':answer.slice(0,length);
+    if(elapsed<8141)frame=requestAnimationFrame(tick);
+    else {
+      byId('timer').textContent='播放完成 · 串流提早 7,996 毫秒顯示首字。';
+      byId('play').disabled=false;
+    }
+  }
+  tick();
+};
+let refundTimer;
+function decide(message,locked=true){
+  byId('approve').disabled=byId('reject').disabled=locked;
+  byId('result').textContent=message;
+}
+byId('approve').onclick=()=>{
+  decide('已核准 · 正在執行 refundOrder，等待工具回報。');
+  refundTimer=setTimeout(()=>decide('模擬成功 · 工具已回報，A1005 已退款 NT$ 7,490。'),1400);
+};
+byId('reject').onclick=()=>decide('已拒絕 · Harness 跳過 refundOrder，沒有退款。');
+byId('restart').onclick=()=>{
+  clearTimeout(refundTimer);
+  decide('等待確認 · Harness 已暫停，尚未退款。',false);
+};
+const checks=[...document.querySelectorAll('input')];
+function countChecks(){byId('count').textContent='已檢查 '+checks.filter(c=>c.checked).length+' / '+checks.length}
+checks.forEach(c=>c.onchange=countChecks);
+byId('reset').onclick=()=>{checks.forEach(c=>c.checked=false);countChecks()};
+addEventListener('pageshow',countChecks);
+</script></body></html>

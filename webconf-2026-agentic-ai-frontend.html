@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>從畫資料到畫過程：Agentic AI 如何改寫前端｜WebConf Taiwan 2026 會議筆記</title>
+<style>
+:root{--bg:#faf9f5;--ink:#18203c;--sub:#576077;--blue:#394ecc;--soft:#eaeefa;--rule:#d8dae0;--paper:#fff;--warm:#ac4019;--peach:#fff0e4;--green:#14725d;--mono:ui-monospace,Menlo,monospace}
+@media screen{
+html.dark{color-scheme:dark;--bg:#121625;--ink:#f0f1fa;--sub:#b4bdd7;--blue:#a3b4ff;--soft:#242e52;--rule:#343d58;--paper:#1a2135;--warm:#ffaf86;--peach:#39261f;--green:#81dfbe}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 -apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--blue);text-underline-offset:4px}
+.wrap{width:min(1140px,91%);margin:auto}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule)}
+header .wrap,.actions,.meta,.brand,figcaption,.kicker{display:flex;align-items:center;gap:12px}
+header .wrap{height:64px;justify-content:space-between}
+.brand{color:var(--ink);text-decoration:none;font:bold 18px Arial;letter-spacing:-.6px}
+.brand svg{width:32px;color:var(--blue)}
+.brand span{color:var(--blue)}
+button,select{font-weight:600;line-height:1.5;font-family:inherit;font-size:14px;cursor:pointer;padding:7px 12px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:8px}
+button:hover,button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+#bar{position:absolute;bottom:-1px;height:3px;background:var(--blue);width:0}
+.hero{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;padding:54px 0 44px;border-bottom:2px solid var(--ink);gap:12px}
+.tag,.kicker,figcaption,nav b{font:700 13px/1.6 var(--mono);letter-spacing:1px;color:var(--blue)}
+.tag:before,nav b:before{content:"";display:inline-block;background:#fa713c;width:9px;height:9px;margin-right:10px}
+h1{font-size:clamp(32px,4.55vw,59px);line-height:1.28;margin:16px 0 24px;letter-spacing:-.04em}
+h1 span{color:var(--blue);display:block;font-size:.79em;letter-spacing:-.035em}
+.meta{font-size:15px;color:var(--sub);flex-wrap:wrap;gap:8px 20px}
+.meta strong{color:var(--ink)}
+.hero svg{width:100%;color:var(--blue)}
+.layout{display:grid;grid-template-columns:232px minmax(0,800px);gap:8%;align-items:start}
+nav{position:sticky;top:84px;max-height:calc(100vh - 98px);overflow:auto;padding:13px 0}
+nav b{display:block;margin:0 0 15px 12px;color:var(--ink)}
+nav a{display:flex;align-items:center;gap:12px;color:var(--sub);padding:7px 12px;text-decoration:none;font-size:15px;border-radius:6px}
+nav a span{font:13px var(--mono)}
+nav a:hover,nav a[aria-current]{background:var(--soft);color:var(--blue);font-weight:bold}
+section,footer{padding:46px 0;border-bottom:1px solid var(--rule);scroll-margin-top:55px}
+.kicker:after{content:"";flex:1;border-bottom:1px solid var(--rule)}
+.kicker a{order:1;font-size:14px;font-family:inherit;color:var(--sub);letter-spacing:0;text-decoration:none}
+.kicker a:hover{text-decoration:underline}
+h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.025em;line-height:1.42;margin:12px 0 18px;text-wrap:balance}
+p{margin:14px 0}
+.lead{font-size:1.2em;font-weight:600;line-height:1.75}
+ul,ol{padding-left:1.45em}li{margin:8px 0}li::marker{color:var(--blue);font-weight:700}
+aside,figure,table,pre{margin:22px 0}
+aside{background:var(--soft);padding:15px 21px;border-left:3px solid var(--blue)}
+aside strong{color:var(--blue);display:block;font-size:15px}
+.extra{background:var(--peach);border-color:var(--warm)}.extra strong{color:var(--warm)}
+figure{background:var(--paper);border:1px solid var(--rule);padding:22px;border-radius:12px}
+figcaption{margin-bottom:16px;letter-spacing:.4px}
+.flow,.row,.timeline{display:flex;align-items:center;gap:10px;font-size:15px;text-align:center}
+.flow span,.row span{background:var(--soft);border-radius:6px;padding:10px 4px;flex:1}
+.flow i,.row i{font-style:normal;color:var(--blue)}
+.flow .human,.row .human,.bad{color:var(--warm);background:var(--peach)}
+.row+.row,.flow+.flow{margin-top:12px}
+.row b{width:5em;text-align:left}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:16px}
+td,th{border-bottom:1px solid var(--rule);padding:12px 10px;vertical-align:top}
+th{background:var(--soft);color:var(--blue)}
+td:first-child{font-weight:bold;width:22%}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19213a;color:#e4ebff;padding:20px;border-radius:10px;font:14px/1.7 var(--mono)}
+code{font: .9em var(--mono);color:var(--blue)}
+.timeline{display:grid;grid-template-columns:1fr 2fr 1fr;gap:4px 0}
+.timeline span{border-inline:2px solid var(--blue);line-height:1.5;padding:3px 0}
+.timeline em{display:block;color:var(--blue);letter-spacing:-2px;font-style:normal;line-height:1}
+.timeline small{font-size:14px;color:var(--sub)}
+.switch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}
+.state{display:grid;grid-template-columns:6em 1fr 5em;gap:12px;align-items:center;font-size:15px;padding:8px 0}
+.state i{background:currentColor;height:6px;border-radius:5px}
+.state strong{text-align:center}
+.pending{color:var(--blue)}.good{color:var(--green)}.wait{color:var(--sub)}
+#result{margin-bottom:0;padding-top:14px;border-top:1px solid var(--rule)}
+label{display:flex;align-items:baseline;gap:10px;cursor:pointer;padding:10px 0;border-bottom:1px solid var(--rule)}
+input{accent-color:var(--blue);width:18px;height:18px;flex:none}
+footer{font-size:15px;color:var(--sub);padding-bottom:70px}
+footer a{display:inline-block;margin-right:18px}
+select{display:none}
+@media(max-width:930px){
+.layout{display:block;max-width:780px;margin:auto}nav{display:none}select{display:block;max-width:28vw}
+}
+@media(max-width:680px){
+body{font-size:16px}.hero{display:block;padding:32px 0 24px}.hero svg{display:none}
+h1{font-size:clamp(28px,7.95vw,43px)}.meta{gap:6px 12px;font-size:13px}
+.brand{font-size:15px;gap:6px}.brand svg{width:24px}.brand span,#print{display:none}
+.actions{gap:6px}button,select{font-size:13px;padding:7px}
+section{padding:32px 0}figure{padding:14px}
+.flow{flex-direction:column;gap:2px}.flow span{width:100%;padding:6px}.flow i{transform:rotate(90deg);line-height:1.3}
+.row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:5px;font-size:14px}
+.row b{grid-column:1/-1;width:auto}
+td,th{padding:9px 5px;font-size:14px}td:first-child{width:26%}
+.state{gap:5px}.timeline,.timeline small{font-size:13px}.tag,.kicker{font-size:12px}
+}
+@media print{
+@page{size:A4;margin:16mm}
+body{background:white;font-size:11pt;line-height:1.6}
+header,nav,.switch,#reset,footer a:last-child{display:none}
+.wrap{width:100%}.layout{display:block}.hero{padding:8px 0 16px}
+h1{font-size:30pt}h2{font-size:18pt}section,footer{padding:18px 0}
+figure,aside,table,tr,pre,label,li,.hero,footer{break-inside:avoid}
+.kicker,h2,figcaption{break-after:avoid}
+td,th,.flow,.row{font-size:10pt}pre{color:black;border:1px solid #aaa}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+<a class="brand" href="#top"><svg viewBox="0 0 36 28" aria-hidden="true"><path d="M2 3l8 22 8-22 8 22 8-22" fill="none" stroke="currentColor" stroke-width="4"/></svg>WebConf <span>TW 2026</span></a>
+<div class="actions"><select id="jump" aria-label="章節目錄"><option value="s1">01 三分鐘掌握重點</option><option value="s2">02 前端工程師的角色</option><option value="s3">03 多代理開發模式</option><option value="s4">04 跨角色協作</option><option value="s5">05 從資料到事件</option><option value="s6">06 SSE 串流實作</option><option value="s7">07 多代理狀態管理</option><option value="s8">08 Routing 與 UX</option><option value="s9">09 跨對話記憶</option><option value="s10">10 AEO 與語意化 HTML</option><option value="s11">11 工程師職涯發展</option><option value="s12">12 實務應用清單</option></select><button id="theme">深色模式</button><button id="print">列印</button></div></div><div id="bar"></div></header>
+<div class="wrap">
+<div class="hero"><div><div class="tag">SESSION NOTES　 /　前端工程</div>
+<h1>從畫資料到畫過程<span>Agentic AI 如何改寫前端</span></h1>
+<div class="meta"><strong>講者　Summer Tang</strong><time datetime="2026-12-12">2026.12.12</time><span>案例　CareerWise</span></div></div>
+<svg viewBox="0 0 440 244" role="img" aria-label="一次提問分成三條分析路徑，再匯整為報告">
+<defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="currentColor" opacity=".2"/></pattern></defs>
+<rect width="440" height="244" fill="url(#dots)"/>
+<g fill="none" stroke="currentColor" stroke-width="3">
+<path d="M38 122H397M84 122C144 122 101 43 162 43H274C334 43 299 122 356 122M84 122C144 122 101 201 162 201H274C334 201 299 122 356 122"/>
+<g fill="var(--paper)"><circle cx="38" cy="122" r="22"/><rect x="362" y="90" width="55" height="64" rx="8"/></g>
+<path d="M26 122h23m-9-9 10 9-10 9M375 107h29m-29 12h29m-29 12h17"/>
+<g fill="currentColor"><circle cx="84" cy="122" r="5"/><circle cx="347" cy="122" r="5"/><circle cx="200" cy="43" r="24"/><circle cx="251" cy="201" r="24"/></g></g>
+<rect x="144" y="101" width="42" height="42" rx="6" transform="rotate(45 165 122)" fill="#fa713c"/>
+<path d="M187 43l9 9 17-19M238 201l9 9 17-19" fill="none" stroke="var(--bg)" stroke-width="4"/>
+<g fill="#17203b"><circle cx="156" cy="122" r="2.5"/><circle cx="165" cy="122" r="2.5"/><circle cx="174" cy="122" r="2.5"/></g></svg>
+</div>
+<div class="layout"><nav aria-label="章節導覽"><b>目錄 ／ 12 章</b>
+<a href="#s1"><span>01</span>三分鐘掌握重點</a>
+<a href="#s2"><span>02</span>前端工程師的角色</a>
+<a href="#s3"><span>03</span>多代理開發模式</a>
+<a href="#s4"><span>04</span>跨角色協作</a>
+<a href="#s5"><span>05</span>從資料到事件</a>
+<a href="#s6"><span>06</span>SSE 串流實作</a>
+<a href="#s7"><span>07</span>多代理狀態管理</a>
+<a href="#s8"><span>08</span>Routing 與 UX</a>
+<a href="#s9"><span>09</span>跨對話記憶</a>
+<a href="#s10"><span>10</span>AEO 與語意化 HTML</a>
+<a href="#s11"><span>11</span>工程師職涯發展</a>
+<a href="#s12"><span>12</span>實務應用清單</a>
+</nav><main>
+<section id="s1">
+<div class="kicker">01　三分鐘掌握重點<a href="how-agentic-ai-rewrites-frontend.pdf#page=1" target="_blank" rel="noopener">投影片 1–3 ↗</a></div>
+<h2>一個答案，三位顧問，前端要畫什麼？</h2>
+<p class="lead">假設一位會計想轉職前端，正在猶豫該辭職上課，還是邊工作邊學。如果三位 AI 顧問中有一位逾時，畫面該顯示「失敗」，還是交付另外兩位的分析？</p>
+<p>Summer 用職涯諮詢產品 CareerWise 說明她的選擇。在<a href="how-agentic-ai-rewrites-frontend.pdf#page=12" target="_blank" rel="noopener">投影片第 12 頁的案例</a>中，每位顧問分別回報進度，系統保留已完成的分析，也讓讀者知道報告少了哪個角度。前端要把一次請求拆成使用者看得懂、能介入的步驟。</p>
+<ul><li><b>開發時，先定義誰能決定什麼。</b> Agent 可以接手規格、實作與測試。遇到資訊不足、需求衝突或上線風險，就要把決定交回人手中。</li>
+<li><b>等待時，讓進度有意義。</b> 顯示正在查哪類資料、哪些步驟已完成、哪裡需要確認。只顯示轉圈圖示，使用者無法判斷該等待還是重試。</li>
+<li><b>回答後，讓使用者保有控制權。</b> 如果系統推斷了職涯目標，使用者要能檢查、更正，並阻止已刪除的推論在下次對話中復活。</li></ul>
+<aside><strong>閱讀路線</strong>想改善團隊交付，從<a href="#s2">開發流程</a>開始。正在做 AI 產品，可以直接看<a href="#s5">事件設計</a>，或<a href="#s7">切換三位顧問的狀態</a>。</aside>
+</section>
+<section id="s2">
+<div class="kicker">02　前端工程師的角色<a href="how-agentic-ai-rewrites-frontend.pdf#page=4" target="_blank" rel="noopener">投影片 4 ↗</a></div>
+<h2>怎麼把「做好一個功能」寫成可驗收的規格？</h2>
+<p>工程師熟悉的工作包括釐清需求、對照設計、串接 API 和測試。當 Agent 可以連續執行這些工作，工程師要先說清楚交付物長什麼樣子，再判斷結果能否解決原本的問題。</p>
+<figure><figcaption>圖 01　同一項需求的兩種分工</figcaption>
+<div class="row"><b>自行開發</b><span>討論需求</span><i>→</i><span>手寫與測試</span><i>→</i><span>交給 QA</span></div>
+<div class="row"><b>帶 Agent</b><span>人訂規則</span><i>→</i><span>代理實作</span><i>→</i><span>人驗收</span></div></figure>
+<p>講者把散落在程式碼審查留言裡的經驗整理成可重用的 <b>Skill</b>，寫清楚目標與驗收規則。開發新功能或調整既有行為時，Agent 先完成 OpenSpec 規格流程才動手。提交 Pull Request（PR）後，再依 <code>pr-review</code> 和 <code>ponytail-review</code> 的指引審查程式碼。</p>
+<aside class="extra"><strong>延伸示例｜把模糊要求改成測試條件</strong>「刪除前要提醒」還留下許多疑問。可以改寫成「點選刪除後，對話框顯示項目名稱。取消時保留資料，確認後才送出刪除請求」。QA 和提需求的人都能按這段文字驗收。</aside>
+</section>
+<section id="s3">
+<div class="kicker">03　多代理開發模式<a href="how-agentic-ai-rewrites-frontend.pdf#page=5" target="_blank" rel="noopener">投影片 5–6 ↗</a></div>
+<h2>Multica 如何分派任務？</h2>
+<p>工作步驟能否事先確定，會影響多代理的組織方式。Multica 提供兩種安排，差別在於由誰決定下一步。</p>
+<table><thead><tr><th>模式</th><th>如何推進</th><th>適合情境</th></tr></thead><tbody>
+<tr><td>Squad</td><td>Leader 依任務內容指派成員，遇到未知條件可回頭釐清。</td><td>需要調查現況、協調不同角色的功能開發。</td></tr>
+<tr><td>Workflow</td><td>事先定好工作順序，各步驟依序交接。</td><td>流程穩定、可反覆執行的工作，例如固定的發版檢查。</td></tr></tbody></table>
+<p>講者把彼此獨立的任務放上看板，讓多項工作同時推進。每項任務可在狀態改變時喚醒下一位 Agent，也可以由排程啟動。下圖的 FAQ 案例採用 Full-Cycle Release Squad，由 Leader 協調分析師、工程師、QA 和 SRE，交接過程都有紀錄。</p>
+<figure><figcaption>圖 02　CareerWise 新增預約諮詢 FAQ｜橘色為人工決策</figcaption>
+<div class="flow"><span>分析師列題</span><i>→</i><span class="human">補足事實</span><i>→</i><span>開發與測試</span><i>→</i><span>QA 驗證</span></div>
+<div class="flow"><span class="human">決定範圍</span><i>→</i><span class="human">核准上線</span><i>→</i><span>SRE 部署</span><i>→</i><span>正式站複驗</span></div></figure>
+<p>這次任務中，講者介入了三次。她先提供系統裡查不到的諮詢與退費資訊，再決定驗收時發現的舊問題是否另案處理，最後判斷上線時機。部署後由 QA 複驗，SRE 歸檔規格，Leader 彙整結果。</p>
+</section>
+<section id="s4">
+<div class="kicker">04　跨角色協作<a href="how-agentic-ai-rewrites-frontend.pdf#page=8" target="_blank" rel="noopener">投影片 8–9 ↗</a></div>
+<h2>三個人同時改設定頁，誰先動手？</h2>
+<p>PM 想調整區塊順序，設計師要將面板加寬到視窗的 80%，開發者想加刪除確認框。三張需求看起來獨立，分析師比對程式後才確定，它們會改到同一個檔案。</p>
+<ol><li><b>先補件。</b> Leader 檢查背景、預期變更與驗收條件。只有標題時，請提案者補上截圖和情境。</li>
+<li><b>再排序。</b> 分析師發現，手機版原本佔滿螢幕，套用 80% 反而會變窄。設計師同意手機維持滿版後，團隊才繼續。這次依設計師、開發者、PM 的順序處理，前一項合併後再開始下一項。需求相互矛盾時先暫停，請人裁決。</li>
+<li><b>讓提案者看得到成果。</b> 每個子任務各開一個 PR，附改動前後截圖和 Vercel 預覽網址。QA 確認符合規格後，提案者實際操作，再決定核准或退回。</li></ol>
+<aside class="extra"><strong>共筆討論｜自動檢查需求後，還需要規格會議嗎？</strong>這是聽眾提出的問題。從案例可以看出，資料缺漏可以先透過非同步補件處理。若兩個部門的驗收條件互斥，仍需要有決策權的人協調。演講沒有主張取消所有規格會議。</aside>
+</section>
+<section id="s5">
+<div class="kicker">05　從資料到事件<a href="how-agentic-ai-rewrites-frontend.pdf#page=10" target="_blank" rel="noopener">投影片 10 ↗</a></div>
+<h2>前後端要先約定，哪些過程值得顯示</h2>
+<p>早期 CareerWise 先以關鍵字查詢知識庫，把命中的資料交給語言模型，再一次顯示完整答案。連打招呼都可能帶入不必要的資料，增加 token 用量。</p>
+<p>導入工具呼叫（Tool Use）後，模型可以自行決定要不要查資料。像面試穿著這類問題，模型可能直接回答。前端因此無法預先寫死每個步驟，得依實際收到的事件更新畫面。</p>
+<figure><figcaption>圖 03　同一個提問，由上而下讀取訊息順序</figcaption>
+<div class="timeline"><b>前端</b><b>一次回傳</b><b>後端</b>
+<small>送出</small><span>問題<em>────────▶</em></span><small>處理</small>
+<small>等待</small><span>完整答案<em>◀────────</em></span><small>完成</small></div>
+<hr style="border:0;border-top:1px dashed var(--rule);margin:16px 0">
+<div class="timeline"><b>前端</b><b>SSE 串流</b><b>後端</b>
+<small>送出</small><span>問題<em>────────▶</em></span><small>選擇工具</small>
+<small>顯示進度</small><span>查詢中<em>◀────────</em></span><small>查知識庫</small>
+<small>更新原列</small><span>查詢失敗<em>◀────────</em></span><small>切換策略</small>
+<small>提示限制</small><span>改由模型回答<em>◀────────</em></span><small>開始生成</small>
+<small>逐段顯示</small><span>文字與結束訊號<em>◀────────</em></span><small>完成</small></div></figure>
+<p>團隊要先約定事件種類、步驟識別碼、狀態與顯示文案。同一個 <code>id</code> 對應同一列，進度改變時就地更新。除錯日誌留在系統內，畫面只呈現影響使用者判斷的資訊。</p>
+<aside><strong>為什麼要把失敗畫出來？</strong>即使模型仍能回答，查詢失敗也代表這次缺少知識庫佐證。把查詢結果和替代策略分開顯示，讀者才知道如何衡量答案。</aside>
+</section>
+<section id="s6">
+<div class="kicker">06　SSE 串流實作<a href="how-agentic-ai-rewrites-frontend.pdf#page=11" target="_blank" rel="noopener">投影片 11 ↗</a></div>
+<h2>如何辨別回答完成、連線中斷和主動停止？</h2>
+<p>CareerWise 送出問題後，主要由伺服器持續送回消息，因此選用 Server-Sent Events（SSE）。選型的關鍵是訊息方向和更新頻率。</p>
+<table><thead><tr><th>方式</th><th>進度怎麼來</th><th>本案例的取捨</th></tr></thead><tbody>
+<tr><td>輪詢</td><td>前端定期詢問最新狀態。</td><td>查太勤會增加請求，間隔太長則看不到即時進度。</td></tr>
+<tr><td>WebSocket</td><td>雙方可隨時傳訊。</td><td>這次用不到持續雙向通訊，還需管理連線生命週期。</td></tr>
+<tr><td>SSE</td><td>在同一份 HTTP 回應中陸續送出事件。</td><td>適合單向進度通知與逐段回答。</td></tr></tbody></table>
+<p>瀏覽器原生 <code>EventSource</code> 使用 GET。為了用 POST 的請求本文送出提問，CareerWise 用 <code>fetch</code> 讀取回應串流。以下為簡化的傳輸示意，每個事件以空行分隔。</p>
+<pre aria-label="簡化 SSE 事件範例">data: {"type":"status","id":"kb","state":"in_progress","message":"查詢中"}
+
+data: {"type":"status","id":"kb","state":"done","message":"查詢完成"}
+
+data: {"type":"text","content":"先整理兩個能說明你如何解決問題的專案。"}
+
+data: [DONE]
+
+</pre>
+<ul><li><b>收到片段。</b> 讀取邊界甚至可能落在一個中文字的位元組之間。用 <code>TextDecoder</code> 的串流模式解碼，累積到空行才取出完整事件，未收齊的尾段留到下一次。先辨識結束標記，再將其餘資料解析為 JSON，依 <code>status</code> 更新進度、依 <code>text</code> 追加文字。</li>
+<li><b>正常完成。</b> <code>[DONE]</code> 是這個應用程式約定的結束標記，SSE 本身沒有強制使用它。</li>
+<li><b>意外斷線。</b> 在沒有主動停止的情況下，串流若提前結束，保留已收到的文字，提醒回答可能不完整並提供重試。</li>
+<li><b>主動停止。</b> 前端標記取消，後端也要把取消訊號傳給進行中的模型請求，避免持續消耗 token。</li></ul>
+</section>
+<section id="s7">
+<div class="kicker">07　多代理狀態管理<a href="how-agentic-ai-rewrites-frontend.pdf#page=12" target="_blank" rel="noopener">投影片 12 ↗</a></div>
+<h2>一位顧問逾時，另外兩份分析仍然有用</h2>
+<p>回到會計轉職的問題。市場分析師、成長顧問和實戰教練同時工作，完成順序不一定相同。若程式等到三人全部成功才更新，只要一人逾時，前面完成的工作也可能白費。</p>
+<figure><figcaption>圖 04　平行分析｜切換情境查看報告如何改變</figcaption>
+<div class="switch" role="group" aria-label="顧問分析情境"><button aria-pressed="false">分析中</button><button aria-pressed="false">全部完成</button><button aria-pressed="true">部分失敗</button><button aria-pressed="false">中途停止</button></div>
+<div aria-live="polite"><div class="state good"><b>市場分析師</b><i></i><strong>完成</strong></div>
+<div class="state good"><b>成長顧問</b><i></i><strong>完成</strong></div>
+<div class="state bad"><b>實戰教練</b><i></i><strong>失敗</strong></div>
+<p id="result">實戰教練逾時。用另外兩份分析整理報告，並標示缺少實戰建議。</p></div></figure>
+<p>這張圖模擬同一次請求的不同結果。主動停止時，已完成的顧問保留原狀，只有還在工作的顧問改成「已停止」。部分失敗時，其他顧問繼續執行，最後用可用的結果產出報告。</p>
+<aside><strong>工程實作</strong>讓每位顧問有獨立的狀態，以識別碼找到要更新的那一列。把狀態轉換抽成獨立函式，就能用測試覆蓋不同完成順序、單一逾時和中途取消。</aside>
+</section>
+<section id="s8">
+<div class="kicker">08　Routing 與 UX<a href="how-agentic-ai-rewrites-frontend.pdf#page=13" target="_blank" rel="noopener">投影片 13 ↗</a></div>
+<h2>先判斷問題類型，再決定畫面怎麼長</h2>
+<p>「我想創業」只有四個字，卻可能需要好幾年的規劃。CareerWise 會優先辨識長期目標，再考慮其他類型。這裡的 Routing 指的是為提問選擇處理流程。</p>
+<figure><figcaption>圖 05　問題分流｜投影片四類，逐字稿補充 Planning</figcaption>
+<div class="flow"><span>收到提問</span><i>→</i><span>是長期目標嗎？</span><i>→</i><span class="human">是 → Planning</span></div>
+<p style="font-size:15px;margin-bottom:0">若非長期目標，依決策意圖、所需背景和選項多寡，選擇 Simple、Medium、Complex 或 Planned。</p></figure>
+<table><thead><tr><th>路徑</th><th>提問示例</th><th>使用者會看到什麼</th></tr></thead><tbody>
+<tr><td>Planning</td><td>五年內如何成為技術主管？</td><td>追問背景、拆成階段目標，接到儀表板持續追蹤。</td></tr>
+<tr><td>Simple</td><td>什麼是履歷摘要？</td><td>直接回覆。若模型選用工具，再補上該步驟。</td></tr>
+<tr><td>Medium</td><td>沒相關經驗，如何轉前端？</td><td>提示鏈（Prompt Chaining）預先列出背景分析、知識庫比對和報告三步，逐步更新。</td></tr>
+<tr><td>Complex</td><td>轉職要辭職學習或在職進修？</td><td>平行顯示三位顧問的進度，整合後透過反思（Reflection）檢查回答品質。</td></tr>
+<tr><td>Planned</td><td>該不該去新創公司？</td><td>顯示計畫卡，讓使用者核准、修改或跳過。核准後才執行該計畫。</td></tr></tbody></table>
+<p><b>畫面穩定的關鍵在於能否預知步驟。</b> 固定流程先排好位置。動態流程則依事件更新，若 <code>id</code> 已對應某一列，就在原處更新。首次出現的 <code>id</code> 或沒有 <code>id</code> 的狀態事件，才在末尾新增一列。這樣能避免同一步驟反覆出現，把內容往下推。</p>
+</section>
+<section id="s9">
+<div class="kicker">09　跨對話記憶<a href="how-agentic-ai-rewrites-frontend.pdf#page=14" target="_blank" rel="noopener">投影片 14 ↗</a></div>
+<h2>刪除一筆記憶，為什麼下次又出現？</h2>
+<p>進度只屬於當次回答，職涯背景卻可能影響往後每次建議。假設使用者替朋友詢問轉職，系統卻推斷本人打算轉職。若只刪除資料，下次遇到類似內容時，模型可能再次寫入同一個推論。</p>
+<figure><figcaption>圖 06　從新推論到下一次對話</figcaption>
+<div class="row"><b>新項目</b><span>寫入記憶</span><i>→</i><span>回答下方提示</span><i>→</i><span>使用者檢查</span></div>
+<div class="row"><b>值有衝突</b><span>保留原值</span><i>→</i><span class="human">請本人確認</span><i>→</i><span>同意才更新</span></div>
+<div class="row"><b>刪除</b><span>移除項目</span><i>＋</i><span>記錄拒絕</span><i>→</i><span>下次跳過</span></div></figure>
+<p><b>新推論和本人填寫的資料有衝突時，誰說了算？</b> 假設使用者填的現職是前端工程師，AI 卻推論為 PM，CareerWise 會先顯示確認卡。使用者同意後，系統才改寫現職。</p>
+<p>回答下方會列出這次新增的記憶。使用者可以到 <code>/memories</code> 集中管理，刪除項目時系統同步更新拒絕清單。之後擷取資訊前先比對清單，避免把已拒絕的項目加回來。</p>
+<aside class="extra"><strong>延伸驗收情境</strong>刪除錯誤的職涯目標後，另開對話再提相似問題。檢查個人檔案是否仍未收錄該項，以及新建議有沒有繼續把它當成前提。</aside>
+</section>
+<section id="s10">
+<div class="kicker">10　AEO 與語意化 HTML<a href="how-agentic-ai-rewrites-frontend.pdf#page=15" target="_blank" rel="noopener">投影片 15 ↗</a></div>
+<h2>如何讓答案引擎讀懂公開內容？</h2>
+<p>答案引擎最佳化（AEO）關注頁面是否容易被找到、理解及引用。以預約諮詢 FAQ 為例，即使訪客在聊天介面中提問，網站也需要提供清晰、可辨識的原始資訊。</p>
+<ol><li><b>找到頁面。</b> CareerWise 透過 <code>robots.txt</code> 說明公開頁面的抓取規則，提供 sitemap 列出網址，並以 <code>llms.txt</code> 補充內容導覽。</li>
+<li><b>理解內容。</b> FAQ 使用 JSON-LD 表達問題與答案的關係。互動元件採用原生 <code>&lt;button&gt;</code> 和清楚的可存取名稱，讓工具能分辨操作與一般文字。</li>
+<li><b>辨識正式網址。</b> 以 <code>rel="canonical"</code> 指出同一份內容的偏好網址，減少不同版本造成的混淆。</li></ol>
+<aside class="extra"><strong>延伸檢查｜渲染策略</strong>檢查初始 HTML 是否包含主要問答。若內容完全依賴瀏覽器執行 JavaScript 才出現，可評估伺服器端渲染或靜態預先產生。結構化資料要與可見文字一致，這些措施無法保證答案引擎一定引用。</aside>
+</section>
+<section id="s11">
+<div class="kicker">11　工程師職涯發展<a href="how-agentic-ai-rewrites-frontend.pdf#page=16" target="_blank" rel="noopener">投影片 16–19 ↗</a></div>
+<h2>能把問題帶到上線，也能判斷解法好不好</h2>
+<p>講者以 Full Cycle Developer 和深入客戶現場的 FDE（Forward Deployed Engineer）為例，談工程師如何從釐清需求一路參與到上線驗證。跨領域能力有助於把想法做出來，前端專業則讓人看得出互動是否合理、架構能否承受例外。</p>
+<p>例如，三位顧問一起工作時，工程師可以問「有人失敗後，使用者還能拿到什麼？」這個問題會改變後端怎麼回報、前端怎麼呈現，以及測試要覆蓋哪些情境。這也是講者所說的技術判斷力。</p>
+<aside class="extra"><strong>共筆補充｜履歷如何呈現 AI 協作經驗？</strong>共筆記下了從團隊產能描述成果的建議。寫履歷時，可以交代原本卡在哪裡、你改了哪段流程、團隊怎麼驗證結果。例如，讓提案者直接操作預覽頁，再用實際的驗收等待時間評估成效。沒有量測資料時就描述可核對的改變。</aside>
+<p>講者建議把重複工作交給 Agent，保留自己想親手完成的部分。審查程式碼也是學習機會。試著說明 Agent 為何這樣寫、做了哪些取捨，就能在驗收時練習自己的技術判斷。</p>
+<p>想實際試用，可以參考 Summer 的 <a href="https://github.com/cythilya/career-skills">career-skills</a>，其中 <code>outstanding-resume</code> 協助修改履歷，<code>career-advice</code> 提供職涯建議。演講另介紹了 CodingMan 的<a href="https://codingman.cc/tsmc-resume-matcher/">台積電職缺媒合工具</a>。</p>
+</section>
+<section id="s12">
+<div class="kicker">12　實務應用清單<a href="how-agentic-ai-rewrites-frontend.pdf#page=4" target="_blank" rel="noopener">投影片 4–15 ↗</a></div>
+<h2>下一次設計審查，可以先問這七題</h2>
+<p>以下是依演講案例整理的自評清單。勾選狀態只保留在目前頁面。</p>
+<label><input type="checkbox">需求是否寫清楚背景、改動範圍和可重現的驗收條件？</label>
+<label><input type="checkbox">多人修改同一功能時，誰負責排序、裁決衝突和核准部署？</label>
+<label><input type="checkbox">提案者能否從 PR 找到前後對照截圖和可操作的預覽頁？</label>
+<label><input type="checkbox">前後端是否約定步驟識別碼、失敗原因、替代策略與正常結束訊號？</label>
+<label><input type="checkbox">是否測過事件被切開、連線中斷、單一代理失敗和使用者停止？</label>
+<label><input type="checkbox">新記憶是否有提示？與本人填寫的資料衝突時，是否先確認才覆蓋？刪除後是否不再自動加入？</label>
+<label><input type="checkbox">公開 FAQ 的可見內容、結構化資料和正式網址是否一致？</label>
+<p><output id="count">已檢查 0 / 7</output>　<button id="reset">清除勾選</button></p>
+</section>
+<footer><b>資料來源與整理說明</b>
+<p>本文依 Summer Tang 的 WebConf Taiwan 2026 演講重新編排。流程圖與互動情境為重繪示意，另以「共筆」和「延伸」標明聽眾紀錄與編者補充。各章頁碼連到同資料夾內的原始 PDF。</p>
+<a href="https://www.cythilya.tw/2026/12/12/how-agentic-ai-rewrites-frontend/">講者逐字稿 ↗</a>
+<a href="how-agentic-ai-rewrites-frontend.pdf">本機投影片</a>
+<a href="https://www.cythilya.tw/assets/ai/how-agentic-ai-rewrites-frontend.pdf">線上投影片 ↗</a>
+<a href="https://hackmd.io/@webconf/S1trYGikXx/%2FPYg_V5isRLakAYx6q3wOxw">HackMD 共筆 ↗</a>
+<a href="#top">回到頁首 ↑</a></footer>
+</main></div></div>
+<script>
+const byId=id=>document.getElementById(id);
+const jump=byId('jump'), links=[...document.querySelectorAll('nav a')];
+const chapters=[...document.querySelectorAll('section')];
+jump.onchange=()=>{if(jump.value)location.hash=jump.value};
+jump.add(new Option('章節目錄',''),0);
+function track(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const index=scrollY>=max-1?chapters.length-1:Math.max(0,chapters.findLastIndex(s=>s.getBoundingClientRect().top<=100));
+  byId('bar').style.width=Math.min(100,100*scrollY/(max||1))+'%';
+  jump.selectedIndex=chapters[0].getBoundingClientRect().top>100?0:index+1;
+  if(links[index].hasAttribute('aria-current'))return;
+  links.forEach(a=>a.removeAttribute('aria-current'));
+  const a=links[index],nav=a.parentElement;
+  a.setAttribute('aria-current','location');
+  if(a.offsetTop<nav.scrollTop || a.offsetTop+a.offsetHeight>nav.scrollTop+nav.clientHeight) nav.scrollTop=a.offsetTop-nav.clientHeight/2;
+}
+addEventListener('scroll',track,{passive:true});
+addEventListener('resize',track);
+track();
+byId('theme').onclick=event=>{
+  const dark=document.documentElement.classList.toggle('dark');
+  event.currentTarget.textContent=dark?'淺色模式':'深色模式';
+};
+byId('print').onclick=()=>window.print();
+const cases=[
+  [['完成','分析中','分析中'],'市場分析師已回報。其他兩位仍在分析，報告尚未匯整。'],
+  [['完成','完成','完成'],'三份分析到齊，整合不同觀點並檢視結論後交付報告。'],
+  [['完成','完成','失敗'],'實戰教練逾時。用另外兩份分析整理報告，並標示缺少實戰建議。'],
+  [['完成','已停止','已停止'],'使用者主動停止。保留已完成的市場分析，其餘兩位停止工作，不顯示錯誤警告。']
+];
+const buttons=document.querySelectorAll('.switch button');
+buttons.forEach((btn,i)=>btn.onclick=()=>{
+  buttons.forEach(b=>b.setAttribute('aria-pressed',b===btn));
+  document.querySelectorAll('.state').forEach((row,j)=>{
+    const state=cases[i][0][j];
+    row.className='state '+({'完成':'good','失敗':'bad','已停止':'wait','分析中':'pending'})[state];
+    row.querySelector('strong').textContent=state;
+  });
+  byId('result').textContent=cases[i][1];
+});
+const checks=[...document.querySelectorAll('input')];
+function countChecks(){byId('count').textContent='已檢查 '+checks.filter(c=>c.checked).length+' / '+checks.length}
+checks.forEach(c=>c.onchange=countChecks);
+byId('reset').onclick=()=>{checks.forEach(c=>c.checked=false);countChecks()};
+addEventListener('pageshow',countChecks);
+</script></body></html>
