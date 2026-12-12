@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web a11y: For Humans, and Now AI｜WebConf Taiwan 2026 會議筆記</title>
+<style>
+:root{--bg:#faf9f5;--ink:#18203c;--sub:#576077;--blue:#394ecc;--soft:#eaeefa;--rule:#d8dae0;--paper:#fff;--warm:#ac4019;--peach:#fff0e4;--green:#14725d;--mono:ui-monospace,Menlo,monospace}
+@media screen{
+html.dark{color-scheme:dark;--bg:#121625;--ink:#f0f1fa;--sub:#b4bdd7;--blue:#a3b4ff;--soft:#242e52;--rule:#343d58;--paper:#1a2135;--warm:#ffaf86;--peach:#39261f;--green:#81dfbe}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 -apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--blue);text-underline-offset:4px}
+.wrap{width:min(1140px,91%);margin:auto}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule)}
+header .wrap,.actions,.meta,.brand,figcaption,.kicker{display:flex;align-items:center;gap:12px}
+header .wrap{height:64px;justify-content:space-between}
+.brand{color:var(--ink);text-decoration:none;font:bold 18px Arial;letter-spacing:-.6px}
+.brand svg{width:32px;color:var(--blue)}
+.brand span{color:var(--blue)}
+button,select{font-weight:600;line-height:1.5;font-family:inherit;font-size:14px;cursor:pointer;padding:7px 12px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:8px}
+button:hover,button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+#bar{position:absolute;bottom:-1px;height:3px;background:var(--blue);width:0}
+.hero{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;padding:54px 0 44px;border-bottom:2px solid var(--ink);gap:12px}
+.tag,.kicker,figcaption,nav b{font:700 13px/1.6 var(--mono);letter-spacing:1px;color:var(--blue)}
+.tag:before,nav b:before{content:"";display:inline-block;background:#fa713c;width:9px;height:9px;margin-right:10px}
+h1{font-size:clamp(32px,4.55vw,59px);line-height:1.28;margin:16px 0 24px;letter-spacing:-.04em}
+h1 span{color:var(--blue);display:block;font-size:.79em;letter-spacing:-.035em}
+.meta{font-size:15px;color:var(--sub);flex-wrap:wrap;gap:8px 20px}
+.meta strong{color:var(--ink)}
+.hero svg{width:100%;color:var(--blue)}
+.layout{display:grid;grid-template-columns:232px minmax(0,800px);gap:8%;align-items:start}
+nav{position:sticky;top:84px;max-height:calc(100vh - 98px);overflow:auto;padding:13px 0}
+nav b{display:block;margin:0 0 15px 12px;color:var(--ink)}
+nav a{display:flex;align-items:center;gap:12px;color:var(--sub);padding:7px 12px;text-decoration:none;font-size:15px;border-radius:6px}
+nav a span{font:13px var(--mono)}
+nav a:hover,nav a[aria-current]{background:var(--soft);color:var(--blue);font-weight:bold}
+section,footer{padding:46px 0;border-bottom:1px solid var(--rule);scroll-margin-top:55px}
+.kicker:after{content:"";flex:1;border-bottom:1px solid var(--rule)}
+.kicker a{order:1;font-size:14px;font-family:inherit;color:var(--sub);letter-spacing:0;text-decoration:none}
+.kicker a:hover{text-decoration:underline}
+h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.025em;line-height:1.42;margin:12px 0 18px;text-wrap:balance}
+p{margin:14px 0}
+.lead{font-size:1.2em;font-weight:600;line-height:1.75}
+ul,ol{padding-left:1.45em}li{margin:8px 0}li::marker{color:var(--blue);font-weight:700}
+aside,figure,table,pre{margin:22px 0}
+aside{background:var(--soft);padding:15px 21px;border-left:3px solid var(--blue)}
+aside strong{color:var(--blue);display:block;font-size:15px}
+.extra{background:var(--peach);border-color:var(--warm)}.extra strong{color:var(--warm)}
+figure{background:var(--paper);border:1px solid var(--rule);padding:22px;border-radius:12px}
+figcaption{margin-bottom:16px;letter-spacing:.4px}
+.flow,.row,.timeline{display:flex;align-items:center;gap:10px;font-size:15px;text-align:center}
+.flow span,.row span{background:var(--soft);border-radius:6px;padding:10px 4px;flex:1}
+.flow i,.row i{font-style:normal;color:var(--blue)}
+.flow .human,.row .human,.bad{color:var(--warm);background:var(--peach)}
+.row+.row,.flow+.flow{margin-top:12px}
+.row b{width:5em;text-align:left}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:16px}
+td,th{border-bottom:1px solid var(--rule);padding:12px 10px;vertical-align:top}
+th{background:var(--soft);color:var(--blue)}
+td:first-child{font-weight:bold;width:22%}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19213a;color:#e4ebff;padding:20px;border-radius:10px;font:14px/1.7 var(--mono)}
+code{font: .9em var(--mono);color:var(--blue)}
+.switch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}
+label{display:flex;align-items:baseline;gap:10px;cursor:pointer;padding:10px 0;border-bottom:1px solid var(--rule)}
+input{accent-color:var(--blue);width:18px;height:18px;flex:none}
+footer{font-size:15px;color:var(--sub);padding-bottom:70px}
+footer a{display:inline-block;margin-right:18px}
+select{display:none}
+@media screen and (max-width:930px){
+.layout{display:block;max-width:780px;margin:auto}nav{display:none}select{display:block;max-width:28vw}
+}
+@media screen and (max-width:680px){
+body{font-size:16px}.hero{display:block;padding:32px 0 24px}.hero svg{display:none}
+h1{font-size:clamp(28px,7.95vw,43px)}.meta{gap:6px 12px;font-size:13px}
+.brand{font-size:15px;gap:6px}.brand svg{width:24px}.brand span,#print{display:none}
+.actions{gap:6px}button,select{font-size:13px;padding:7px}
+section{padding:32px 0}figure{padding:14px}
+.flow{flex-direction:column;gap:2px}.flow span{width:100%;padding:6px}.flow i{transform:rotate(90deg);line-height:1.3}
+td,th{padding:9px 5px;font-size:14px}td:first-child{width:26%}
+}
+html{scroll-padding-top:80px}
+section{scroll-margin-top:0}
+:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+.skip{position:fixed;left:10px;top:-100px;background:var(--paper);padding:10px;z-index:5}
+.skip:focus{top:8px}
+button,select,.sample{border-color:var(--sub)}
+.sample{display:inline-block;padding:8px 15px;font-family:inherit;font-size:16px;font-weight:600;line-height:1.5;border:1px solid var(--sub);border-radius:8px;color:var(--ink);background:var(--paper)}
+[role=button]{cursor:pointer}
+.sample[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.demo{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--rule)}
+.demo b{min-width:8em}
+.demo span,output{color:var(--green);font-weight:bold}
+.summary{background:var(--paper);padding:20px 24px;border-radius:12px;border:1px solid var(--rule);margin-top:32px}
+.summary h2{font-size:22px;margin:0}
+.summary ol{margin-bottom:0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+@page{size:A4;margin:16mm}
+body{background:white;font-size:11pt;line-height:1.6}
+header,nav,.switch,#reset,.skip,footer a:last-child{display:none}
+.wrap{width:100%}.layout{display:block}.hero{padding:8px 0 16px}
+h1{font-size:30pt}h2{font-size:18pt}section,footer{padding:18px 0}
+figure,aside,tr,pre,label,li,.hero,footer{break-inside:avoid}
+.kicker,h2,figcaption{break-after:avoid}
+td,th,.flow{font-size:10pt}pre{color:black;border:1px solid #aaa}
+pre[hidden]{display:block}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳至主要內容</a>
+<header><div class="wrap">
+<a class="brand" href="#top"><svg viewBox="0 0 36 28" aria-hidden="true"><path d="M2 3l8 22 8-22 8 22 8-22" fill="none" stroke="currentColor" stroke-width="4"/></svg>WebConf <span>TW 2026</span></a>
+<div class="actions"><select id="jump" aria-label="章節目錄"><option value="top">章節目錄</option>
+<option value="s1">01 無障礙入門</option>
+<option value="s2">02 企業採購與 VPAT</option>
+<option value="s3">03 AI 如何讀網頁</option>
+<option value="s4">04 無障礙樹模擬器</option>
+<option value="s5">05 鍵盤與按鈕</option>
+<option value="s6">06 ARIA 使用原則</option>
+<option value="s7">07 基礎元件選擇</option>
+<option value="s8">08 給 AI 的開發指令</option>
+<option value="s9">09 自動化與人工驗證</option>
+<option value="s10">10 現場問答</option>
+<option value="s11">11 上線前檢查</option>
+</select><button id="theme">深色模式</button><button id="print">列印</button></div></div><div id="bar"></div></header>
+<div class="wrap">
+<div class="hero" role="region" aria-labelledby="title"><div><div class="tag">SESSION NOTES　 /　AI × 前端無障礙</div>
+<h1 id="title" lang="en">Web a11y: <span>For Humans, and Now AI</span></h1>
+<div class="meta"><strong>蔡承軒　Google Software Engineer</strong><time datetime="2026-12-11T10:05:00+08:00">2026.12.11　10:05–10:50</time><span>DAY 1　F 棟</span></div></div>
+<svg viewBox="0 0 440 244" role="img" aria-label="一顆星號按鈕可以拆解出角色、名稱和按下狀態">
+<defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="currentColor" opacity=".22"/></pattern></defs>
+<rect width="440" height="244" fill="url(#dots)"/>
+<g stroke="currentColor" stroke-width="3" fill="var(--paper)">
+<path d="M102 122H224M224 44H197Q178 44 178 63V181Q178 200 197 200H224" fill="none"/>
+<rect x="28" y="74" width="96" height="96" rx="22"/>
+<rect x="224" y="20" width="195" height="48" rx="9"/><rect x="224" y="98" width="195" height="48" rx="9"/><rect x="224" y="176" width="195" height="48" rx="9"/></g>
+<circle cx="178" cy="122" r="6" fill="currentColor"/>
+<path d="M76 89L86 110L110 114L93 131L97 154L76 143L55 154L59 131L42 114L66 110Z" fill="#fa713c"/>
+<g fill="currentColor" font-family="monospace" font-size="16" font-weight="bold"><text x="242" y="50">role: button</text><text x="242" y="128">name: 收藏議程</text><text x="242" y="206">pressed: true</text></g></svg>
+</div>
+<div class="layout"><nav aria-label="章節導覽"><b>目錄 ／ 11 章</b>
+<a href="#s1"><span>01</span>無障礙入門</a>
+<a href="#s2"><span>02</span>企業採購與 VPAT</a>
+<a href="#s3"><span>03</span>AI 如何讀網頁</a>
+<a href="#s4"><span>04</span>無障礙樹模擬器</a>
+<a href="#s5"><span>05</span>鍵盤與按鈕</a>
+<a href="#s6"><span>06</span>ARIA 使用原則</a>
+<a href="#s7"><span>07</span>基礎元件選擇</a>
+<a href="#s8"><span>08</span>給 AI 的開發指令</a>
+<a href="#s9"><span>09</span>自動化與人工驗證</a>
+<a href="#s10"><span>10</span>現場問答</a>
+<a href="#s11"><span>11</span>上線前檢查</a>
+</nav>
+<main id="main" tabindex="-1">
+<div class="summary"><h2>三分鐘掌握重點</h2>
+<p class="lead">你看見一顆橘色星星，知道這場演講已經收藏了。閉上眼睛，只用鍵盤和螢幕閱讀器，還能確認同一件事嗎？</p>
+<ol><li><b>先讓人能操作。</b>鍵盤要能移到星星，螢幕閱讀器要能說出用途與目前狀態。</li>
+<li><b>語意也能幫助 AI。</b>讀取無障礙樹的工具可以根據名稱找到按鈕，先檢查狀態，避免把已收藏的場次取消。</li>
+<li><b>把要求寫成測試。</b>請 AI 產生元件時，明列操作方式、限制與驗收步驟，最後親手走一次流程。</li></ol></div>
+<section id="s1" tabindex="-1">
+<div class="kicker">01　/　無障礙入門</div>
+<h2>滑鼠移開以後，還能收藏這場演講嗎？</h2>
+<p>Accessibility 的首尾兩個字母之間有 11 個字母，所以常縮寫成 <b>a11y</b>。共筆從視覺障礙者的鍵盤操作談起。有人用螢幕閱讀器聽網頁，也有人看得見畫面，卻難以精準點擊小圖示。</p>
+<figure><figcaption>編者示例 ／ 一次收藏，三個問題</figcaption>
+<div class="flow"><span>找得到嗎？<br>Tab 移入焦點</span><i aria-hidden="true">→</i><span>知道用途嗎？<br>聽見「收藏議程」</span><i aria-hidden="true">→</i><span>有成功嗎？<br>聽見已按下</span></div></figure>
+<p>假設星星只綁了滑鼠點擊事件，Tab 可能直接跳到下一場。即使補上焦點，讀到的若只有「按鈕」，使用者還是得猜它的用途。</p>
+<aside><strong>操作重點</strong>從尋找、啟動到確認結果，每一步都需要能被感知的線索。螢幕閱讀器的實際用詞會依平台與設定而異。</aside>
+</section>
+<section id="s2" tabindex="-1">
+<div class="kicker">02　/　企業採購與 VPAT</div>
+<h2>採購方問「你們支援無障礙嗎？」該交什麼？</h2>
+<p>共筆提到，企業客戶可能把無障礙文件列為簽約條件。對前端團隊來說，最有用的準備是留下可重現的測試步驟，並記下哪些功能仍有限制。</p>
+<table><caption>延伸補充 ／ 三個常見名詞各自回答的問題</caption><thead><tr><th>名詞</th><th>用途</th><th>用收藏功能舉例</th></tr></thead><tbody>
+<tr><td>WCAG</td><td>網頁內容無障礙指引，提供可檢驗的成功準則。</td><td>依 2.1.1 檢查能否用鍵盤操作，依 2.4.7 檢查焦點是否可見。</td></tr>
+<tr><td>VPAT</td><td>ITI 發布的產品無障礙評估文件範本。</td><td>選擇符合採購需求的版本，逐項填寫支援程度與說明。</td></tr>
+<tr><td>ACR</td><td>填寫完成的無障礙符合性報告。</td><td>列出受測版本、評估方法及已知例外，例如手機版尚未驗證。</td></tr></tbody></table>
+<aside><strong>交付重點</strong>採購條件依客戶與合約而定。單一按鈕通過檢查，仍不足以推論整個產品符合 WCAG。</aside>
+</section>
+<section id="s3" tabindex="-1">
+<div class="kicker">03　/　AI 如何讀網頁</div>
+<h2>AI 怎麼知道那顆星星可以按？</h2>
+<p>共筆把問題帶到 AI 瀏覽器。當人說「幫我收藏這場」，工具需要先定位對應場次，再辨認哪個控制項能做這件事。</p>
+<figure><figcaption>編者圖解 ／ 一條以語意定位的路徑</figcaption>
+<div class="flow"><span>HTML 與 DOM<br>標籤、文字、屬性</span><i aria-hidden="true">→</i><span>瀏覽器計算<br>結合樣式與語意</span><i aria-hidden="true">→</i><span>無障礙樹<br>角色、名稱、狀態</span></div></figure>
+<p>DOM 保留許多排版容器。瀏覽器建立 Accessibility Tree（AXTree，無障礙樹）時，可以省略沒有語意的包裝層，並把按鈕中的文字整理成可存取名稱。輔助技術能透過平台介面取得這些資訊，部分瀏覽器工具也會提供精簡的語意快照給 AI。</p>
+<aside class="extra"><strong>延伸補充 ／ 真的比較省 token 嗎？</strong>若原始 HTML 有大量樣式和巢狀元素，語意快照可能更短。實際用量取決於工具傳入的內容。有些 Agent 還會看截圖、查 DOM 或直接使用 API，不能一概而論。</aside>
+</section>
+<section id="s4" tabindex="-1">
+<div class="kicker">04　/　無障礙樹模擬器</div>
+<h2>同一個按鈕，HTML 和無障礙樹各寫了什麼？</h2>
+<p>以「收藏議程」為例，<b>Role</b> 告訴你它是按鈕，<b>Name</b> 指出它能做什麼，<b>State</b> 說明它目前有沒有被按下。試著收藏一次，再切換檢視方式。</p>
+<figure><figcaption>互動 01 ／ 編者模擬，僅列出關鍵欄位</figcaption>
+<div class="switch"><button aria-pressed="true" data-view="htmlView">HTML</button><button aria-pressed="false" data-view="treeView">無障礙樹</button></div>
+<div class="demo"><button class="sample" id="star" aria-pressed="false">收藏議程</button><span>未收藏</span></div>
+<div aria-live="polite"><pre id="htmlView"></pre><pre id="treeView" hidden></pre></div>
+<p>兩種檢視共用同一個收藏狀態。這裡依照按鈕屬性產生示意文字，實際瀏覽器的樹狀結構可能包含其他節點。</p></figure>
+<aside><strong>讀取狀態再行動</strong>任務是「確保已收藏」。當 <code>pressed</code> 已為 <code>true</code>，再按一次就會取消。這正是狀態比圖示顏色更容易拿來判斷的地方。</aside>
+</section>
+<section id="s5" tabindex="-1">
+<div class="kicker">05　/　鍵盤與按鈕</div>
+<h2>長得一樣的三顆按鈕，Tab 會停幾次？</h2>
+<p>在上一個範例的「收藏議程」取得焦點後，繼續按 Tab。下方有三個外觀相似的項目，試著用 Enter 和空白鍵各切換一次，再用 Shift + Tab 往回走。</p>
+<figure><figcaption>互動 02 ／ 編者比較，兩個可操作範例各自切換</figcaption>
+<div class="demo"><b>普通 div</b><div class="sample">收藏議程</div><span>靜態外觀示意</span></div>
+<div class="demo"><b>原生 button</b><button class="sample" aria-pressed="false">收藏議程</button><span>未收藏</span></div>
+<div class="demo"><b>自訂 ARIA 按鈕</b><div class="sample" role="button" tabindex="0" aria-pressed="false">收藏議程</div><span>未收藏</span></div>
+<p>預期停兩次。第一列只有文字與樣式，不能操作。後兩列都可用滑鼠、觸控或鍵盤切換，焦點留在原處。</p></figure>
+<pre>&lt;button type="button" aria-pressed="false"&gt;收藏議程&lt;/button&gt;</pre>
+<p>原生按鈕已支援鍵盤啟動，程式只要在 click 時更新狀態。自訂版則要加上 <code>role="button"</code>、<code>tabindex="0"</code>，自行處理 Enter、空白鍵、避免捲頁及重複觸發。兩者都需要同步更新 <code>aria-pressed</code>。</p>
+<aside><strong>實作重點</strong>原生按鈕已經能滿足這個需求。只寫 <code>role="button"</code> 會改變輔助技術取得的角色，鍵盤行為仍要自己實作。</aside>
+</section>
+<section id="s6" tabindex="-1">
+<div class="kicker">06　/　ARIA 使用原則</div>
+<h2>什麼時候該加 aria-label？</h2>
+<p>共筆提醒，錯誤的 ARIA 可能讓使用者更難理解介面。先看原生元素已經提供哪些資訊，再對照 W3C 的 ARIA Authoring Practices Guide（APG）確認互動方式。</p>
+<pre>&lt;!-- 畫面寫收藏，讀出的名稱卻是刪除 --&gt;
+&lt;button aria-label="刪除"&gt;收藏議程&lt;/button&gt;
+
+&lt;!-- 有可見文字，直接讓它成為名稱 --&gt;
+&lt;button aria-pressed="false"&gt;收藏議程&lt;/button&gt;
+
+&lt;!-- 只有圖示，補上名稱並隱藏裝飾符號 --&gt;
+&lt;button aria-label="收藏議程" aria-pressed="false"&gt;
+  &lt;span aria-hidden="true"&gt;★&lt;/span&gt;
+&lt;/button&gt;</pre>
+<p>第一個例子裡，<code>aria-label</code> 覆蓋了按鈕文字。看著畫面說「點收藏議程」的人，可能無法透過語音控制命中目標。</p>
+<aside class="extra"><strong>編者補充 ／ 多場議程怎麼辦？</strong>讓名稱包含可見文字與場次，例如「收藏議程 Web a11y」。切換式按鈕維持名稱固定，用 <code>aria-pressed</code> 表達狀態。</aside>
+</section>
+<section id="s7" tabindex="-1">
+<div class="kicker">07　/　基礎元件選擇</div>
+<h2>已有元件可以用，還需要檢查什麼？</h2>
+<p>共筆提到從 accessible primitives 開始，也就是先找已經處理常見無障礙行為的基礎元件。簡單的收藏功能用原生按鈕就足夠。當議程頁加上可搜尋的場次選單，就得考慮更多鍵盤操作。</p>
+<table><caption>延伸補充 ／ 依需求挑選起點</caption><thead><tr><th>需求</th><th>可用起點</th><th>組裝後實測</th></tr></thead><tbody>
+<tr><td>切換收藏</td><td>原生 button</td><td>狀態有沒有跟著畫面更新？</td></tr>
+<tr><td>搜尋場次</td><td>Angular Aria 的 Combobox</td><td>方向鍵能移動選項嗎？Enter 確認後輸入框顯示什麼？</td></tr>
+<tr><td>檢視場次詳細資訊</td><td>React 專案中的 Radix Dialog</td><td>開啟後焦點有進入對話框嗎？按 Esc 關閉後能回到原按鈕嗎？</td></tr></tbody></table>
+<aside><strong>選型重點</strong>換掉元件內部標籤、隱藏標題或重設 CSS 後，原先的焦點與名稱都可能受影響。驗收時要用組裝完成的頁面。</aside>
+</section>
+<section id="s8" tabindex="-1">
+<div class="kicker">08　/　給 AI 的開發指令</div>
+<h2>如何把「請做好無障礙」寫成可驗收的指令？</h2>
+<p>共筆提出三個要素。<b>Context</b> 交代使用者與情境，<b>Boundaries</b> 界定公司規範和可修改範圍，<b>Eval</b> 說明用什麼證據驗收。只給 AI 一個專家身分，仍然留下許多選擇要猜。</p>
+<figure><figcaption>互動 03 ／ 編者撰寫的 Prompt 對照</figcaption>
+<div class="switch"><button aria-pressed="true" data-view="brief">模糊指令</button><button aria-pressed="false" data-view="specific">具體指令</button></div>
+<div aria-live="polite"><pre id="brief">你是網頁無障礙專家。請幫議程頁加一顆好用的收藏按鈕。</pre>
+<pre id="specific" hidden>Context ／ 使用情境
+在單一場次頁加入「收藏議程」，讓鍵盤與螢幕閱讀器使用者都能確認是否已收藏。
+
+Boundaries ／ 修改邊界
+遵循團隊既有元件規範。使用原生 button 與 aria-pressed，保留可見名稱與焦點樣式。沿用現有收藏 API，不新增套件。
+
+Eval ／ 驗收方式
+從未收藏開始，用 Tab 到達按鈕。Enter 收藏，空白鍵取消，兩次操作後焦點都留在按鈕。檢查名稱不變、pressed 依序為 false → true → false。
+執行 axe-core 與 Playwright 測試。列出實測結果及未驗證項目，螢幕閱讀器交由人工確認。</pre></div></figure>
+<aside><strong>改寫重點</strong>「好用」很難直接驗收。「按一次空白鍵，狀態只切換一次，頁面沒有捲動」就能重現，也能寫成回歸測試。</aside>
+</section>
+<section id="s9" tabindex="-1">
+<div class="kicker">09　/　自動化與人工驗證</div>
+<h2>自動掃描通過，為什麼還要親手按一次？</h2>
+<p>如果按鈕名稱清楚、角色正確，卻在按下時連續切換兩次，靜態掃描可能看不出問題。共筆列出四種檢查方式，可以沿著同一個任務逐層確認。</p>
+<table><thead><tr><th>工具</th><th>能回答什麼？</th><th>仍需留意</th></tr></thead><tbody>
+<tr><td>axe-core</td><td>是否缺少按鈕名稱？文字對比是否足夠？</td><td>有名稱也可能寫錯用途。</td></tr>
+<tr><td>AXTree</td><td>瀏覽器計算出的名稱、角色及狀態是什麼？</td><td>要比較操作前後。</td></tr>
+<tr><td>Playwright</td><td>語意快照是否符合預期？按鍵後焦點在哪裡？</td><td>快照只比對指定的語意，另測鍵盤行為。</td></tr>
+<tr><td>Agent + MCP</td><td>讓 Agent 透過瀏覽器工具完成「收藏這場」後，目標場次真的已收藏嗎？</td><td>用測試資料，獨立核對結果與其他場次是否被誤動。</td></tr></tbody></table>
+<figure><figcaption>延伸範例 ／ Playwright，假設測試頁只有一個收藏按鈕</figcaption>
+<pre>const star = page.getByRole('button', {
+  name: '收藏議程', exact: true
+});
+await expect(star).toHaveAttribute('aria-pressed', 'false');
+await star.focus();
+await page.keyboard.press('Enter');
+await expect(star).toMatchAriaSnapshot(`
+  - button "收藏議程" [pressed]
+`);
+await expect(star).toBeFocused();
+await page.keyboard.press('Space');
+await expect(star).toHaveAttribute('aria-pressed', 'false');
+await expect(star).toBeFocused();</pre>
+<p>這段從已聚焦的按鈕開始。要抓出 Tab 到不了的錯誤，還要從上一個控制項按 Tab 並驗證焦點。</p></figure>
+<aside><strong>人工驗證</strong>開啟 VoiceOver 或 NVDA，從場次標題讀到按鈕。試著不看畫面，確認能否知道正在收藏哪一場，並聽出切換前後的差別。</aside>
+</section>
+<section id="s10" tabindex="-1">
+<div class="kicker">10　/　現場問答</div>
+<h2>如果未來讓 AI 代為操作，還需要無障礙嗎？</h2>
+<p><b>現場提問（依共筆轉述）</b>　如果視障者能直接請 AI 操作網站，開發者還需要處理 ARIA 嗎？</p>
+<p><b>回答摘要</b>　AI 代為操作可能成為一種選擇。仍有企業仰賴既有網頁，也仍有身心障礙者需要直接使用這些介面。</p>
+<aside class="extra"><strong>編者延伸 ／ 把選擇留給使用者</strong>假設 Agent 回報「收藏完成」，使用者想自行確認。清楚的按鈕名稱和狀態，讓他能在同一個介面核對結果，必要時親手復原。</aside>
+</section>
+<section id="s11" tabindex="-1">
+<div class="kicker">11　/　上線前檢查</div>
+<h2>下次 Code Review，從這八項開始</h2>
+<p>選一條完整流程逐項確認。以下是編者整理的自查清單，勾選結果只保留在目前頁面。</p>
+<div id="checks">
+<label><input type="checkbox">確認任務可以用原生 HTML 或既有基礎元件完成，記錄自訂行為的理由。</label>
+<label><input type="checkbox">只用 Tab 和 Shift + Tab 走完流程，確認順序合理、焦點清楚且未被遮住。</label>
+<label><input type="checkbox">用 Enter 和空白鍵操作按鈕，確認每次只觸發一次。</label>
+<label><input type="checkbox">在無障礙樹中核對角色、可存取名稱和切換前後的狀態。</label>
+<label><input type="checkbox">關閉顏色線索後，仍可從文字或符號判斷收藏狀態。</label>
+<label><input type="checkbox">用螢幕閱讀器辨識目標場次、操作並確認結果。</label>
+<label><input type="checkbox">在初始與操作後的狀態執行 axe-core，逐項處理並記錄需人工判斷的結果。</label>
+<label><input type="checkbox">將鍵盤路徑、焦點與語意快照加入回歸測試，記下尚未驗證的環境。</label>
+</div>
+<p><output id="count">已完成 0 / 8 項</output>　<button id="reset">重設清單</button></p>
+<aside><strong>帶回團隊的一件事</strong>下一張需求單可以先寫下「使用者怎麼知道成功了？」再把答案分別寫成視覺、鍵盤和語意檢查。</aside>
+</section>
+<footer><b>資料來源與整理說明</b>
+<p>依官方議程與現場共筆整理，非逐字稿。收藏議程案例、圖解、程式碼、指令與清單均為編者教學示例，僅在本機模擬，沒有連接 AI 或寫入實際議程。</p>
+<a href="https://webconf.tw/agenda?speaker=tsai-cheng-hsuan">官方議程介紹 ↗</a>
+<a href="https://hackmd.io/@webconf/S1trYGikXx/%2FuLNFpgV5Qoabek_Kiq0dwg">HackMD 共筆 ↗</a>
+<p><b>延伸閱讀與技術查核</b></p>
+<a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2 ↗</a>
+<a href="https://www.w3.org/WAI/ARIA/apg/patterns/button/">APG 按鈕模式 ↗</a>
+<a href="https://developer.mozilla.org/en-US/docs/Glossary/Accessibility_tree">MDN 無障礙樹 ↗</a>
+<a href="https://playwright.dev/docs/aria-snapshots">Playwright 語意快照 ↗</a>
+<a href="https://www.itic.org/policy/accessibility/vpat">ITI VPAT ↗</a>
+<a href="https://github.com/dequelabs/axe-core">axe-core ↗</a>
+<a href="https://angular.dev/guide/aria/overview">Angular Aria ↗</a>
+<a href="https://www.radix-ui.com/primitives/docs/overview/accessibility">Radix Primitives ↗</a>
+<a href="https://github.com/microsoft/playwright-mcp">Playwright MCP ↗</a>
+<a href="https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/">APG 使用原則 ↗</a>
+<a href="#top">回到頁首 ↑</a></footer>
+</main></div></div>
+<script>
+const byId=id=>document.getElementById(id);
+const jump=byId('jump'), links=[...document.querySelectorAll('nav a')];
+const chapters=[...document.querySelectorAll('section')];
+jump.onchange=()=>{if(jump.value)location.hash=jump.value};
+
+function track(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const index=scrollY>=max-1?chapters.length-1:Math.max(0,chapters.findLastIndex(s=>s.getBoundingClientRect().top<=110));
+  byId('bar').style.width=Math.min(100,100*scrollY/(max||1))+'%';
+  jump.selectedIndex=chapters[0].getBoundingClientRect().top>100?0:index+1;
+  if(links[index].hasAttribute('aria-current'))return;
+  links.forEach(a=>a.removeAttribute('aria-current'));
+  const a=links[index],nav=a.parentElement;
+  a.setAttribute('aria-current','location');
+  if(a.offsetTop<nav.scrollTop || a.offsetTop+a.offsetHeight>nav.scrollTop+nav.clientHeight) nav.scrollTop=a.offsetTop-nav.clientHeight/2;
+}
+addEventListener('scroll',track,{passive:true});
+addEventListener('resize',track);
+track();
+byId('theme').onclick=event=>{
+  const dark=document.documentElement.classList.toggle('dark');
+  event.currentTarget.textContent=dark?'淺色模式':'深色模式';
+};
+byId('print').onclick=()=>window.print();
+document.querySelectorAll('.switch').forEach(group=>{
+  const choices=group.querySelectorAll('[data-view]');
+  choices.forEach(choice=>choice.onclick=()=>{
+    choices.forEach(item=>{
+      item.setAttribute('aria-pressed',item===choice);
+      byId(item.dataset.view).hidden=item!==choice;
+    });
+  });
+});
+function renderSample(control,pressed){
+  control.setAttribute('aria-pressed',pressed);
+  control.nextElementSibling.textContent=pressed?'已收藏':'未收藏';
+  if(control.id==='star'){
+    byId('htmlView').textContent=`<button aria-pressed="${pressed}">收藏議程</button>`;
+    byId('treeView').textContent=`role: button\nname: 收藏議程\npressed: ${pressed}`;
+  }
+}
+renderSample(byId('star'),false);
+document.querySelectorAll('.sample[aria-pressed]').forEach(control=>{
+  control.onclick=()=>renderSample(control,control.getAttribute('aria-pressed')!=='true');
+});
+const custom=document.querySelector('.sample[role=button]');
+let spaceDown=false;
+custom.onkeydown=event=>{
+  if(event.key===' '){
+    event.preventDefault();
+    spaceDown=true;
+  }else if(event.key==='Enter'&&!event.repeat)custom.click();
+};
+custom.onblur=()=>spaceDown=false;
+custom.onkeyup=event=>{
+  if(event.key===' '&&spaceDown){
+    spaceDown=false;
+    custom.click();
+  }
+};
+const boxes=[...document.querySelectorAll('#checks input')];
+function countChecks(){
+  byId('count').textContent='已完成 '+boxes.filter(box=>box.checked).length+' / '+boxes.length+' 項';
+}
+byId('checks').onchange=countChecks;
+byId('reset').onclick=()=>{
+  boxes.forEach(box=>box.checked=false);
+  countChecks();
+};
+addEventListener('pageshow',countChecks);
+</script>
+</body>
+</html>
