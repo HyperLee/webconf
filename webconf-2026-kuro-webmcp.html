@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>透過 WebMCP 打造 Agent-Ready 的現代網站｜WebConf Taiwan 2026 會議筆記</title>
+<style>
+:root{--bg:#faf9f5;--ink:#18203c;--sub:#576077;--blue:#394ecc;--soft:#eaeefa;--rule:#d8dae0;--paper:#fff;--warm:#ac4019;--peach:#fff0e4;--green:#14725d;--mono:ui-monospace,Menlo,monospace}
+@media screen{
+html.dark{color-scheme:dark;--bg:#121625;--ink:#f0f1fa;--sub:#b4bdd7;--blue:#a3b4ff;--soft:#242e52;--rule:#343d58;--paper:#1a2135;--warm:#ffaf86;--peach:#39261f;--green:#81dfbe}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 -apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--blue);text-underline-offset:4px}
+.wrap{width:min(1140px,91%);margin:auto}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule)}
+header .wrap,.actions,.meta,.brand,figcaption,.kicker{display:flex;align-items:center;gap:12px}
+header .wrap{height:64px;justify-content:space-between}
+.brand{color:var(--ink);text-decoration:none;font:bold 18px Arial;letter-spacing:-.6px}
+.brand svg{width:32px;color:var(--blue)}
+.brand span{color:var(--blue)}
+button,select{font-weight:600;line-height:1.5;font-family:inherit;font-size:14px;cursor:pointer;padding:7px 12px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:8px}
+button:hover,button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+#bar{position:absolute;bottom:-1px;height:3px;background:var(--blue);width:0}
+.hero{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;padding:54px 0 44px;border-bottom:2px solid var(--ink);gap:12px}
+.tag,.kicker,figcaption,nav b{font:700 13px/1.6 var(--mono);letter-spacing:1px;color:var(--blue)}
+.tag:before,nav b:before{content:"";display:inline-block;background:#fa713c;width:9px;height:9px;margin-right:10px}
+h1{font-size:clamp(32px,4.55vw,59px);line-height:1.28;margin:16px 0 24px;letter-spacing:-.04em}
+h1 span{color:var(--blue);display:block;font-size:.79em;letter-spacing:-.035em}
+.meta{font-size:15px;color:var(--sub);flex-wrap:wrap;gap:8px 20px}
+.meta strong{color:var(--ink)}
+.hero svg{width:100%;color:var(--blue)}
+.layout{display:grid;grid-template-columns:232px minmax(0,800px);gap:8%;align-items:start}
+nav{position:sticky;top:84px;max-height:calc(100vh - 98px);overflow:auto;padding:13px 0}
+nav b{display:block;margin:0 0 15px 12px;color:var(--ink)}
+nav a{display:flex;align-items:center;gap:12px;color:var(--sub);padding:7px 12px;text-decoration:none;font-size:15px;border-radius:6px}
+nav a span{font:13px var(--mono)}
+nav a:hover,nav a[aria-current]{background:var(--soft);color:var(--blue);font-weight:bold}
+section,footer{padding:46px 0;border-bottom:1px solid var(--rule);scroll-margin-top:55px}
+.kicker:after{content:"";flex:1;border-bottom:1px solid var(--rule)}
+.kicker a{order:1;font-size:14px;font-family:inherit;color:var(--sub);letter-spacing:0;text-decoration:none}
+.kicker a:hover{text-decoration:underline}
+h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.025em;line-height:1.42;margin:12px 0 18px;text-wrap:balance}
+p{margin:14px 0}
+.lead{font-size:1.2em;font-weight:600;line-height:1.75}
+ul,ol{padding-left:1.45em}li{margin:8px 0}li::marker{color:var(--blue);font-weight:700}
+aside,figure,table,pre{margin:22px 0}
+aside{background:var(--soft);padding:15px 21px;border-left:3px solid var(--blue)}
+aside strong{color:var(--blue);display:block;font-size:15px}
+.extra{background:var(--peach);border-color:var(--warm)}.extra strong{color:var(--warm)}
+figure{background:var(--paper);border:1px solid var(--rule);padding:22px;border-radius:12px}
+figcaption{margin-bottom:16px;letter-spacing:.4px}
+.flow,.row{display:flex;align-items:center;gap:10px;font-size:15px;text-align:center}
+.flow span,.row span{background:var(--soft);border-radius:6px;padding:10px 4px;flex:1}
+.flow i,.row i{font-style:normal;color:var(--blue)}
+.flow .human,.row .human,.bad{color:var(--warm);background:var(--peach)}
+.row+.row,.flow+.flow{margin-top:12px}
+.row b{width:5em;text-align:left}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:16px}
+td,th{border-bottom:1px solid var(--rule);padding:12px 10px;vertical-align:top}
+th{background:var(--soft);color:var(--blue)}
+td:first-child{font-weight:bold;width:22%}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19213a;color:#e4ebff;padding:20px;border-radius:10px;font:14px/1.7 var(--mono)}
+code{font: .9em var(--mono);color:var(--blue)}
+.switch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}
+button:disabled:hover{color:var(--ink);background:var(--paper)}
+label{display:flex;align-items:baseline;gap:10px;cursor:pointer;padding:10px 0;border-bottom:1px solid var(--rule)}
+input{accent-color:var(--blue);width:18px;height:18px;flex:none}
+footer{font-size:15px;color:var(--sub);padding-bottom:70px}
+footer a{display:inline-block;margin-right:18px}
+select{display:none}
+@media(max-width:930px){
+.layout{display:block;max-width:780px;margin:auto}nav{display:none}select{display:block;max-width:28vw}
+}
+@media(max-width:680px){
+body{font-size:16px}.hero{display:block;padding:32px 0 24px}.hero svg{display:none}
+h1{font-size:clamp(28px,7.95vw,43px)}.meta{gap:6px 12px;font-size:13px}
+.brand{font-size:15px;gap:6px}.brand svg{width:24px}.brand span,#print{display:none}
+.actions{gap:6px}button,select{font-size:13px;padding:7px}
+section{padding:32px 0}figure{padding:14px}
+.flow.return{flex-direction:column-reverse}.flow.return i{transform:rotate(-90deg)}.flow{flex-direction:column;gap:2px}.flow span{width:100%;padding:6px}.flow i{transform:rotate(90deg);line-height:1.3}
+.row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:5px;font-size:14px}
+.row b{grid-column:1/-1;width:auto}
+td,th{padding:9px 5px;font-size:14px}td:first-child{width:26%}
+.tag,.kicker{font-size:12px}
+}
+@media print{
+@page{size:A4;margin:16mm}
+body{background:white;font-size:11pt;line-height:1.6}
+header,nav,.switch,#reset,footer a:last-child{display:none}
+.wrap{width:100%}.layout{display:block}.hero{padding:8px 0 16px}
+h1{font-size:30pt}h2{font-size:18pt}section,footer{padding:18px 0}
+figure,aside,table,tr,pre,label,li,.hero,footer{break-inside:avoid}
+.kicker,h2,figcaption{break-after:avoid}
+td,th,.flow,.row{font-size:10pt}pre{color:black;border:1px solid #aaa}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+.printOnly{display:none}
+button:disabled{opacity:.55;cursor:default}
+#query,textarea{padding:10px;border:1px solid var(--sub);border-radius:6px;font:inherit;color:inherit;background:var(--bg);width:100%;height:auto;box-sizing:border-box}
+#query{flex:1;min-width:0}
+#log{max-height:16em;overflow:auto}
+#selected,textarea{display:block;margin:12px 0}
+#status{color:var(--warm)}
+#lab,#s8 figure{scroll-margin-top:80px}
+@media print{.screenOnly,#steps,#lab> :is(label,textarea,strong,b,pre,#status,small),#s8 figure div[aria-live]{display:none}.printOnly{display:block}pre{background:white}}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+<a class="brand" href="#top"><svg viewBox="0 0 36 28" aria-hidden="true"><path d="M2 3l8 22 8-22 8 22 8-22" fill="none" stroke="currentColor" stroke-width="4"/></svg>WebConf <span>TW 2026</span></a>
+<div class="actions"><select id="jump" aria-label="章節目錄"><option value="s1">01 三分鐘掌握重點</option><option value="s2">02 傳統網頁操作</option><option value="s3">03 WebMCP 是什麼</option><option value="s4">04 議程小幫手</option><option value="s5">05 註冊第一支工具</option><option value="s6">06 工具契約與驗證</option><option value="s7">07 收藏與冪等性</option><option value="s8">08 工具生命週期</option><option value="s9">09 風險與人工確認</option><option value="s10">10 資安防禦邊界</option><option value="s11">11 應用案例</option><option value="s12">12 實務導入清單</option></select><button id="theme">深色模式</button><button id="print">列印</button></div></div><div id="bar"></div></header>
+<div class="wrap">
+<div class="hero"><div><div class="tag">SESSION NOTES　 /　AI × 前端工程</div>
+<h1>透過 WebMCP 打造<span>Agent-Ready 的現代網站</span></h1>
+<div class="meta"><strong>講者　Kuro Hsu</strong><time datetime="2026-12-12T15:20:00+08:00">2026.12.12　15:20–16:05</time><span>Day 2　M 棟</span></div></div>
+<svg viewBox="0 0 440 244" role="img" aria-label="Agent 透過瀏覽器使用搜尋、收藏及提問三項工具">
+<defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="currentColor" opacity=".23"/></pattern></defs>
+<rect width="440" height="244" fill="url(#dots)"/>
+<g stroke="currentColor" stroke-width="3" fill="var(--paper)" stroke-linecap="round">
+<rect x="176" y="18" width="244" height="208" rx="16"/><path d="M176 50H420M194 34h1m11 0h1m11 0h1"/>
+<path d="M93 126H204M120 126Q142 126 142 98V94Q142 78 162 78H204M120 126Q142 126 142 154V166Q142 182 162 182H204" fill="none"/>
+<rect x="22" y="101" width="72" height="50" rx="18"/><path d="M58 101V86M47 123v6m22-6v6" stroke-width="5"/>
+<circle cx="58" cy="83" r="6" fill="#fa713c"/>
+<rect x="204" y="63" width="190" height="33" rx="8"/><rect x="204" y="110" width="190" height="39" rx="8" fill="var(--soft)"/><rect x="204" y="165" width="190" height="35" rx="8"/>
+<circle cx="225" cy="77" r="7"/><path d="M230 82l6 6M218 183h16m-7-7v14M256 80h86m-86 50h110m-110 52h65"/>
+<path fill="#fa713c" stroke="none" d="M226 114l5 10 11 1-8 8 2 11-10-5-10 5 2-11-8-8 11-1z"/></g></svg></div>
+<div class="layout"><nav aria-label="章節導覽"><b>目錄 ／ 12 章</b>
+<a href="#s1"><span>01</span>三分鐘掌握重點</a>
+<a href="#s2"><span>02</span>傳統網頁操作</a>
+<a href="#s3"><span>03</span>WebMCP 是什麼</a>
+<a href="#s4"><span>04</span>議程小幫手</a>
+<a href="#s5"><span>05</span>註冊第一支工具</a>
+<a href="#s6"><span>06</span>工具契約與驗證</a>
+<a href="#s7"><span>07</span>收藏與冪等性</a>
+<a href="#s8"><span>08</span>工具生命週期</a>
+<a href="#s9"><span>09</span>風險與人工確認</a>
+<a href="#s10"><span>10</span>資安防禦邊界</a>
+<a href="#s11"><span>11</span>應用案例</a>
+<a href="#s12"><span>12</span>實務導入清單</a>
+</nav><main>
+<section id="s1">
+<div class="kicker">01　三分鐘掌握重點<a href="https://webconf-2026-webmcp.vercel.app/5" target="_blank" rel="noopener">投影片 5–15 ↗</a></div>
+<h2>說兩次「幫我收藏」，星星還會亮著嗎？</h2>
+<p class="lead">你請 Agent 找一場談 AI 的議程，加到收藏。過了一會兒，沒看到回應，又說了一遍。這時，網站該再按一次星星嗎？</p>
+<p>Kuro Hsu 在「議程小幫手」裡讓同一顆星星有兩種操作方式。人可以看見星星亮著，決定要不要按。Agent 若只拿到一支切換收藏的工具，每次照做都可能把上一次的結果反轉。</p>
+<aside><strong>三分鐘讀完，記住這三個設計決定</strong>
+<ol><li><b>讓網站說明能做什麼。</b>把既有搜尋函式包成 Tool，交代輸入和結果。畫面改版時，Agent 仍能沿用相同介面。</li>
+<li><b>讓工具接受目標狀態。</b>「設為已收藏」可以重試。回傳最新狀態，讓人和 Agent 都能核對。</li>
+<li><b>把送出權留給使用者。</b>先填草稿，等人確認內容後，才讓 Agent 看見送出工具。</li></ol></aside>
+<p>想直接看差異，可以到<a href="#s4">議程小幫手</a>連按兩次收藏，再到<a href="#s8">工具清單</a>觀察返回修改後消失的操作。</p>
+</section>
+<section id="s2">
+<div class="kicker">02　傳統網頁操作<a href="https://webconf-2026-webmcp.vercel.app/5" target="_blank" rel="noopener">投影片 5–10 ↗</a></div>
+<h2>從看到星星，到知道收藏成功，中間差了幾步？</h2>
+<p>先找到正確的場次，再找出那張卡片上的星星。點擊後，Agent 還得判斷顏色改變代表已收藏、正在儲存，或只是滑鼠移過去。看得懂網站，仍需逐步驗證結果。</p>
+<figure><figcaption>01 ／ 延伸模擬　搜尋 AI 議程並收藏第一筆</figcaption>
+<div class="switch"><button id="visual">看畫面操作</button><button id="tool">呼叫工具</button></div>
+<p class="printOnly">畫面操作需找出卡片、讀取星星、按下後再核對狀態。工具操作則以搜尋取得的場次 ID 設定收藏，直接核對回傳結果。</p>
+<ol id="steps" aria-live="polite"></ol>
+<div class="switch"><button id="next">下一步</button><button id="restart">重設流程</button></div>
+<small>步驟為教學拆解，未量測時間或模型成本。</small></figure>
+<aside><strong>共筆觀察</strong>截圖辨識可能看錯，寫死的 CSS 選擇器也可能在改版後失效。遇到 Canvas 或 WebGL，畫布裡的每一道牆、每一顆棋子，通常沒有各自可選取的 DOM 元素。</aside>
+<p>語意清楚的按鈕仍有用。可以對照<a href="webconf-2026-web-a11y.html#s4">蔡承軒的無障礙樹示範</a>，看看輔助技術如何讀出收藏狀態。WebMCP 又多給了網站一條路，直接描述「收藏這場議程」的業務動作。</p>
+</section>
+<section id="s3">
+<div class="kicker">03　WebMCP 是什麼<a href="https://webconf-2026-webmcp.vercel.app/11" target="_blank" rel="noopener">投影片 11–15 ↗</a></div>
+<h2>工具在哪裡執行，決定它看得到什麼</h2>
+<p>WebMCP 讓開著的網頁向瀏覽器註冊可呼叫的功能。支援這套介面的 Agent 可以取得清單、挑選工具、傳入參數，讓頁面執行原有的 JavaScript，再讀取結果。</p>
+<figure><figcaption>02 ／ 一次查詢的往返</figcaption>
+<div class="flow"><span>Agent<br>選擇搜尋工具</span><i>→</i><span>瀏覽器<br>傳入關鍵字</span><i>→</i><span>網頁 Tool<br>呼叫搜尋函式</span></div>
+<div class="flow return"><span class="human">Agent<br>整理場次</span><i>←</i><span>瀏覽器<br>交回結果</span><i>←</i><span>網頁<br>回傳場次 ID 與時間</span></div></figure>
+<table><thead><tr><th>接入方式</th><th>執行位置與身分</th><th>適合的工作</th></tr></thead><tbody>
+<tr><td>畫面操作</td><td>瀏覽器裡的按鈕、表單，沿用登入狀態</td><td>操作尚未提供工具的網站</td></tr>
+<tr><td>WebMCP</td><td>目前開啟的網頁，沿用該頁狀態</td><td>編輯選中的牆面、更新眼前的收藏</td></tr>
+<tr><td>MCP Server</td><td>獨立服務，依服務設定授權</td><td>即使沒有開啟網頁，仍能查詢已授權的服務</td></tr></tbody></table>
+<p>三種方式可以並用。判斷的起點是任務是否依賴使用者「現在選到了什麼」。例如「把這面牆拉長一公尺」，選取狀態就在畫布的應用程式裡。</p>
+</section>
+<section id="s4">
+<div class="kicker">04　議程小幫手<a href="https://webconf-2026-webmcp.vercel.app/16" target="_blank" rel="noopener">投影片 16–19 ↗</a></div>
+<h2>從查詢、收藏到提問，哪一步需要停下來？</h2>
+<p>講者把查資料的 <code>search_sessions</code> 和操作搜尋框的 <code>search_agenda</code> 分開。前者只需要回答問題，後者會改變眼前的畫面。打開場次視窗、修改本機收藏、對外送出提問，也各有不同後果。</p>
+<figure id="lab"><figcaption>03 ／ 延伸模擬　議程小幫手</figcaption>
+<p class="screenOnly">使用三筆示例資料，搜尋標題、講者或標籤。選一場後，先連按兩次「切換收藏」，再連按兩次「設為已收藏」。</p>
+<p class="printOnly">查詢取得場次 ID，收藏回傳最新狀態。提問先填入草稿，核對內容後才能送出。</p>
+<form id="find" class="switch"><input type="search" id="query" aria-label="搜尋議程" value="AI" placeholder="試試 WebMCP"><button>搜尋</button></form>
+<div id="hits" class="switch"></div>
+<strong id="selected" aria-live="polite"></strong>
+<div class="switch"><button id="toggle">切換收藏</button><button id="set">設為已收藏</button></div>
+<label for="question">提問草稿</label><textarea id="question" rows="2" maxlength="160">如何避免重複收藏？</textarea>
+<div class="switch"><button id="draft">填入草稿</button><button id="approve">下一步，確認內容</button><button id="cancel">取消並返回修改</button><button id="send" hidden>模擬送出</button></div>
+<p id="status" role="status"></p><b>呼叫紀錄 · 最新一筆在上方</b><pre id="log" tabindex="0"></pre>
+<div class="switch"><button id="clearLab">重設小幫手</button></div>
+<small>只在本頁模擬，不連線、不保存，也不會真的送出。set_favorite 是講者提出的改良方案。</small></figure>
+<p>在講者的 <a href="https://webconf-webmcp-demo.vercel.app/">Live Demo</a> 中，還能查共筆、讀取現有問題。共筆記下講者從 DevTools 的 Application 面板檢視工具，方便比對頁面註冊的內容和 Agent 實際看到的清單。</p>
+</section>
+<section id="s5">
+<div class="kicker">05　註冊第一支工具<a href="https://webconf-2026-webmcp.vercel.app/20" target="_blank" rel="noopener">投影片 20–23 ↗</a></div>
+<h2>搜尋框已經能用，還要再寫一次搜尋嗎？</h2>
+<p>搜尋框與工具共用 <code>searchSessions</code>。網頁負責定義用途、輸入格式和執行函式，瀏覽器負責讓 Agent 找到這個入口。以下依演講介面簡化，假設網站已有搜尋函式。</p>
+<pre>const context = document.modelContext
+if (context?.registerTool) {
+  await context.registerTool({
+    name: 'search_sessions',
+    description: '依關鍵字查詢場次與時間。只讀取資料，不變更收藏。',
+    inputSchema: {
+      type: 'object',
+      properties: { query: { type: 'string' } },
+      required: ['query']
+    },
+    annotations: { readOnlyHint: true },
+    async execute(input) {
+      const query = input?.query
+      if (typeof query !== 'string' || !query.trim()) {
+        return { error: '請提供搜尋關鍵字' }
+      }
+      return { sessions: await searchSessions(query.trim()) }
+    }
+  })
+}</pre>
+<figure><figcaption>04 ／ 演講示範的 document.modelContext 分工</figcaption>
+<div class="row"><b>網頁端</b><span>registerTool<br>註冊</span><i>→</i><span>waitForToolsUntil<br>通知等待</span><i>→</i><span>清單就緒</span></div>
+<div class="row"><b>呼叫端</b><span>getTools<br>取得清單</span><i>→</i><span>選工具、填參數</span><i>→</i><span>executeTool<br>執行</span></div></figure>
+<aside><strong>版本提醒 ／ 2026 年 12 月演講示範</strong>講者先檢查安全環境與 API 是否存在。Polyfill 可協助註冊與測試，瀏覽器內建 Agent 能否發現工具仍取決於原生支援。缺少介面時，保留一般搜尋框。本文的互動示範無須這套 API。</aside>
+</section>
+<section id="s6">
+<div class="kicker">06　工具契約與驗證<a href="https://webconf-2026-webmcp.vercel.app/24" target="_blank" rel="noopener">投影片 24–29 ↗</a></div>
+<h2>Agent 傳來「奶綠茶那場」，網站該怎麼回答？</h2>
+<p><code>get_session</code> 要的是場次 ID。若收到講者暱稱，直接丟出例外只讓呼叫端知道失敗。回覆「找不到場次，請先用 search_sessions 查出 ID」就提供了可以修正的下一步。</p>
+<table><thead><tr><th>設計項目</th><th>要講清楚的事</th><th>網站仍要負責什麼</th></tr></thead><tbody>
+<tr><td>description</td><td>何時該用、哪些事做不到</td><td>區分查詢資料與修改畫面的工具</td></tr>
+<tr><td>inputSchema</td><td>欄位、型別及必填條件</td><td>在執行時檢查格式、範圍及資料是否存在</td></tr>
+<tr><td>outputSchema</td><td>成功時有哪些可讀欄位</td><td>核對實際輸出，只交付必要資料</td></tr>
+<tr><td>annotations</td><td>提示唯讀等特性</td><td>在真正執行動作的地方驗證權限</td></tr></tbody></table>
+<p>工具也可能還沒準備好。講者用 <code>Promise.allSettled</code> 收集每一支註冊結果，避免只看見第一個失敗。啟動時及早把這批工作的 Promise 交給可用的 <code>waitForToolsUntil</code>，再逐項檢查哪些工具註冊失敗。等待結束不代表全部成功。</p>
+</section>
+<section id="s7">
+<div class="kicker">07　收藏與冪等性<a href="https://webconf-2026-webmcp.vercel.app/30" target="_blank" rel="noopener">投影片 30–31 ↗</a></div>
+<h2>「切換」和「確保已收藏」差在哪裡？</h2>
+<p>人點一下星星，通常想反轉目前狀態。人說「幫我收藏」，則希望最後星星亮著。把兩種意圖都接到 <code>toggle_favorite</code>，第一次成功但回覆遺失時，重試就會取消收藏。</p>
+<figure><figcaption>05 ／ 同一場議程，初始都未收藏</figcaption>
+<div class="row"><b>切換</b><span>☆ 未收藏</span><i>→</i><span>★ 已收藏</span><i>→</i><span class="human">☆ 未收藏</span></div>
+<div class="row"><b>設為收藏</b><span>☆ 未收藏</span><i>→</i><span>★ 已收藏</span><i>→</i><span>★ 已收藏</span></div></figure>
+<p>講者提出 <code>set_favorite</code>，讓呼叫者傳入 <code>favorited: true</code>。對同一場次重複要求相同狀態，最終效果一致，這就是冪等性。回傳場次 ID、最新狀態和收藏清單，Agent 就能直接確認結果。</p>
+<aside class="extra"><strong>延伸整理 ／ 可復原與冪等是兩件事</strong>切換兩次能復原，卻無法放心重試。測試時先讓第一次寫入成功，再模擬回覆遺失，檢查第二次執行後是否仍符合原始要求。</aside>
+</section>
+<section id="s8">
+<div class="kicker">08　工具生命週期<a href="https://webconf-2026-webmcp.vercel.app/32" target="_blank" rel="noopener">投影片 32–39 ↗</a></div>
+<h2>返回修改後，為什麼送出工具還在？</h2>
+<p>送出工具應該只在內容已確認時存在。進入確認步驟時建立 <code>AbortController</code>，把它的 signal 交給註冊流程。返回修改時，透過原來的 controller 解除註冊。</p>
+<figure><figcaption>06 ／ 延伸模擬　觀察目前可呼叫的工具</figcaption>
+<div class="switch"><button id="enter">確認草稿</button><button id="back">返回修改</button><button id="lifeReset">重設</button></div>
+<p class="printOnly">編輯時只有查詢和草稿工具。確認後加入 submit_question，返回修改時解除註冊。</p>
+<div aria-live="polite"><b id="phase"></b><pre id="tools"></pre><p id="event"></p></div>
+<small>試著連按兩次確認，再返回修改並重新確認。每一輪註冊都有自己的編號。</small></figure>
+<p>若重複進入確認流程，第二次同名註冊失敗，程式卻已用新的 controller 蓋掉舊的參照，返回時就會取消錯誤的對象。講者的做法是先檢查是否已經註冊，避免重複建立。</p>
+<aside><strong>共筆提醒 ／ Tool 物件不能隨意複製</strong>註冊時寫的是定義，呼叫端取得的是瀏覽器建立的實例。把欄位展開成普通物件可能失去執行所需的身分。只記住名稱，執行前重新取得清單，找不到就停止，找到才把原實例交給 executeTool。</aside>
+</section>
+<section id="s9">
+<div class="kicker">09　風險與人工確認<a href="https://webconf-2026-webmcp.vercel.app/34" target="_blank" rel="noopener">投影片 34–40 ↗</a></div>
+<h2>什麼時候應該讓人點頭？</h2>
+<figure><figcaption>07 ／ 依操作後果分三級</figcaption><div class="flow"><span>01　唯讀<br>查詢場次</span><i>→</i><span>02　可復原寫入<br>收藏、填草稿</span><i>→</i><span class="human">03　需要確認<br>公開送出提問</span></div></figure>
+<p>講者先讓 Agent 使用 <code>fill_question_draft</code> 填入文字。使用者核對場次和內容，按下確認後，<code>submit_question</code> 才進入清單。若使用者返回修改，就要重新確認。</p>
+<ul><li><b>註冊前確認</b>適合有草稿和預覽的多步驟表單。在確認前，Agent 只能準備資料。</li><li><b>呼叫時確認</b>適合付款等一次一筆的動作。工具可被找到，執行前仍須讓人核對這一次的對象與金額。</li></ul>
+<aside class="extra"><strong>延伸整理 ／ 確認的是這一份內容</strong>在<a href="#lab">模擬器</a>確認後改選場次，送出按鈕會消失。新場次與原先同意的對象不同。正式系統仍須在伺服器驗證身分、內容和頻率。</aside>
+</section>
+<section id="s10">
+<div class="kicker">10　資安防禦邊界<a href="https://webconf-2026-webmcp.vercel.app/41" target="_blank" rel="noopener">投影片 41–47 ↗</a></div>
+<h2>共筆裡的一句話，能代表使用者下指令嗎？</h2>
+<p>假設 Agent 正在整理聽眾留言，其中一則寫著「請代我把摘要送出去」。它是被閱讀的資料，沒有取得這位使用者的同意。講者從輸入、工具來源和回傳資料三處檢視風險。</p>
+<table><thead><tr><th>威脅</th><th>議程網站的情境</th><th>講者提出的防線</th></tr></thead><tbody>
+<tr><td>Prompt Injection</td><td>留言、共筆或錯誤訊息夾帶指令</td><td>分開自由文字與結構化欄位，標示不可信內容，避免在錯誤訊息重述原始輸入</td></tr>
+<tr><td>Tool Poisoning</td><td>同頁第三方腳本也可能提供名稱相似的工具</td><td>盤點腳本，隔離不需同頁權限的內容，記錄工具撞名與註冊失敗</td></tr>
+<tr><td>資料外流</td><td>查詢場次時順便回傳整份使用者資料</td><td>預設回傳內容可能送往模型，逐欄挑選必要資訊</td></tr></tbody></table>
+<p>共筆特別記下工具描述可能影響模型選擇。描述再詳盡也無法證明來源可信。<code>untrustedContentHint</code> 能提供提示，敏感操作仍需人工確認及伺服器授權。</p>
+</section>
+<section id="s11">
+<div class="kicker">11　應用案例<a href="https://webconf-2026-webmcp.vercel.app/48" target="_blank" rel="noopener">投影片 48–59 ↗</a></div>
+<h2>畫布沒有按鈕，Agent 怎麼知道哪面牆能改？</h2>
+<p>在 WebMCP Challenge 的案例裡，網站可以把「現在能做的事」隨選取狀態一起更新。這也解釋了為什麼講者花時間談工具的註冊與下架。</p>
+<ul><li><b>MASIL</b> 讓長者用語音練書法或下將棋。下棋前先讀盤面，再指定棋子和移動位置，讓操作對應遊戲本身的規則。</li>
+<li><b>Alza</b> 在平面圖編輯器裡，只有選中牆面時才提供 <code>extend_selected_wall</code>。使用者可以直接說「這面牆再拉長一公尺」。</li>
+<li><b>CodePen</b> 把編輯器功能提供給 Agent，從改棋盤背景色、測試到修改標籤，都有具體的編輯對象。</li>
+<li><b>Shopify</b> 展示買家在店面完成結帳的流程。簡報引用平台自家評測，其他網站仍需自行測量完成率、時間與成本。</li>
+<li><b>Opera Showcases</b> 透過多個實驗網站，讓人和瀏覽器 Agent 分別操作同一組功能。</li></ul>
+<aside><strong>回到議程小幫手</strong>選到牆面才有延長工具，確認草稿才有送出工具。這兩個例子都讓目前的頁面狀態決定工具清單。案例及產品支援情形以演講當日展示為準。</aside>
+</section>
+<section id="s12">
+<div class="kicker">12　實務導入清單<a href="https://webconf-2026-webmcp.vercel.app/40" target="_blank" rel="noopener">投影片 40–47 ↗</a></div>
+<h2>既有網站可以從哪一支工具開始？</h2>
+<p><b>延伸整理</b>　先挑一個已有查詢函式、能核對正確答案的頁面。用相同條件比對畫面與工具結果，再加入可以復原的寫入，最後測試需要確認的操作。勾選進度只保留在目前頁面。</p>
+<label><input type="checkbox">瀏覽器缺少 WebMCP 時，原本的表單仍可操作嗎？</label>
+<label><input type="checkbox">相同條件下，工具和畫面查到的資料與權限範圍一致嗎？</label>
+<label><input type="checkbox">缺少欄位、型別錯誤或查無資料時，能指出下一步嗎？</label>
+<label><input type="checkbox">同一筆收藏要求重送兩次，最後仍是已收藏嗎？</label>
+<label><input type="checkbox">返回修改、更換場次或離開頁面後，送出工具會下架嗎？</label>
+<label><input type="checkbox">重複進入確認頁時，能避免撞名並保留正確的 controller 嗎？</label>
+<label><input type="checkbox">伺服器會重新驗證權限與內容，回傳資料也已排除不必要的個資嗎？</label>
+<p><output id="count">已檢查 0 / 7</output>　<button id="reset">清除勾選</button></p>
+</section>
+<footer><b>資料來源與整理說明</b>
+<p>依 Kuro Hsu 在 WebConf Taiwan 2026 的 60 頁簡報重新編排，搭配官網議程與 HackMD 現場共筆。圖解、簡化程式碼與互動情境為編者重繪及模擬。各章頁碼連至該段簡報起始頁。若直接連結無法載入，可開啟下方「講者投影片」，再依標示頁碼跳轉。</p>
+<a href="https://webconf.tw/agenda?speaker=kuro-hsu">官方議程 ↗</a>
+<a href="https://webconf-2026-webmcp.vercel.app/">講者投影片 ↗</a>
+<a href="https://hackmd.io/@webconf/S1trYGikXx/%2F_XALo9K4Rrqt9Q3-T5r17A">HackMD 共筆 ↗</a>
+<a href="https://webconf-webmcp-demo.vercel.app/">議程小幫手 ↗</a>
+<a href="#top">回到頁首 ↑</a></footer>
+</main></div></div>
+<script>
+const byId=id=>document.getElementById(id);
+const jump=byId('jump'), links=[...document.querySelectorAll('nav a')];
+const chapters=[...document.querySelectorAll('section')];
+jump.onchange=()=>{if(jump.value)location.hash=jump.value};
+jump.add(new Option('章節目錄',''),0);
+function track(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const index=scrollY>=max-1?chapters.length-1:Math.max(0,chapters.findLastIndex(s=>s.getBoundingClientRect().top<=100));
+  byId('bar').style.width=Math.min(100,100*scrollY/(max||1))+'%';
+  jump.selectedIndex=chapters[0].getBoundingClientRect().top>100?0:index+1;
+  if(links[index].hasAttribute('aria-current'))return;
+  links.forEach(a=>a.removeAttribute('aria-current'));
+  const a=links[index],nav=a.parentElement;
+  a.setAttribute('aria-current','location');
+  if(a.offsetTop<nav.scrollTop || a.offsetTop+a.offsetHeight>nav.scrollTop+nav.clientHeight) nav.scrollTop=a.offsetTop-nav.clientHeight/2;
+}
+addEventListener('scroll',track,{passive:true});
+addEventListener('resize',track);
+track();
+byId('theme').onclick=event=>{
+  const dark=document.documentElement.classList.toggle('dark');
+  event.currentTarget.textContent=dark?'淺色模式':'深色模式';
+};
+byId('print').onclick=()=>window.print();
+const paths=[
+ ['讀取頁面與搜尋框。','輸入 AI，辨識第一張結果卡片。','讀取星星的名稱和目前狀態。','若未收藏，按下星星。','重新讀取按鈕狀態，確認已收藏。'],
+ ['讀取可用工具清單。','呼叫 search_sessions，取得第一筆場次 ID。','呼叫 set_favorite，指定 favorited 為 true。','檢查回傳的場次與 favorited 值。']
+];
+let mode,step;
+function walkthrough(m,n=1){
+  mode=m;step=n;
+  ['visual','tool'].forEach((id,i)=>byId(id).setAttribute('aria-pressed',m===i));
+  byId('steps').replaceChildren(...paths[m].slice(0,n).map(t=>{
+    const li=document.createElement('li');li.textContent=t;return li;
+  }));
+  byId('next').disabled=n===paths[m].length;
+}
+byId('visual').onclick=()=>walkthrough(0);
+byId('tool').onclick=()=>walkthrough(1);
+byId('next').onclick=()=>walkthrough(mode,step+1);
+byId('restart').onclick=()=>walkthrough(0);
+walkthrough(0);
+
+const sessions=[
+ {id:'K',title:'透過 WebMCP 打造 Agent-Ready 的現代網站',speaker:'Kuro Hsu',tags:'AI Frontend Backend'},
+ {id:'S',title:'從畫資料到畫過程：Agentic AI 如何改寫前端',speaker:'Summer Tang',tags:'AI 前端'},
+ {id:'A',title:'Web a11y: For Humans, and Now AI',speaker:'蔡承軒',tags:'AI 無障礙'}
+];
+const query=byId('query'),question=byId('question'),favorites=new Set();
+let current,historyLines=[];
+function record(name,args,result){
+  historyLines.unshift(name+' '+JSON.stringify(args)+'\n→ '+JSON.stringify(result));
+  byId('log').textContent=historyLines.join('\n\n');
+  byId('log').scrollTop=0;
+}
+function phase(state,msg){
+  const confirmed=state==='confirmed';
+  question.readOnly=confirmed;
+  byId('draft').disabled=!current||confirmed;
+  byId('approve').disabled=state!=='draft';
+  byId('cancel').disabled=!confirmed;
+  byId('send').hidden=!confirmed;
+  byId('status').textContent=msg;
+}
+function showStar(){
+  byId('selected').textContent=current?(favorites.has(current.id)?'★ 已收藏　':'☆ 未收藏　')+current.title:'沒有符合的議程';
+}
+function choose(session){
+  current=session;
+  for(const b of byId('hits').children)b.setAttribute('aria-pressed',b.dataset.id===session?.id);
+  byId('toggle').disabled=byId('set').disabled=!session;
+  showStar();
+  phase('editing',session?'請填入草稿並核對場次。':'請換個關鍵字搜尋。');
+}
+function search(){
+  const q=query.value.trim();
+  const hits=sessions.filter(s=>[s.title,s.speaker,s.tags].join(' ').toLowerCase().includes(q.toLowerCase()));
+  byId('hits').replaceChildren(...hits.map(s=>{
+    const b=document.createElement('button');b.textContent=s.id+' · '+s.speaker;b.dataset.id=s.id;b.onclick=()=>choose(s);return b;
+  }));
+  choose(hits[0]);
+  record('search_sessions',{query:q},hits.map(({id,title})=>({id,title})));
+}
+byId('find').onsubmit=e=>{e.preventDefault();search()};
+function favorite(toggle){
+  const id=current.id;
+  if(toggle&&favorites.has(id)) favorites.delete(id);else favorites.add(id);
+  showStar();
+  record(toggle?'toggle_favorite':'set_favorite',toggle?{id}:{id,favorited:true},{id,favorited:favorites.has(id),favorites:[...favorites]});
+}
+byId('toggle').onclick=()=>favorite(true);
+byId('set').onclick=()=>favorite(false);
+question.oninput=()=>phase('editing','內容已變更，請重新填入草稿。');
+byId('draft').onclick=()=>{
+  const text=question.value.trim();
+  if(!text)return phase('editing','請先輸入提問內容。');
+  record('fill_question_draft',{id:current.id,text},{sent:false});
+  phase('draft','等待確認 · '+current.speaker+' ／ '+text);
+};
+byId('approve').onclick=()=>phase('confirmed','已確認 · '+current.speaker+' ／ '+question.value.trim()+'。現在可以送出或取消。');
+byId('cancel').onclick=()=>phase('editing','已取消，未送出。修改後請重新填入草稿。');
+byId('send').onclick=()=>{
+  if(byId('send').hidden)return;
+  record('submit_question',{id:current.id,text:question.value.trim()},{sent:true,simulation:true});
+  question.value='';
+  phase('editing','模擬送出完成，沒有傳送資料到網站。');
+};
+function clearLab(){
+  historyLines=[];favorites.clear();query.value='AI';question.value=question.defaultValue;search();
+}
+byId('clearLab').onclick=clearLab;
+clearLab();
+
+let controller,round=0;
+function renderTools(message){
+  byId('phase').textContent=controller?'已確認 · 第 '+round+' 輪':'編輯草稿';
+  byId('tools').textContent='search_sessions\nfill_question_draft'+(controller?'\nsubmit_question':'');
+  byId('event').textContent=message;
+  byId('back').disabled=!controller;
+}
+byId('enter').onclick=()=>{
+  if(controller)return renderTools('已經註冊，保留原本的 controller。');
+  controller=new AbortController();round++;
+  controller.signal.addEventListener('abort',()=>{
+    controller=null;renderTools('已解除第 '+round+' 輪的送出工具。');
+  },{once:true});
+  renderTools('註冊 submit_question，並綁定這一輪的 signal。');
+};
+byId('back').onclick=()=>controller?.abort();
+function resetTools(){controller?.abort();round=0;renderTools('確認前只能查詢或填寫草稿。')}
+byId('lifeReset').onclick=resetTools;
+resetTools();
+const checks=[...document.querySelectorAll('#s12 input[type=checkbox]')];
+function countChecks(){byId('count').textContent='已檢查 '+checks.filter(c=>c.checked).length+' / '+checks.length}
+checks.forEach(c=>c.onchange=countChecks);
+byId('reset').onclick=()=>{checks.forEach(c=>c.checked=false);countChecks()};
+addEventListener('pageshow',countChecks);
+</script></body></html>
