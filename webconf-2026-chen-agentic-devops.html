@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code 不用你寫了，然後呢？Agent 很新，問題很老｜WebConf Taiwan 2026 會議筆記</title>
+<style>
+:root{--bg:#faf9f5;--ink:#18203c;--sub:#576077;--blue:#394ecc;--soft:#eaeefa;--rule:#d8dae0;--paper:#fff;--warm:#ac4019;--peach:#fff0e4;--green:#14725d;--mono:ui-monospace,Menlo,monospace}
+@media screen{
+html.dark{color-scheme:dark;--bg:#121625;--ink:#f0f1fa;--sub:#b4bdd7;--blue:#a3b4ff;--soft:#242e52;--rule:#343d58;--paper:#1a2135;--warm:#ffaf86;--peach:#39261f;--green:#81dfbe}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 -apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--blue);text-underline-offset:4px}
+.wrap{width:min(1140px,91%);margin:auto}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule)}
+header .wrap,.actions,.meta,.brand,figcaption,.kicker{display:flex;align-items:center;gap:12px}
+header .wrap{height:64px;justify-content:space-between}
+.brand{color:var(--ink);text-decoration:none;font:bold 18px Arial;letter-spacing:-.6px}
+.brand svg{width:32px;color:var(--blue)}
+.brand span{color:var(--blue)}
+button,select{font-weight:600;line-height:1.5;font-family:inherit;font-size:14px;cursor:pointer;padding:7px 12px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:8px}
+button:hover,button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+#bar{position:absolute;bottom:-1px;height:3px;background:var(--blue);width:0}
+.hero{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;padding:54px 0 44px;border-bottom:2px solid var(--ink);gap:12px}
+.tag,.kicker,figcaption,nav b{font:700 13px/1.6 var(--mono);letter-spacing:1px;color:var(--blue)}
+.tag:before,nav b:before{content:"";display:inline-block;background:#fa713c;width:9px;height:9px;margin-right:10px}
+h1{font-size:clamp(30px,3.85vw,49px);line-height:1.28;margin:16px 0 24px;letter-spacing:-.04em}
+h1 span{color:var(--blue);display:block;font-size:.79em;letter-spacing:-.035em}
+.meta{font-size:15px;color:var(--sub);flex-wrap:wrap;gap:8px 20px}
+.meta strong{color:var(--ink)}
+.hero svg{width:100%;color:var(--blue)}
+.layout{display:grid;grid-template-columns:232px minmax(0,800px);gap:8%;align-items:start}
+nav{position:sticky;top:84px;max-height:calc(100vh - 98px);overflow:auto;padding:13px 0}
+nav b{display:block;margin:0 0 15px 12px;color:var(--ink)}
+nav a{display:flex;align-items:center;gap:12px;color:var(--sub);padding:7px 12px;text-decoration:none;font-size:15px;border-radius:6px}
+nav a span{font:13px var(--mono)}
+nav a:hover,nav a[aria-current]{background:var(--soft);color:var(--blue);font-weight:bold}
+section,footer{padding:46px 0;border-bottom:1px solid var(--rule);scroll-margin-top:55px}
+.kicker:after{content:"";flex:1;border-bottom:1px solid var(--rule)}
+.kicker a{order:1;font-size:14px;font-family:inherit;color:var(--sub);letter-spacing:0;text-decoration:none}
+.kicker a:hover{text-decoration:underline}
+h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.025em;line-height:1.42;margin:12px 0 18px;text-wrap:balance}
+p{margin:14px 0}
+.lead{font-size:1.2em;font-weight:600;line-height:1.75}
+ul,ol{padding-left:1.45em}li{margin:8px 0}li::marker{color:var(--blue);font-weight:700}
+aside,figure,table,pre{margin:22px 0}
+aside{background:var(--soft);padding:15px 21px;border-left:3px solid var(--blue)}
+aside strong{color:var(--blue);display:block;font-size:15px}
+.extra{background:var(--peach);border-color:var(--warm)}.extra strong{color:var(--warm)}
+figure{background:var(--paper);border:1px solid var(--rule);padding:22px;border-radius:12px}
+figcaption{margin-bottom:16px;letter-spacing:.4px}
+.flow,.row,.timeline{display:flex;align-items:center;gap:10px;font-size:15px;text-align:center}
+.flow span,.row span{background:var(--soft);border-radius:6px;padding:10px 4px;flex:1}
+.flow i,.row i{font-style:normal;color:var(--blue)}
+.flow .human,.row .human,.bad{color:var(--warm);background:var(--peach)}
+.row+.row,.flow+.flow{margin-top:12px}
+.row b{width:5em;text-align:left}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:16px}
+td,th{border-bottom:1px solid var(--rule);padding:12px 10px;vertical-align:top}
+th{background:var(--soft);color:var(--blue)}
+td:first-child{font-weight:bold;width:22%}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19213a;color:#e4ebff;padding:20px;border-radius:10px;font:14px/1.7 var(--mono)}
+code{font: .9em var(--mono);color:var(--blue)}
+.timeline{display:grid;grid-template-columns:1fr 2fr 1fr;gap:4px 0}
+.timeline span{border-inline:2px solid var(--blue);line-height:1.5;padding:3px 0}
+.timeline em{display:block;color:var(--blue);letter-spacing:-2px;font-style:normal;line-height:1}
+.timeline small{font-size:14px;color:var(--sub)}
+.switch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}
+.state{display:grid;grid-template-columns:6em 1fr 5em;gap:12px;align-items:center;font-size:15px;padding:8px 0}
+.state i{background:currentColor;height:6px;border-radius:5px}
+.state strong{text-align:center}
+.pending{color:var(--blue)}.good{color:var(--green)}.wait{color:var(--sub)}
+#result{margin-bottom:0;padding-top:14px;border-top:1px solid var(--rule)}
+label{display:flex;align-items:baseline;gap:10px;cursor:pointer;padding:10px 0;border-bottom:1px solid var(--rule)}
+input{accent-color:var(--blue);width:18px;height:18px;flex:none}
+footer{font-size:15px;color:var(--sub);padding-bottom:70px}
+footer a{display:inline-block;margin-right:18px}
+select{display:none}
+@media(max-width:930px){
+.layout{display:block;max-width:780px;margin:auto}nav{display:none}select{display:block;max-width:28vw}
+}
+@media(max-width:680px){
+body{font-size:16px}.hero{display:block;padding:32px 0 24px}.hero svg{display:none}
+h1{font-size:clamp(24px,7.1vw,43px)}.meta{gap:6px 12px;font-size:13px}
+.brand{font-size:15px;gap:6px}.brand svg{width:24px}.brand span,#print{display:none}
+.actions{gap:6px}button,select{font-size:13px;padding:7px}
+section{padding:32px 0}figure{padding:14px}
+.flow{flex-direction:column;gap:2px}.flow span{width:100%;padding:6px}.flow i{transform:rotate(90deg);line-height:1.3}
+.row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:5px;font-size:14px}
+.row b{grid-column:1/-1;width:auto}
+td,th{padding:9px 5px;font-size:14px}td:first-child{width:26%}
+.state{gap:5px}.timeline,.timeline small{font-size:13px}.tag,.kicker{font-size:12px}
+}
+@media print{
+@page{size:A4;margin:16mm}
+body{background:white;font-size:11pt;line-height:1.6}
+header,nav,.switch,#reset,footer a:last-child{display:none}
+.wrap{width:100%}.layout{display:block}.hero{padding:8px 0 16px}
+h1{font-size:23pt}h2{font-size:18pt}section,footer{padding:18px 0}
+figure,aside,table,tr,pre,label,li,.hero,footer{break-inside:avoid}
+.kicker,h2,figcaption{break-after:avoid}
+td,th,.flow,.row{font-size:10pt}pre{background:white;color:black;border:1px solid #aaa}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+.loop{color:var(--blue);text-align:center;border-top:1px dashed var(--blue);padding-top:12px}
+small{color:var(--sub)}
+#capacity label{display:grid;grid-template-columns:3em 1fr 2em;align-items:center}
+input[type=range]{width:100%;margin:0;cursor:pointer}
+.totals{display:flex;margin-top:18px;text-align:center;background:var(--soft);padding:12px 0;border-radius:8px;font-size:14px}
+.totals div{flex:1}.totals b{display:block;font:700 28px/1.45 var(--mono);color:var(--blue)}
+.totals div+div{border-left:1px solid var(--rule)}
+.totals div:last-child b{color:var(--warm)}
+.level b{color:var(--blue);display:block}
+@media screen{.level[hidden]{display:none}}
+@media print{.level[hidden]{display:block}#capacity input{visibility:hidden}#levels{break-inside:auto}.level,h3{break-inside:avoid}h3{break-after:avoid}}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+<a class="brand" href="#top"><svg viewBox="0 0 36 28" aria-hidden="true"><path d="M2 3l8 22 8-22 8 22 8-22" fill="none" stroke="currentColor" stroke-width="4"/></svg>WebConf <span>TW 2026</span></a>
+<div class="actions"><select id="jump" aria-label="章節目錄"><option value="s1">01 三分鐘掌握重點</option><option value="s2">02 DevOps 的老問題</option><option value="s3">03 Agentic DevOps</option><option value="s4">04 自動化等級</option><option value="s5">05 需求與驗收</option><option value="s6">06 開發與維護</option><option value="s7">07 審查與交付瓶頸</option><option value="s8">08 衡量與驗證</option><option value="s9">09 維運與復原</option><option value="s10">10 漸進導入</option><option value="s11">11 AI-Native SDLC</option><option value="s12">12 團隊實務清單</option></select><button id="theme">深色模式</button><button id="print">列印</button></div></div><div id="bar"></div></header>
+<div class="wrap">
+<div class="hero"><div><div class="tag">SESSION NOTES　 /　AI × DEVOPS</div>
+<h1>Code 不用你寫了，然後呢？<span>Agent 很新，問題很老</span></h1>
+<div class="meta"><strong>陳正瑋（艦長）</strong><time datetime="2026-12-11T14:25:00+08:00">2026.12.11　14:25–15:10</time><span>F 棟</span></div></div>
+<svg viewBox="0 0 420 220" role="img" aria-label="八件程式變更通過審查關卡後，四件交付、四件排隊的示意圖">
+<rect x="6" y="8" width="408" height="204" rx="18" fill="var(--soft)"/>
+<g font-family="monospace" font-weight="bold" font-size="14" fill="var(--ink)" text-anchor="middle"><text x="85" y="46">CODE × 8</text><text x="212" y="46">REVIEW</text><text x="340" y="46">SHIP × 4</text></g>
+<path d="M45 72H138L197 103H292M45 153H138L197 122H292" fill="none" stroke="currentColor" stroke-width="2"/>
+<circle cx="52" cy="99" r="9" fill="currentColor"/><circle cx="77" cy="99" r="9" fill="currentColor"/><circle cx="102" cy="99" r="9" fill="currentColor"/><circle cx="127" cy="99" r="9" fill="currentColor"/><circle cx="52" cy="125" r="9" fill="#fa713c"/><circle cx="77" cy="125" r="9" fill="#fa713c"/><circle cx="102" cy="125" r="9" fill="#fa713c"/><circle cx="127" cy="125" r="9" fill="#fa713c"/>
+<path d="M212 66V92M212 133V159" stroke="var(--ink)" stroke-width="9"/><path d="M281 95l12 8-12 8M281 114l12 8-12 8" stroke="currentColor" fill="none" stroke-width="3"/>
+<circle cx="327" cy="99" r="10" fill="var(--green)"/><circle cx="354" cy="99" r="10" fill="var(--green)"/><circle cx="327" cy="125" r="10" fill="var(--green)"/><circle cx="354" cy="125" r="10" fill="var(--green)"/>
+<text x="210" y="191" font-family="monospace" text-anchor="middle" fill="var(--warm)">04 / WAITING FOR REVIEW</text></svg></div>
+<div class="layout"><nav aria-label="章節導覽"><b>目錄 ／ 12 章</b>
+<a href="#s1"><span>01</span>三分鐘掌握重點</a>
+<a href="#s2"><span>02</span>DevOps 的老問題</a>
+<a href="#s3"><span>03</span>Agentic DevOps</a>
+<a href="#s4"><span>04</span>自動化等級</a>
+<a href="#s5"><span>05</span>需求與驗收</a>
+<a href="#s6"><span>06</span>開發與維護</a>
+<a href="#s7"><span>07</span>審查與交付瓶頸</a>
+<a href="#s8"><span>08</span>衡量與驗證</a>
+<a href="#s9"><span>09</span>維運與復原</a>
+<a href="#s10"><span>10</span>漸進導入</a>
+<a href="#s11"><span>11</span>AI-Native SDLC</a>
+<a href="#s12"><span>12</span>團隊實務清單</a></nav><main>
+<section id="s1"><div class="kicker">01 ／ 三分鐘掌握重點<a href="./Code_不用你寫了_然後呢_Agent_很新_問題很老_公開版.pdf#page=70">投影片 70–72 ↗</a></div>
+<h2>程式寫完了，使用者還要等多久？</h2>
+<p class="lead">週一早上，Agent 已經把整週的修改送進審查。到了週五，使用者拿到的功能卻和以前一樣多。省下來的時間去了哪裡？</p>
+<p>這個假想情境串起艦長在這場演講提出的問題。寫程式只佔軟體交付的一段。改動來得愈快，團隊愈需要知道誰能判斷需求、用什麼證據放行，以及出錯時能否復原。</p>
+<ol><li><b>先找等待最久的地方。</b> 如果待審的變更一直增加，再多開幾個 Agent 只會讓隊伍更長。<a href="#s7">試算交付量 ↓</a></li>
+<li><b>把判斷寫在實作之前。</b> 用一個應該通過、一個應該失敗的例子，讓人和 Agent 對「完成」有相同理解。<a href="#s5">看日期查詢案例 ↓</a></li>
+<li><b>讓失敗有退路。</b> 用權限、獨立檢查與回復機制限制影響。再依風險決定能交給 Agent 多少工作。<a href="#s11">比較軟體工廠 ↓</a></li></ol>
+<aside><strong>艦長留給團隊的問題 · 第 71 頁</strong>「因局部加速換來的時間，有沒有拿來投資在改善『系統』上？」</aside></section>
+<section id="s2"><div class="kicker">02 ／ DevOps 的老問題<a href="./Code_不用你寫了_然後呢_Agent_很新_問題很老_公開版.pdf#page=3">投影片 3–11 ↗</a></div>
+<h2>從前隔著一道部門高牆，現在隔著一張 PR</h2>
+<p>艦長從十多年前的 DevOps 熱潮談起。開發把程式交給維運之後，誰知道當初為什麼這樣改？誰在半夜接到告警？兩邊各自完成工作，資訊卻在交接時遺失，這就是部門孤島（Silos）。</p>
+<figure><figcaption>01　兩次工具浪潮裡的交接問題 · 編者圖解</figcaption>
+<div class="row"><b>DevOps</b><span>開發交件</span><i>→</i><span class="human">維運接手</span><i>→</i><span>追問部署細節</span></div>
+<div class="row"><b>Agent</b><span>AI 交件</span><i>→</i><span class="human">人接手審查</span><i>→</i><span>追問需求依據</span></div></figure>
+<p>重整組織、重寫系統、添購工具，甚至讓開發者或 Agent 直接操作正式環境，都可能改變交接方式。要知道高牆有沒有消失，可以請接手者說明這次改動的目的、風險和回復方法。答不出來，就得回頭找資訊在哪一步斷掉。</p></section>
+<section id="s3"><div class="kicker">03 ／ Agentic DevOps<a href="./Code_不用你寫了_然後呢_Agent_很新_問題很老_公開版.pdf#page=12">投影片 12–18 ↗</a></div>
+<h2>Agent 接手交付流程，人在哪裡做決定？</h2>
+<p>寫出一段程式只需考慮眼前的問題。軟體工程還得考慮時間和規模，讓下一位維護者能讀懂、修改並安全發布它。當 Agent 也參與審查、測試與部署，這些安排就成了 Agentic DevOps 的核心。</p>
+<figure><figcaption>02　一次改動如何回到下一輪需求 · 編者圖解</figcaption>
+<div class="flow"><span class="human">人定需求</span><i>→</i><span>Agent 開發</span><i>→</i><span class="human">審查風險</span><i>→</i><span>CI 驗證</span><i>→</i><span class="human">核准發布</span></div>
+<p class="loop">↶　維運觀察結果，將異常或使用者回饋寫回需求與測試</p>
+<small>橘色標示此例保留的人為決策。CI 指持續整合時自動執行的檢查。</small></figure>
+<p>人在設計這條流程時要回答三件事。哪些工作可以委派？遇到什麼情況必須停下來？最後由誰根據哪些證據驗收？同一個 Agent 用在文件整理與正式資料異動，答案自然不同。</p></section>
+<section id="s4"><div class="kicker">04 ／ 自動化等級<a href="./Code_不用你寫了_然後呢_Agent_很新_問題很老_公開版.pdf#page=17">投影片 17 ↗</a></div>
+<h2>從補完一行到整座工廠，誰還在看程式碼？</h2>
+<p>投影片引用 Dan Shapiro 的分級。原題稱為「五個等級」，另以 Level 0 為起點。沿著六個位置往右看，注意人的工作如何從讀每一行程式，逐漸移到檢查規格與結果。</p>
+<figure id="levels"><figcaption>03　同一項工作，六種分工 · 依共筆整理，風險為編者補充</figcaption>
+<div class="switch" role="group" aria-label="選擇自動化等級"></div>
+<p class="level"><b>Level 0 · 自動完成</b>人寫程式，AI 補片段。接受建議前先讀過，留意看似合理的欄位名稱。</p>
+<p class="level"><b>Level 1 · 程式實習生</b>AI 起草樣板，人逐行檢查。重複的樣板也可能複製同一個錯誤。</p>
+<p class="level"><b>Level 2 · 初級開發者</b>人與 AI 結對拆題、修改，仍逐行審查。雙方若共用錯誤假設，需靠外部案例打破盲點。</p>
+<p class="level"><b>Level 3 · 開發者</b>AI 寫大部分程式，人主要負責審查。當變更來得比人讀得快，審查容易流於形式。</p>
+<p class="level"><b>Level 4 · 工程團隊</b>人定義規格與計畫，Agent 執行，人驗收結果。規格漏掉的情況可能一路通過檢查。</p>
+<p class="level"><b>Level 5 · Dark Factory</b>輸入規格後自動產出軟體，個別任務不需人介入。人得事先設計獨立驗證和停止條件，否則錯誤可能大量重複。</p>
+</figure>
+<aside><strong>分級怎麼用？</strong>挑一件團隊正在做的工作，說明目前怎麼驗收。若拿掉人工逐行檢查，哪一種錯誤會漏過去？這個答案比團隊自評幾級更有用。</aside></section>
+<section id="s5"><div class="kicker">05 ／ 需求與驗收<a href="./Code_不用你寫了_然後呢_Agent_很新_問題很老_公開版.pdf#page=19">投影片 19–25 ↗</a></div>
+<h2>「查到月底」包含最後一天的晚上嗎？</h2>
+<p>Vibe Coding 讓人可以邊試邊調，規格驅動開發則要求先說清楚預期行為。艦長把兩種說法放在一起，提醒大家注意需求本身的困難。工具可以幫忙產生文件，無法替團隊判斷哪個解釋符合使用者的工作。</p>
+<aside class="extra"><strong>編者延伸 · ASP.NET 訂單網站</strong>客服說「我要查十二月的訂單」。如果系統把截止日解讀為 12 月 31 日零時，最後一天白天的訂單就會消失。這次只改列表的日期篩選，匯出與權限維持原樣。</aside>
+<table><thead><tr><th>驗收情境</th><th>訂單時間（台北）</th><th>預期結果</th></tr></thead><tbody>
+<tr><td>起點</td><td>12 月 1 日 00:00</td><td>列入</td></tr><tr><td>最後一天</td><td>12 月 31 日 23:59:59.500</td><td>列入</td></tr><tr><td>下一個月</td><td>隔年 1 月 1 日 00:00</td><td>排除</td></tr></tbody></table>
+<p>三個例子就能讓客服、工程師與 Agent 討論同一個邊界。規格先寫、範圍縮小、及早取得回饋，後續需求有變動時連同程式和測試一起改，才不會留下另一份過時文件。</p></section>
+<section id="s6"><div class="kicker">06 ／ 開發與維護<a href="./Code_不用你寫了_然後呢_Agent_很新_問題很老_公開版.pdf#page=26">投影片 26–31 ↗</a></div>
+<h2>寫一行的成本下降，為什麼總工作量還會增加？</h2>
+<p>〈沒有銀彈〉區分兩類困難。把查詢翻成 C#、補齊樣板，屬於工具能減輕的附帶困難。決定用下單時間還是付款時間、跨時區怎麼認定月底，則涉及業務本身。產生更多版本也不會自動解開這些分歧。</p>
+<p>艦長用<b>傑文斯悖論</b>說明另一個可能。當每次開發變便宜，原本排不上日程的小需求也開始有人做。團隊可以同時啟動更多專案，但每個留下來的系統仍需要升級、排錯、支援與交接。</p>
+<aside><strong>共筆觀察 · 交付前置時間（Lead time）</strong>程式碼與合併請求（PR）變多，從提出需求到交付的時間卻可能沒有縮短。下一步可以抽一張已完成的工單，分開計算實作時間和排隊時間。</aside></section>
+<section id="s7"><div class="kicker">07 ／ 審查與交付瓶頸<a href="./Code_不用你寫了_然後呢_Agent_很新_問題很老_公開版.pdf#page=32">投影片 32–43 ↗</a></div>
+<h2>開發量翻倍，一週能多交付幾件？</h2>
+<p>限制理論把注意力放在限制整體產出的那一道工序。Agent 能同時交出十張 PR，審查者的注意力仍然有限。若工作一直堆在審查前，先讓每次變更更小、把重複檢查交給 CI，可能比再加一個寫程式的 Agent 更有用。</p>
+<figure id="capacity"><figcaption>04　交付瓶頸模擬器 · 編者假設數據，每週件數</figcaption>
+<div class="switch"><button id="base">原始產能</button><button id="fast">開發翻倍</button><button id="review">再提高審查量</button></div>
+<label>開發<input aria-label="開發每週件數" type="range" min="0" max="24" value="8"><span></span></label>
+<label>審查<input aria-label="審查每週件數" type="range" min="0" max="24" value="8"><span></span></label>
+<label>測試<input aria-label="測試每週件數" type="range" min="0" max="24" value="10"><span></span></label>
+<label>部署<input aria-label="部署每週件數" type="range" min="0" max="24" value="12"><span></span></label>
+<div class="totals" aria-live="polite"><div>本週交付<b id="done"></b></div><div>新增待審<b id="queue"></b></div><div>總積壓<b id="backlog"></b></div></div>
+<p id="result"></p><small>假設每件工作等量，期初無積壓，當週可依序流轉，沒有退件。各站只處理上一站送來的量，交付量取四站最小值。總積壓包含待審、待測與待部署，無法用此模型推算個別工單天數。</small></figure>
+<p>按「開發翻倍」，每週送審量從 8 件升到 16 件，審查者仍只能處理 8 件。再提高審查量，排隊的位置會移到測試。這時若只盯著 PR 合併數，很容易以為整條流程已經改善。</p>
+<aside><strong>審查的對象也在改變</strong>當 Agent 開始代讀程式，仍要有人審核上游的規格、下游的測試和放行規則。若提交者也能自行放寬規則，一句「看起來沒問題」能提供多少保證？</aside></section>
+<section id="s8"><div class="kicker">08 ／ 衡量與驗證<a href="./Code_不用你寫了_然後呢_Agent_很新_問題很老_公開版.pdf#page=44">投影片 44–50 ↗</a></div>
+<h2>測試全綠，怎麼知道它抓得出錯？</h2>
+<p>測試覆蓋率能告訴我們哪些程式曾經執行，卻無法說明預期結果由誰決定。若 Agent 先讀現有程式，再把現有行為原封不動寫成測試，原本的錯誤也會跟著被保留下來。</p>
+<aside class="extra"><strong>編者延伸 · 先看一次紅燈</strong>把第 5 章的月底訂單放進測試資料庫。先在舊版跑測試，確認它因為漏掉那張訂單而失敗。修正後重跑，還要確認隔年第一張訂單沒有混進來。若舊版就通過，先檢查測試資料、查詢路徑與斷言。</aside>
+<table><thead><tr><th>衡量角度</th><th>編者建議追蹤的問題</th></tr></thead><tbody>
+<tr><td>工程</td><td>同類變更從提交到發布要多久？有多少時間在等審查？發布後有幾次需要回復？</td></tr>
+<tr><td>業務</td><td>客服能一次查齊整月訂單嗎？月底漏單的回報有沒有下降？</td></tr></tbody></table>
+<p>把兩類指標放在一起，才能分辨「更快做完」和「解決了使用者的問題」。投影片第 69 頁也整理了多位實務工作者對驗收標準的看法。</p></section>
+<section id="s9"><div class="kicker">09 ／ 維運與復原<a href="./Code_不用你寫了_然後呢_Agent_很新_問題很老_公開版.pdf#page=51">投影片 51–56 ↗</a></div>
+<h2>很久沒接手的人，能在出事那一刻救回系統嗎？</h2>
+<p>這是自動化的諷刺。日常操作交給機器後，人少了練習機會，只有在機器處理不了的罕見情況才被叫來接手。此時人得在壓力最大、資訊最少的時候做最難的決定。</p>
+<ol><li><b>執行前限制範圍。</b> 依任務授予最小權限，區分提案者與核准者。先確認能回復什麼、需要誰接手。</li>
+<li><b>執行中能停下來。</b> 除了看服務的錯誤率，也記錄 Agent 採取了哪些動作、用哪個身分執行、在哪一步重試。設定停止條件。</li>
+<li><b>執行後能還原。</b> 用變更紀錄追溯影響，實際演練回復。若操作已影響外部世界，例如寄出通知，回退程式版本也收不回通知。</li></ol>
+<aside><strong>回到月底查詢 · 編者延伸</strong>修正後回傳筆數變多，可能是找回了漏單，也可能是誤放寬了權限。核對訂單日期之外，再以兩個不同門市的帳號驗證資料範圍。</aside></section>
+<section id="s10"><div class="kicker">10 ／ 漸進導入<a href="./Code_不用你寫了_然後呢_Agent_很新_問題很老_公開版.pdf#page=57">投影片 57–62 ↗</a></div>
+<h2>先讓一件小事可以重複交付</h2>
+<p>艦長把導入看成一連串短迭代。測試環境不穩、規則只在某位資深同事腦中，或沒人知道如何回復，都會在自動化後更快浮現。先走通一次流程，把卡住的地方記下來，再決定下一步交給誰。</p>
+<figure><figcaption>05　既有 ASP.NET 網站的導入順序 · 編者延伸</figcaption>
+<ol><li><b>人和客服確認規則。</b> 這次依台北日曆日查下單時間，假設 SQL Server 以 UTC 儲存。先固定第 5 章的三筆案例，以及不同門市的可見範圍。</li>
+<li><b>Agent 提出小幅修改。</b> C# 先算出本地起日和截止日次日的零時，再分別換成 UTC。將兩個值以參數傳入 SQL Server，保留既有授權條件。</li></ol>
+<pre>AND OrderedAtUtc &gt;= @StartUtc
+AND OrderedAtUtc &lt;  @EndExclusiveUtc</pre>
+<ol start="3"><li><b>CI 重跑整合測試。</b> 用隔離資料確認舊版失敗、新版通過，並檢查匯出功能未受影響。Agent 可以提修正，驗收資料的變更另由人審查。</li>
+<li><b>人核准小範圍發布。</b> 先讓一組客服核對月底清單。若出現跨店資料，立即停用新版並調查影響。穩定後再擴大使用。</li></ol></figure>
+<p>這一輪留下的成果還有一組可重跑的測試。下次再改日期篩選時，接手者就不必從客服的回報重新猜規則。</p></section>
+<section id="s11"><div class="kicker">11 ／ AI-Native SDLC<a href="./Code_不用你寫了_然後呢_Agent_很新_問題很老_公開版.pdf#page=63">投影片 63–69 ↗</a></div>
+<h2>軟體工廠如何判定一件工作做完了？</h2>
+<p>把 Agent 放進整個軟體開發生命週期（SDLC），每個團隊仍得自己定義標準、放行條件和人的責任。艦長在第 65、66 頁並列多個案例，以下選出四種做法和一個失敗經驗。</p>
+<table><thead><tr><th>投影片案例</th><th>判斷依據與人的責任</th></tr></thead><tbody>
+<tr><td>Levi’s</td><td>先核准規格，再核准合併。人把關工作起點與終點，中間由 Agent 執行。</td></tr>
+<tr><td>Uber</td><td>把技能放進版本控制，指定負責人。針對相同問題盲評有無技能的結果，檢查改動是否有益。</td></tr>
+<tr><td>Kiro</td><td>限制重試次數，卡住時交還給人。把可撤回的決定記在 PR，涉及持久資料等難以撤回的決定先詢問。</td></tr>
+<tr><td>Paul Duvall</td><td>Agent 不能降低自己的驗收門檻。部署只接受來自獨立檢查的通過證明。</td></tr>
+<tr><td>Tejas Kumar</td><td>沒有事先寫明完成條件，工作雖已推送，卻連負責人也分不清哪些已驗證、哪些仍擱著。</td></tr></tbody></table>
+<h3>讓 AI 發揮效果的七項能力</h3>
+<p>第 67 頁整理的 DORA 能力模型裡，有四項早已出現在敏捷、精實與 DevOps 實務中。</p>
+<ul><li><b>清楚的 AI 立場</b>讓同事知道可用哪些工具、可交付哪些資料。</li><li><b>健康的資料生態</b>讓資料可靠、找得到，也有人維護。</li><li><b>AI 可存取的內部資料</b>讓 Agent 在授權範圍內讀到專案文件和程式碼。</li><li><b>小批次工作</b>縮短整合和取得回饋的間隔。</li><li><b>以使用者為中心</b>讓交付結果可以對照真實需求。</li><li><b>高品質的內部平台</b>讓團隊共用可靠的工具、檢查與發布流程。</li><li><b>扎實的版本控制</b>讓每次改動可追查，必要時能回復。</li></ul></section>
+<section id="s12"><div class="kicker">12 ／ 團隊實務清單<a href="./Code_不用你寫了_然後呢_Agent_很新_問題很老_公開版.pdf#page=70">投影片 70–72 ↗</a></div>
+<h2>下一輪省下來的時間，值得投資在哪裡？</h2>
+<p>艦長最後把焦點拉回工程師的判斷力。建立規則與自動檢查的成本降低了，判斷規則合不合用依然需要經驗。下次聽到某個做法已經過時，先回頭問它原本解決什麼問題、如今條件改變了多少、團隊要怎麼調整。</p>
+<aside><strong>投影片第 72 頁</strong>「想要關燈之前，先把正確的燈點好。」</aside>
+<h3>拿一張最近交付的工單試試看</h3>
+<p>編者整理 · 只勾選能拿出實際證據的項目。挑一項未勾選的問題，當作下次回顧會議的起點。</p>
+<label><input type="checkbox">需求有明確邊界，並列出本次不改的功能。</label>
+<label><input type="checkbox">使用者確認過成功與失敗的具體例子。</label>
+<label><input type="checkbox">團隊知道工作在哪一站等最久。</label>
+<label><input type="checkbox">驗收測試曾抓到預期的錯誤。</label>
+<label><input type="checkbox">提交者無法自行放寬獨立的放行條件。</label>
+<label><input type="checkbox">Agent 權限與重試次數有上限，異常時有人接手。</label>
+<label><input type="checkbox">能追查每次變更，並已演練回復或補救。</label>
+<label><input type="checkbox">同時追蹤交付時間與使用者實際得到的結果。</label>
+<p><output id="count"></output>　<button id="reset">清除勾選</button></p></section>
+<footer><b>資料來源與整理說明</b>
+<p>本篇依公開版投影片與場次共筆整理，章節按主題編排。圖解、模擬數字、訂單案例與檢查清單為編者延伸，未將共筆留言視為講者發言。頁碼依 PDF 順序標示。</p>
+<a href="./Code_不用你寫了_然後呢_Agent_很新_問題很老_公開版.pdf">公開版 PDF · 78 頁 ↗</a>
+<a href="https://webconf.tw/agenda?speaker=chen-cheng-wei">官方議程 ↗</a>
+<a href="https://hackmd.io/@webconf/S1trYGikXx/%2FfiQGsqE2SEi0zwtSCMwsBA">HackMD 共筆 ↗</a>
+<p>投影片延伸閱讀</p>
+<a href="https://www.danshapiro.com/blog/2026/01/the-five-levels-from-spicy-autocomplete-to-the-software-factory/">Dan Shapiro · 自動化分級 ↗</a>
+<a href="https://simonwillison.net/2026/Jan/28/the-five-levels/">Simon Willison · 分級討論 ↗</a>
+<a href="https://cloud.google.com/blog/products/ai-machine-learning/introducing-doras-inaugural-ai-capabilities-model">DORA · AI 能力模型 ↗</a>
+<a href="#top">回到頁首 ↑</a></footer>
+</main></div></div>
+<script>
+const byId=id=>document.getElementById(id);
+const jump=byId('jump'), links=[...document.querySelectorAll('nav a')];
+const chapters=[...document.querySelectorAll('section')];
+jump.onchange=()=>{if(jump.value)location.hash=jump.value};
+jump.add(new Option('章節目錄',''),0);
+function track(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const index=scrollY>=max-1?chapters.length-1:Math.max(0,chapters.findLastIndex(s=>s.getBoundingClientRect().top<=100));
+  byId('bar').style.width=Math.min(100,100*scrollY/(max||1))+'%';
+  jump.selectedIndex=chapters[0].getBoundingClientRect().top>100?0:index+1;
+  if(links[index].hasAttribute('aria-current'))return;
+  links.forEach(a=>a.removeAttribute('aria-current'));
+  const a=links[index],nav=a.parentElement;
+  a.setAttribute('aria-current','location');
+  if(a.offsetTop<nav.scrollTop || a.offsetTop+a.offsetHeight>nav.scrollTop+nav.clientHeight) nav.scrollTop=a.offsetTop-nav.clientHeight/2;
+}
+addEventListener('scroll',track,{passive:true});
+addEventListener('resize',track);
+track();
+byId('theme').onclick=event=>{
+  const dark=document.documentElement.classList.toggle('dark');
+  event.currentTarget.textContent=dark?'淺色模式':'深色模式';
+};
+byId('print').onclick=()=>window.print();
+
+const levels=[...document.querySelectorAll('.level')];
+const group=document.querySelector('#levels .switch');
+function showLevel(index){
+  levels.forEach((p,i)=>{
+    p.hidden=i!==index;
+    group.children[i].setAttribute('aria-pressed',i===index);
+  });
+}
+levels.forEach((p,i)=>{
+  const button=document.createElement('button');
+  button.textContent='Level '+i;
+  button.onclick=()=>showLevel(i);
+  group.append(button);
+});
+showLevel(3);
+const sliders=[...document.querySelectorAll('input[type=range]')];
+function calculate(){
+  const values=sliders.map(s=>{
+    s.nextElementSibling.textContent=s.value;
+    return s.valueAsNumber;
+  });
+  const [dev,review,test,deploy]=values;
+  const reviewed=Math.min(dev,review),tested=Math.min(reviewed,test),done=Math.min(tested,deploy);
+  byId('done').textContent=done;
+  byId('queue').textContent=dev-reviewed;
+  byId('backlog').textContent=dev-done;
+  const limits=['開發','審查','測試','部署'].filter((_,i)=>values[i]===done);
+  byId('result').textContent='限制交付量的階段為'+limits.join('、')+'。待審 '+(dev-reviewed)+' 件、待測 '+(reviewed-tested)+' 件、待部署 '+(tested-done)+' 件。';
+}
+sliders.forEach(s=>s.oninput=calculate);
+function preset(dev,review){
+  sliders.forEach((s,i)=>s.value=[dev,review,10,12][i]);
+  calculate();
+}
+byId('base').onclick=()=>preset(8,8);
+byId('fast').onclick=()=>preset(16,8);
+byId('review').onclick=()=>preset(16,16);
+addEventListener('pageshow',calculate);
+calculate();
+const checks=[...document.querySelectorAll('input[type=checkbox]')];
+function countChecks(){byId('count').textContent='已檢查 '+checks.filter(c=>c.checked).length+' / '+checks.length}
+checks.forEach(c=>c.onchange=countChecks);
+byId('reset').onclick=()=>{checks.forEach(c=>c.checked=false);countChecks()};
+addEventListener('pageshow',countChecks);
+</script></body></html>

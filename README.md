@@ -1,6 +1,6 @@
 # WebConf Taiwan 2026｜AI Agent 議程筆記與跨場心得
 
-這裡收錄 WebConf Taiwan 2026（12 月 11、12 日）的 **5 場議程互動筆記、1 篇跨場心得與 2 份講者投影片**。筆記與心得以繁體中文撰寫，搭配圖解、互動示範與實務檢查清單。
+這裡收錄 WebConf Taiwan 2026（12 月 11、12 日）的 **6 場議程互動筆記、1 篇跨場心得與 3 份講者投影片**。筆記與心得以繁體中文撰寫，搭配圖解、互動示範與實務檢查清單。
 
 ## 建議從這篇開始閱讀
 
@@ -20,6 +20,7 @@
 | 三位顧問只有兩位完成，畫面該顯示哪些結果？ | Summer Tang · [從畫資料到畫過程：Agentic AI 如何改寫前端](./webconf-2026-agentic-ai-frontend.html) | [PDF · 20 頁](./how-agentic-ai-rewrites-frontend.pdf) |
 | Agent 提出退款後，怎麼讓使用者確認或拒絕？ | PJCHENder 陳柏融 · [AI 都會寫程式了，前端還剩下什麼？從串接 Agent 看前端的新戰場](./webconf-2026-pjchender-agent.html) | [場次共筆](https://hackmd.io/@webconf/S1trYGikXx/%2FskWnpXILT3201qLNHUaezg) |
 | 產品 UI、內建 Agent 和外部 Agent 如何遵守同一套權限規則？ | Ian 陳葵懋 · [當 Agent 成為另一個 User：AI 時代的產品架構重構](./webconf-2026-ian-agent-as-user.html) | [PDF · 42 頁](./當%20Agent%20成為另一個%20User：AI%20時代的產品架構重構.pdf) |
+| 程式寫得更快，交付量卻沒增加，瓶頸在哪裡？ | 陳正瑋（艦長） · [Code 不用你寫了，然後呢？Agent 很新，問題很老](./webconf-2026-chen-agentic-devops.html) | [PDF · 78 頁](./Code_不用你寫了_然後呢_Agent_很新_問題很老_公開版.pdf) |
 
 ## 依技術主題閱讀
 
@@ -32,6 +33,7 @@
 | MCP | [從任務設計工具](./webconf-2026-ian-agent-as-user.html#s6) · [MCP 與 SSE 的分工](./webconf-2026-agentic-ai-insights.html#s5) |
 | 工具呼叫（Tool Calling） | [三種工具執行方式](./webconf-2026-pjchender-agent.html#s11) · [退款前的人工確認](./webconf-2026-pjchender-agent.html#s10) |
 | 脈絡與記憶（Context、Memory） | [跨對話記憶](./webconf-2026-agentic-ai-frontend.html#s9) · [文件權限變更後的處理](./webconf-2026-ian-agent-as-user.html#s8) |
+| Agentic DevOps | [自動化等級](./webconf-2026-chen-agentic-devops.html#s4) · [交付瓶頸模擬器](./webconf-2026-chen-agentic-devops.html#s7) · [軟體工廠案例](./webconf-2026-chen-agentic-devops.html#s11) |
 | ASP.NET Core | [既有訂單網站如何從唯讀查詢開始](./webconf-2026-agentic-ai-insights.html#s9) |
 
 ## 如何閱讀
@@ -45,11 +47,11 @@ cd webconf
 
 每篇都把樣式、圖解和 JavaScript 放在同一份 HTML，無需安裝套件、啟動伺服器或設定 API 金鑰。正文與互動範例可離線使用，外部共筆、照片與講者網站則需要網路。
 
-- **查閱投影片**　請保留兩份 PDF 的原檔名，並與 HTML 放在同一層。Summer 和 Ian 篇的章節頁碼會連到對應投影片。若閱讀器未自動跳頁，可依連結標示手動翻頁。
-- **快速複習**　五篇議程筆記都從「三分鐘掌握重點」開始。筆記與跨場心得都可用章節目錄跳讀、切換深色模式，或用「列印」開啟瀏覽器的列印預覽。
+- **查閱投影片**　請保留三份 PDF 的原檔名，並與 HTML 放在同一層。Summer、Ian 和艦長篇的章節頁碼會連到對應投影片。若閱讀器未自動跳頁，可依連結標示手動翻頁。
+- **快速複習**　六篇議程筆記都從「三分鐘掌握重點」開始。筆記與跨場心得都可用章節目錄跳讀、切換深色模式，或用「列印」開啟瀏覽器的列印預覽。
 - **自我檢查**　各篇文末都有可勾選、計數與重設的清單。頁面沒有永久儲存勾選進度的功能。
 
-## 五個值得動手試的案例
+## 六個值得動手試的案例
 
 ### 用鍵盤收藏議程
 
@@ -71,9 +73,13 @@ cd webconf
 
 在 Ian 的[會議安排示範](./webconf-2026-ian-agent-as-user.html#s2)切換三種入口，追蹤同一句「幫我找時間」如何被處理。對照[身分與授權](./webconf-2026-ian-agent-as-user.html#s5)和[決策證據鏈](./webconf-2026-ian-agent-as-user.html#s11)，檢查能否說清楚 Agent 代表誰、能否寄出邀請，以及事後如何還原推薦時段的依據。
 
+### 找到卡住的交付階段
+
+在艦長篇的[交付瓶頸模擬器](./webconf-2026-chen-agentic-devops.html#s7)按「開發翻倍」，觀察待審件數，再按「再提高審查量」，找出下一個排隊的地方。對照[月底查詢案例](./webconf-2026-chen-agentic-devops.html#s10)，看看如何把需求變成可重跑的測試。
+
 ## 來源與示範範圍
 
-各篇頁尾列出整理依據與延伸閱讀。Summer 篇可對照講者逐字稿與投影片，Ian 篇可對照講者分享的簡報。蔡承軒、古古與 PJCHENder 三篇以官方議程和 HackMD 共筆為主，PJCHENder 篇另附現場投影片照片連結。
+各篇頁尾列出整理依據與延伸閱讀。Summer 篇可對照講者逐字稿與投影片，艦長篇依公開版投影片和 HackMD 共筆整理，Ian 篇可對照講者分享的簡報。蔡承軒、古古與 PJCHENder 三篇以官方議程和 HackMD 共筆為主，PJCHENder 篇另附現場投影片照片連結。
 
 跨場心得以四篇議程筆記為基礎，整體架構圖、收藏互動、事件範例與 ASP.NET Core 導入路線均為編者延伸整理。
 
