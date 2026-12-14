@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>以人為本的 AI 轉型｜WebConf Taiwan 2026 會議筆記</title>
+<style>
+:root{--bg:#faf9f5;--ink:#18203c;--sub:#576077;--blue:#394ecc;--soft:#eaeefa;--rule:#d8dae0;--paper:#fff;--warm:#ac4019;--peach:#fff0e4;--green:#14725d;--mono:ui-monospace,Menlo,monospace}
+@media screen{
+html.dark{color-scheme:dark;--bg:#121625;--ink:#f0f1fa;--sub:#b4bdd7;--blue:#a3b4ff;--soft:#242e52;--rule:#343d58;--paper:#1a2135;--warm:#ffaf86;--peach:#39261f;--green:#81dfbe}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 -apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--blue);text-underline-offset:4px}
+.wrap{width:min(1140px,91%);margin:auto}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule)}
+header .wrap,.actions,.meta,.brand,figcaption,.kicker{display:flex;align-items:center;gap:12px}
+header .wrap{height:64px;justify-content:space-between}
+.brand{color:var(--ink);text-decoration:none;font:bold 18px Arial;letter-spacing:-.6px}
+.brand svg{width:32px;color:var(--blue)}
+.brand span{color:var(--blue)}
+button,select{font-weight:600;line-height:1.5;font-family:inherit;font-size:14px;cursor:pointer;padding:7px 12px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:8px}
+button:hover,button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+#bar{position:absolute;bottom:-1px;height:3px;background:var(--blue);width:0}
+.hero{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;padding:54px 0 44px;border-bottom:2px solid var(--ink);gap:12px}
+.tag,.kicker,figcaption,nav b{font:700 13px/1.6 var(--mono);letter-spacing:1px;color:var(--blue)}
+.tag:before,nav b:before{content:"";display:inline-block;background:#fa713c;width:9px;height:9px;margin-right:10px}
+h1{font-size:clamp(32px,4.55vw,59px);line-height:1.28;margin:16px 0 24px;letter-spacing:-.04em}
+h1 span{color:var(--blue);display:block;font-size:.79em;letter-spacing:-.035em}
+.meta{font-size:15px;color:var(--sub);flex-wrap:wrap;gap:8px 20px}
+.meta strong{color:var(--ink)}
+.hero svg{width:100%;color:var(--blue)}
+.layout{display:grid;grid-template-columns:232px minmax(0,800px);gap:8%;align-items:start}
+nav{position:sticky;top:84px;max-height:calc(100vh - 98px);overflow:auto;padding:13px 0}
+nav b{display:block;margin:0 0 15px 12px;color:var(--ink)}
+nav a{display:flex;align-items:center;gap:12px;color:var(--sub);padding:7px 12px;text-decoration:none;font-size:15px;border-radius:6px}
+nav a span{font:13px var(--mono)}
+nav a:hover,nav a[aria-current]{background:var(--soft);color:var(--blue);font-weight:bold}
+section,footer{padding:46px 0;border-bottom:1px solid var(--rule);scroll-margin-top:55px}
+.kicker:after{content:"";flex:1;border-bottom:1px solid var(--rule)}
+.kicker a{order:1;font-size:14px;font-family:inherit;color:var(--sub);letter-spacing:0;text-decoration:none}
+.kicker a:hover{text-decoration:underline}
+h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.025em;line-height:1.42;margin:12px 0 18px;text-wrap:balance}
+p{margin:14px 0}
+.lead{font-size:1.2em;font-weight:600;line-height:1.75}
+ul,ol{padding-left:1.45em}li{margin:8px 0}li::marker{color:var(--blue);font-weight:700}
+aside,figure,table,pre{margin:22px 0}
+aside{background:var(--soft);padding:15px 21px;border-left:3px solid var(--blue)}
+aside strong{color:var(--blue);display:block;font-size:15px}
+.extra{background:var(--peach);border-color:var(--warm)}.extra strong{color:var(--warm)}
+figure{background:var(--paper);border:1px solid var(--rule);padding:22px;border-radius:12px}
+figcaption{margin-bottom:16px;letter-spacing:.4px}
+.flow,.row,.timeline{display:flex;align-items:center;gap:10px;font-size:15px;text-align:center}
+.flow span,.row span{background:var(--soft);border-radius:6px;padding:10px 4px;flex:1}
+.flow i,.row i{font-style:normal;color:var(--blue)}
+.flow .human,.row .human,.bad{color:var(--warm);background:var(--peach)}
+.row+.row,.flow+.flow{margin-top:12px}
+.row b{width:5em;text-align:left}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:16px}
+td,th{border-bottom:1px solid var(--rule);padding:12px 10px;vertical-align:top}
+th{background:var(--soft);color:var(--blue)}
+td:first-child{font-weight:bold;width:22%}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19213a;color:#e4ebff;padding:20px;border-radius:10px;font:14px/1.7 var(--mono)}
+code{font: .9em var(--mono);color:var(--blue)}
+.switch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}
+.state{display:grid;gap:12px;align-items:center;font-size:15px;padding:8px 0}
+.state i{background:currentColor;height:6px;border-radius:5px}
+.state strong{text-align:center}
+.good{color:var(--green)}
+#quiz button{display:block;text-align:left;width:100%;margin-bottom:8px;font-size:1em}
+#rules .removed{text-decoration:line-through;background:var(--bg);color:var(--sub)}
+.state{grid-template-columns:6em 1fr 7em}
+.printOnly{display:none}
+@media print{.printOnly{display:block}#answer,#count{display:none}#quiz button{background:none;color:var(--ink)}}
+label{display:flex;align-items:baseline;gap:10px;cursor:pointer;padding:10px 0;border-bottom:1px solid var(--rule)}
+input{accent-color:var(--blue);width:18px;height:18px;flex:none}
+footer{font-size:15px;color:var(--sub);padding-bottom:70px}
+footer a{display:inline-block;margin-right:18px}
+select{display:none}
+@media(max-width:930px){
+.layout{display:block;max-width:780px;margin:auto}nav{display:none}select{display:block;max-width:28vw}
+}
+@media(max-width:680px){
+body{font-size:16px}.hero{display:block;padding:32px 0 24px}.hero svg{display:none}
+h1{font-size:clamp(28px,7.95vw,43px)}.meta{gap:6px 12px;font-size:13px}
+.brand{font-size:15px;gap:6px}.brand svg{width:24px}.brand span,#print{display:none}
+.actions{gap:6px}button,select{font-size:13px;padding:7px}
+section{padding:32px 0}figure{padding:14px}
+.flow{flex-direction:column;gap:2px}.flow span{width:100%;padding:6px}.flow i{transform:rotate(90deg);line-height:1.3}
+.row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:5px;font-size:14px}
+.row b{grid-column:1/-1;width:auto}
+td,th{padding:9px 5px;font-size:14px}td:first-child{width:26%}
+.state{gap:5px}small{font-size:13px}.tag,.kicker{font-size:12px}
+}
+@media print{
+@page{size:A4;margin:16mm}
+body{background:white;font-size:11pt;line-height:1.6}
+header,nav,.switch,#reset,footer a:last-child{display:none}
+.wrap{width:100%}.layout{display:block}.hero{padding:8px 0 16px}
+h1{font-size:30pt}h2{font-size:18pt}section,footer{padding:18px 0}
+figure,aside,table,tr,pre,label,li,.hero,footer{break-inside:avoid}
+.kicker,h2,figcaption{break-after:avoid}
+td,th,.flow,.row{font-size:10pt}pre{color:black;border:1px solid #aaa}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+<a class="brand" href="#top"><svg viewBox="0 0 36 28" aria-hidden="true"><path d="M2 3l8 22 8-22 8 22 8-22" fill="none" stroke="currentColor" stroke-width="4"/></svg>WebConf <span>TW 2026</span></a>
+<div class="actions"><select id="jump" aria-label="章節目錄"><option value="s1">01 三分鐘掌握重點</option><option value="s2">02 導入與轉型</option><option value="s3">03 Nitra 的交付瓶頸</option><option value="s4">04 倡議的三個步驟</option><option value="s5">05 人與 AI 的審查分工</option><option value="s6">06 Deployment Express</option><option value="s7">07 團隊如何參與</option><option value="s8">08 兩種維護債</option><option value="s9">09 AI 代替人做決定</option><option value="s10">10 以人為本的回饋循環</option><option value="s11">11 Golden Questions 題庫</option><option value="s12">12 精簡規則與選模型</option><option value="s13">13 團隊實務檢查清單</option></select><button id="theme">深色模式</button><button id="print">列印</button></div></div><div id="bar"></div></header>
+<div class="wrap">
+<div class="hero"><div><div class="tag">SESSION NOTES　 /　AI × DevOps × 團隊管理</div>
+<h1>以人為本的 AI 轉型<span>從程式碼審查到團隊學習</span></h1>
+<div class="meta"><strong>Jalex Chang</strong><span>Staff Software Engineer @ Nitra</span></div>
+<div class="meta"><time datetime="2026-12-12T14:25:00+08:00">2026.12.12　14:25–15:10</time><span>DAY 2　A2 棟</span></div></div>
+<svg viewBox="0 0 440 244" role="img" aria-label="人訂定標準，AI 執行，人驗證後修訂標準">
+<defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="currentColor" opacity=".22"/></pattern>
+<marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="currentColor" d="M0 0L6 3 0 6Z"/></marker></defs>
+<rect width="440" height="244" fill="url(#dots)"/>
+<g fill="none" stroke="currentColor" stroke-width="3" marker-end="url(#arrow)"><path d="M90 144V68H164"/><path d="M276 68H350V142"/><path d="M291 176H151"/></g>
+<rect x="168" y="36" width="104" height="64" rx="12" fill="var(--blue)"/>
+<g fill="var(--peach)" stroke="var(--warm)" stroke-width="2"><rect x="32" y="147" width="116" height="58" rx="29"/><rect x="292" y="147" width="116" height="58" rx="29"/></g>
+<g text-anchor="middle" font-size="18" font-weight="700" fill="var(--warm)"><text x="90" y="183">訂標準</text><text x="350" y="183">人驗證</text><text x="220" y="75" fill="var(--bg)">AI 執行</text><text x="220" y="161" font-size="15" fill="currentColor">回饋案例</text></g></svg></div>
+<div class="layout"><nav aria-label="章節導覽"><b>目錄 ／ 13 章</b>
+<a href="#s1"><span>01</span>三分鐘掌握重點</a>
+<a href="#s2"><span>02</span>導入與轉型</a>
+<a href="#s3"><span>03</span>Nitra 的交付瓶頸</a>
+<a href="#s4"><span>04</span>倡議的三個步驟</a>
+<a href="#s5"><span>05</span>人與 AI 的審查分工</a>
+<a href="#s6"><span>06</span>Deployment Express</a>
+<a href="#s7"><span>07</span>團隊如何參與</a>
+<a href="#s8"><span>08</span>兩種維護債</a>
+<a href="#s9"><span>09</span>AI 代替人做決定</a>
+<a href="#s10"><span>10</span>以人為本的回饋循環</a>
+<a href="#s11"><span>11</span>Golden Questions 題庫</a>
+<a href="#s12"><span>12</span>精簡規則與選模型</a>
+<a href="#s13"><span>13</span>團隊實務檢查清單</a>
+</nav><main>
+<section id="s1">
+<div class="kicker">01　三分鐘掌握重點<a href="https://slides.com/jalex-chang/human-reinforced-ai-transformation#/2" target="_blank" rel="noopener">投影片 2 ↗</a></div>
+<h2>AI 寫得快了，誰來判斷能不能上線？</h2>
+<p class="lead">一個功能還在等 QA，另一個已經修好的錯誤就得跟著等嗎？Jalex Chang 從 Nitra 的發佈流程談起，追問團隊把工作交給 AI 後，人還得負責哪些判斷。</p>
+<ol><li><b>先找出交付卡在哪裡。</b>程式碼產量增加，等待審查的隊伍也可能變長。Nitra 希望產品團隊能按計畫推出功能。</li>
+<li><b>讓審查經驗留下來。</b>每次都要提醒的事項，值得寫進檢查流程。審查者才能把時間留給需求、取捨和例外。</li>
+<li><b>用同一組問題考人，也考工具。</b>如果兩位資深工程師選了不同答案，就先弄清楚團隊究竟同意哪一條規則。</li></ol>
+<aside><strong>閱讀路線</strong>想拆開部署與發佈，先看<a href="#s6">兩段交付流程</a>。想知道 AI 審查值不值得信任，可以先試答<a href="#s11">一題金流題</a>，再用<a href="#s12">同一份題庫比較工具</a>。</aside>
+</section>
+<section id="s2">
+<div class="kicker">02　導入與轉型<a href="https://slides.com/jalex-chang/human-reinforced-ai-transformation#/3/1" target="_blank" rel="noopener">投影片 3/1 ↗</a></div>
+<h2>人人都在用 AI，為什麼還需要轉型？</h2>
+<p>講者在 2026 年看到的情況是，工程師已經能自行用 AI 寫程式、做產品。就算每個人都裝好工具，作者、審查者和產品經理對「完成」的理解仍可能相差很遠。</p>
+<p>他把轉型當成一項<b>團隊倡議</b>。推動者要找出大家正在承受的問題，說清楚改善後的工作方式，再讓執行的人一起訂標準。團隊日後怎麼推動下一次改革，也會受到這次合作經驗影響。</p>
+<aside class="extra"><strong>編者舉例｜同一個「完成」</strong>工程師說「已經合併」，QA 說「還沒驗過」，客服卻以為客戶已經看得到。把這三個狀態分開記錄，才知道下一步該找誰。</aside>
+</section>
+<section id="s3">
+<div class="kicker">03　Nitra 的交付瓶頸<a href="https://slides.com/jalex-chang/human-reinforced-ai-transformation#/3/2" target="_blank" rel="noopener">投影片 3/2 ↗</a></div>
+<h2>AI 寫得更快，產品卻沒有更快上線</h2>
+<p>據講者介紹，Nitra 服務全美超過 800 家中小型診所，業務從金融服務延伸到採購、醫療收入管理與銀行服務。工程團隊一年內從 10 人增至 40 人。產品線增加的同時，每筆交易背後的業務知識與合規要求仍需要人理解。</p>
+<p>過去，團隊靠嚴格的程式碼審查和 QA 把關。AI 加快開發後，兩個原本就存在的等待點變得更明顯。</p>
+<figure><figcaption>圖 01　兩種排隊，影響不同的人</figcaption>
+<div class="row"><b>等審查</b><span>更多變更送審</span><i>→</i><span class="human">人工逐項檢查</span><i>→</i><span>作者等待回覆</span></div>
+<div class="row"><b>等發佈</b><span>多項功能綁定</span><i>→</i><span class="human">一項未通過 QA</span><i>→</i><span>整批推遲上線</span></div></figure>
+<p>第一個問題消耗工程時間，第二個問題打亂產品上市計畫（Go-to-Market，GTM）。即使審查速度翻倍，只要功能仍須同時推出，第二個問題就還在。</p>
+</section>
+<section id="s4">
+<div class="kicker">04　倡議的三個步驟<a href="https://slides.com/jalex-chang/human-reinforced-ai-transformation#/3/4" target="_blank" rel="noopener">投影片 3/4 ↗</a></div>
+<h2>如何發起一場工程改革？</h2>
+<p>Nitra 將這次改善命名為 <b>Deployment Express</b>。要跟產品團隊討論成效，最有用的問題是「已經準備好的功能，還會因為別的專案而延期嗎？」</p>
+<table><thead><tr><th>步驟</th><th>要談清楚的事</th><th>案例中的做法</th></tr></thead><tbody>
+<tr><td>願景</td><td>誰的困難會改善？</td><td>減少臨時延期，讓各產品能照預定時程推出。</td></tr>
+<tr><td>執行準則</td><td>哪些做法要成為預設？</td><td>固定規範交給工具檢查，新功能預設用旗標控制開放時間。</td></tr>
+<tr><td>團隊參與</td><td>誰最清楚例外？</td><td>請反覆處理同類問題的審查者設計規則，推動者協助取得資源。</td></tr></tbody></table>
+<p>準則也要說明何時該停。反覆出現的審查意見如果只留在單次留言裡，下次還要再講一遍。準備發佈用的短期旗標若長期用來區分客戶，團隊還得持續維護多套行為。</p>
+</section>
+<section id="s5">
+<div class="kicker">05　人與 AI 的審查分工<a href="https://slides.com/jalex-chang/human-reinforced-ai-transformation#/3/7" target="_blank" rel="noopener">投影片 3/7 ↗</a></div>
+<h2>AI Review 通過了，人還要看什麼？</h2>
+<p>共筆記下團隊一開始的疑問。既然有 AI 審查，工程師還需要看程式嗎？講者用「規則是否已經寫清楚」劃分工作。可以精確判定的條件先交給持續整合（CI），文字規範可由 AI 輔助比對，缺少上下文的判斷交給人。</p>
+<figure><figcaption>圖 02　一次 Pull Request（PR）的審查接力</figcaption>
+<div class="flow"><span>CI<br>建置、測試、掃描</span><i>→</i><span>AI 審查<br>比對專案慣例</span><i>→</i><span class="human">人工審查<br>需求、設計與風險</span></div></figure>
+<p>例如工具可以指出某段程式偏離現有設計，審查者則要問這次需求是否值得破例。若例外會重複發生，就把適用條件寫回團隊標準，讓下一位作者也查得到。</p>
+<aside class="extra"><strong>編者舉例｜付款成功</strong>自動測試確認一筆付款會寫入一筆帳。審查者接著問「同一筆成功通知明天又送來一次呢？」這個問題會改變測試需要覆蓋的範圍。</aside>
+</section>
+<section id="s6">
+<div class="kicker">06　Deployment Express<a href="https://slides.com/jalex-chang/human-reinforced-ai-transformation#/3/9" target="_blank" rel="noopener">投影片 3/9 ↗</a></div>
+<h2>程式已經部署，功能何時才對外開放？</h2>
+<p>原本多項變更綁在一起，任何一項還沒驗完，其他項目就得等。講者展示的新流程分成日常開發與正式發佈兩段。程式可以先進正式環境，新功能何時對使用者可見，由功能旗標（Feature Flag）控制。</p>
+<figure><figcaption>圖 03　依講者的交付流程圖重繪</figcaption>
+<b>① 日常開發 · PR → staging</b>
+<div class="flow"><span>開 PR</span><i>→</i><span>自動檢查<br>與 AI 審查</span><i>→</i><span class="human">人工審查</span><i>→</i><span>合併並自動部署到測試環境</span></div>
+<p><b>② 正式發佈 · staging → main</b></p>
+<div class="flow"><span>發佈 PR<br>自動檢查</span><i>→</i><span class="human">人工核准</span><i>→</i><span>合併並部署到正式環境</span><i>→</i><span class="human">QA 在測試環境驗證</span><i>→</i><span>開啟旗標<br>使用者可見</span></div></figure>
+<p>第一段並行執行測試、機密資訊掃描、靜態分析及建置等檢查。第二段還會比對環境設定、執行外部測試。圖中把部署（Deploy）與發佈（Release）畫在不同位置，讓 QA 可以按功能決定放行時間。</p>
+<aside class="extra"><strong>推演｜A 還沒驗完，B 已通過</strong>若兩項功能彼此獨立、關閉旗標也能維持舊行為，就可以先開 B。若共用的資料格式已改變，仍要先檢查舊流程是否相容。旗標只能控制程式設計時有納入開關的行為。</aside>
+</section>
+<section id="s7">
+<div class="kicker">07　團隊如何參與<a href="https://slides.com/jalex-chang/human-reinforced-ai-transformation#/3/6" target="_blank" rel="noopener">投影片 3/6 ↗</a></div>
+<h2>誰最適合設計下一條審查規則？</h2>
+<p>講者傾向先由公司說明目標，再把解法交給每天面對瓶頸的人。管理者知道哪個上市時程受到影響，第一線審查者知道哪種留言一週要重寫好幾次。兩者的資訊都需要。</p>
+<ol><li><b>釐清期待。</b>先討論哪些問題一定要人看，讓作者知道 AI 通過後還要準備哪些說明。</li><li><b>讓當事人提案。</b>請最常遇到問題的人帶著實例討論，找出值得自動化的共通條件。</li><li><b>一起執行。</b>倡議者爭取資源，和團隊一起把規則放進日常流程。</li></ol>
+<aside><strong>共筆補充｜推動方式會被學走</strong>今天被要求接受新流程的人，明天可能要在小組內推動另一項變更。他怎麼處理同事的疑問，也受到這次經驗影響。</aside>
+</section>
+<section id="s8">
+<div class="kicker">08　兩種維護債<a href="https://slides.com/jalex-chang/human-reinforced-ai-transformation#/4/1" target="_blank" rel="noopener">投影片 4/1 ↗</a></div>
+<h2>當審查意見多到讀不完</h2>
+<p>自動化也會留下維護工作。講者用兩個概念解釋，為什麼工具越多，團隊有時反而越難判斷一份修改是否可靠。</p>
+<table><thead><tr><th>現象</th><th>怎麼發生</th><th>開始失控的訊號</th></tr></thead><tbody>
+<tr><td>認知投降<br>Cognitive Surrender</td><td>大量低品質內容（AI Slop）湧入。人先請 Agent 摘要，接著請它代答，最後連決定也交給它。</td><td>作者接受了修改，卻說不出為什麼這樣改。</td></tr>
+<tr><td>規則熵增<br>Rule Entropy</td><td>每次出錯就補一條指令。新舊規則逐漸衝突，又缺乏可重跑的評估方法。</td><td>大家知道有重複的規則，卻沒人敢刪。</td></tr></tbody></table>
+<p>兩者會互相加重。工具說得越多，人越難判讀。人越少檢查理由，團隊越難知道哪條規則正在造成誤判。</p>
+</section>
+<section id="s9">
+<div class="kicker">09　AI 代替人做決定<a href="https://slides.com/jalex-chang/human-reinforced-ai-transformation#/4/2" target="_blank" rel="noopener">投影片 4/2 ↗</a></div>
+<h2>當作者與審查者都讓 AI 代答</h2>
+<p>假設 AI 留下一長串似是而非的建議。作者請另一個 Agent 逐條處理，審查者也用 AI 確認回覆。討論串都結案了，卻可能沒有人能說明最初的風險是否已經消失。講者稱這種循環為 <b>AI-Reinforced Loop</b>。</p>
+<figure><figcaption>圖 04　一次錯誤，兩種回應方式</figcaption>
+<div class="row"><b>AI 主導</b><span>建議品質不穩</span><i>→</i><span>兩邊都用 AI 回覆</span><i>→</i><span class="human">再加指令，難以評估</span></div>
+<div class="row"><b>人把關</b><span>找到錯誤案例</span><i>→</i><span class="human">專家釐清判準</span><i>→</i><span>更新規則，重跑題庫</span></div></figure>
+<p>兩條路的差異在於下一次遇到相同情況時，團隊手上有沒有一個可用來判斷對錯的案例。</p>
+</section>
+<section id="s10">
+<div class="kicker">10　以人為本的回饋循環<a href="https://slides.com/jalex-chang/human-reinforced-ai-transformation#/4/4" target="_blank" rel="noopener">投影片 4/4 ↗</a></div>
+<h2>讓下一位工程師也能判斷這次改動</h2>
+<p>在 <b>Human-Reinforced Loop</b> 裡，作者負責自己送出的變更，領域專家負責維護判準。把知識放進文件與 Skills 之後，工具就能在實作和審查兩個階段使用同一套依據。</p>
+<figure><figcaption>圖 05　標準如何回到下一次開發</figcaption>
+<div class="flow"><span class="human">作者<br>規劃與設計</span><i>→</i><span>AI<br>依規範執行</span><i>→</i><span class="human">作者<br>驗收後送出</span><i>→</i><span>AI<br>按標準審查</span><i>→</i><span class="human">專家<br>收集失誤</span></div>
+<p class="good">↩　專家將失誤寫成可重現的題目，修訂知識庫與 Skills，下一輪再驗證。</p></figure>
+<p>例如「重複付款通知不得重複入帳」寫進文件後，還得檢查工具看不看得懂、工程師知不知道何時適用。這正是下一節題庫的用處。</p>
+</section>
+<section id="s11">
+<div class="kicker">11　Golden Questions 題庫<a href="https://slides.com/jalex-chang/human-reinforced-ai-transformation#/4/5" target="_blank" rel="noopener">投影片 4/5 ↗</a></div>
+<h2>同一筆付款通知來了兩次，該記幾筆帳？</h2>
+<p>講者建議把常見錯誤改寫成有明確答案的選擇題，稱為 <b>Golden Questions</b>。文件記載團隊的判準，題目用具體情境檢查理解，AI 工具則是接受測試的對象。若專家對答案有分歧，題目也能反過來暴露文件的缺口。</p>
+<figure id="quiz"><figcaption>練習 01　依投影片 GQ-003 改寫 · 冪等性</figcaption>
+<p id="question">付款平台送出成功通知，系統更新訂單並新增一筆帳務紀錄。假設平台可能重送同一事件，哪種處理方式能避免重複入帳？</p>
+<div role="group" aria-labelledby="question">
+<button>Ａ　只要把訂單狀態再設成「成功」即可。</button>
+<button>Ｂ　辨識已處理的事件，重送時不再新增帳務紀錄。</button>
+<button>Ｃ　每次通知都新增一筆帳，再回傳成功。</button></div>
+<p role="status" id="answer">選擇一項看解析，可以重試。</p>
+<p class="printOnly">答案 B。重複設定狀態不會阻止第二次新增帳務紀錄，必須同時保護入帳動作。</p></figure>
+<p>講者的<a href="https://slides.com/jalex-chang/human-reinforced-ai-transformation#/4/7">題庫示範</a>把題目分為三類。答錯的類別可以幫助帶人的同事決定下一步要教什麼。</p>
+<ul><li><b>通用工程知識（Generic）</b>，例如重送與冪等性。答錯時先補基本原理。</li>
+<li><b>專案慣例（Convention）</b>，例如團隊選定的實作方式。可以開卷，重點是能找到正確依據。</li>
+<li><b>領域知識（Domain）</b>，例如特定支付平台的行為。審查者需要理解到能辨識 Agent 的錯誤假設。</li></ul>
+<aside><strong>從答錯的題目回頭查</strong>人和工具都錯，先看題意和文件是否一致。只有某個工具錯，就追查它讀到了哪些規則。這也讓新成員有機會挑戰原本的答案。</aside>
+</section>
+<section id="s12">
+<div class="kicker">12　精簡規則與選模型<a href="https://slides.com/jalex-chang/human-reinforced-ai-transformation#/4/8" target="_blank" rel="noopener">投影片 4/8 ↗</a></div>
+<h2>少寫一段 Prompt，結果會變差嗎？</h2>
+<p>先用完整指令跑出基準。接著每次只移除一段，找出可能多餘的規則。再合併移除候選段落，檢查它們是否互相影響。最後讓工具實際走一遍任務，確認答對選擇題的能力也出現在工作流程中。</p>
+<figure id="rules"><figcaption>練習 02　逐段移除指令 · 編者模擬數據</figcaption>
+<p>一份審查指令有三段。試著分別拿掉 A、B，再一起拿掉。最後看看缺少 C 會漏掉什麼。</p>
+<div class="switch"><button>完整</button><button>移除 A</button><button>移除 B</button><button>移除 A＋B</button><button>再移除 C</button></div>
+<div class="flow"><span>A　詳列所有建議</span><span>B　逐行解釋程式</span><span>C　檢查重複入帳</span></div>
+<p role="status"></p></figure>
+<p>這個示例中，A、B 個別移除時成績不變，兩段同時拿掉才有改善。端到端驗證還要拿一份缺少防重處理的 PR 給工具，確認它能指出實際有問題的寫入位置。</p>
+<h3>每個工具都用同一個模型嗎？</h3>
+<p>講者的<a href="https://slides.com/jalex-chang/human-reinforced-ai-transformation#/4/9">模型比較圖</a>替不同工具各準備一份題庫。在同一項任務內比較模型，先確認是否達標，再比較成本。不同題庫的分數不能直接當成通用排名。</p>
+<figure id="models"><figcaption>練習 03　切換工具 · 編者模擬數據</figcaption>
+<div class="switch"><button>規範查詢</button><button>PR 審查</button><button>金流風險辨識</button></div>
+<div role="status"><b id="task"></b><div id="scores"></div><p id="pick"></p></div>
+<small>示例門檻為答對 90%。費用以每輪測試的相對成本表示，非實際報價。</small></figure>
+<p>三個示例依序會選到 C、B、A。若有不能漏掉的重大錯誤，編者建議把這些題目單獨列為必要條件，避免總分掩蓋風險。</p>
+</section>
+<section id="s13">
+<div class="kicker">13　團隊實務檢查清單<a href="https://slides.com/jalex-chang/human-reinforced-ai-transformation#/5" target="_blank" rel="noopener">投影片 5 ↗</a></div>
+<h2>下一次團隊回顧，從哪一則 PR 留言開始？</h2>
+<p>講者最後把焦點放回團隊。一位工程師從錯誤中學到的經驗，如果能讓同事在下一次變更前就發現問題，個人的進步才有機會擴及整個團隊。</p>
+<aside class="extra"><strong>編者延伸｜用一次迭代做小規模試驗</strong>從最近三份 PR 找出重複的提醒，請熟悉業務的同事寫一題正例、一題反例。先讓人和工具各自作答，再把分歧整理成規則。下一次回顧時，比較同類留言是否減少，並抽查有沒有新增漏判。</aside>
+<figure id="checks"><figcaption>實務檢查清單　<span id="count" aria-live="polite"></span></figcaption>
+<label><input type="checkbox">我們能指出目前最常等待的交付環節。</label>
+<label><input type="checkbox">產品與工程團隊同意用什麼結果判斷改善。</label>
+<label><input type="checkbox">每項檢查都能說明由 CI、AI 或哪一位同事負責。</label>
+<label><input type="checkbox">已確認關閉功能旗標時的舊行為，也安排了移除旗標的時機。</label>
+<label><input type="checkbox">領域專家能提供一個容易答錯的情境與理由。</label>
+<label><input type="checkbox">修改規則或模型前後，都用相同題庫重測。</label>
+<label><input type="checkbox">有人檢查真實任務的結果，並把漏判補回題庫。</label>
+<p><button id="reset">重設清單</button></p></figure>
+</section>
+<footer><b>資料來源與整理說明</b>
+<p>本文依 Jalex Chang 的 WebConf Taiwan 2026 場次整理。投影片共 26 頁，章節連結依 Slides 的座標定位，例如 3/9 表示第 3 欄的縱向第 9 頁（從 0 起算）。可按左右鍵換欄、上下鍵瀏覽同欄內容。</p>
+<p>講者案例以簡報為主，現場補充取自共筆。圖解為編者重繪，測驗為改寫題，互動數據與導入練習均為教學示例。頁面不連線呼叫模型，也不永久保存作答與勾選進度。</p>
+<a href="https://webconf.tw/agenda?speaker=jalex-chang">官方議程 ↗</a><a href="https://slides.com/jalex-chang/human-reinforced-ai-transformation">講者投影片 ↗</a><a href="https://hackmd.io/@webconf/S1trYGikXx/%2F3jEtQIj-Q6C_rkKJrO-y3A">HackMD 共筆 ↗</a><a href="#top">回到頁首 ↑</a></footer>
+</main></div></div>
+<script>
+const byId=id=>document.getElementById(id);
+const jump=byId('jump'), links=[...document.querySelectorAll('nav a')];
+const chapters=[...document.querySelectorAll('section')];
+jump.onchange=()=>{
+  if(!jump.value)return;
+  if(location.hash==='#'+jump.value)byId(jump.value).scrollIntoView();
+  else location.hash=jump.value;
+};
+jump.add(new Option('章節目錄',''),0);
+function track(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const index=scrollY>=max-1?chapters.length-1:Math.max(0,chapters.findLastIndex(s=>s.getBoundingClientRect().top<=100));
+  byId('bar').style.width=Math.min(100,100*scrollY/(max||1))+'%';
+  jump.selectedIndex=chapters[0].getBoundingClientRect().top>100?0:index+1;
+  if(links[index].hasAttribute('aria-current'))return;
+  links.forEach(a=>a.removeAttribute('aria-current'));
+  const a=links[index],nav=a.parentElement;
+  a.setAttribute('aria-current','location');
+  if(a.offsetTop<nav.scrollTop || a.offsetTop+a.offsetHeight>nav.scrollTop+nav.clientHeight) nav.scrollTop=a.offsetTop-nav.clientHeight/2;
+}
+addEventListener('scroll',track,{passive:true});
+addEventListener('resize',track);
+track();
+byId('theme').onclick=event=>{
+  const dark=document.documentElement.classList.toggle('dark');
+  event.currentTarget.textContent=dark?'淺色模式':'深色模式';
+};
+byId('print').onclick=()=>window.print();
+
+function choices(selector,render,initial){
+  const buttons=[...document.querySelectorAll(selector+' button')];
+  function select(i){
+    buttons.forEach((btn,j)=>btn.setAttribute('aria-pressed',i===j));
+    render(i);
+    track();
+  }
+  buttons.forEach((btn,i)=>btn.onclick=()=>select(i));
+  if(initial!==undefined)select(initial);
+}
+choices('#quiz',i=>{
+  byId('answer').textContent=[
+    '再想想。狀態仍是成功，但新增帳務紀錄的指令可能執行兩次。',
+    '答對了。同一事件重送，帳務結果應和處理一次相同。這就是此處要維持的冪等性。',
+    '再想想。回傳成功時已經多記了一筆帳，回應本身不能撤銷重複寫入。'
+  ][i];
+  byId('answer').className=i===1?'good':'';
+});
+const trials=[
+  ['',8,'完整版本作為比較基準，兩題漏判。'],
+  ['A',8,'拿掉 A，B 仍要求逐行解釋，兩題依然漏判。'],
+  ['B',8,'拿掉 B，A 仍要求列出所有建議，兩題依然漏判。'],
+  ['AB',10,'拿掉 A 和 B 後，工具聚焦在金流風險。下一步用真實 PR 驗證。'],
+  ['ABC',6,'連 C 也移除後，工具漏掉重複入帳。保留 C，再驗證。']
+];
+choices('#rules',i=>{
+  const [removed,score,reason]=trials[i];
+  document.querySelectorAll('#rules span').forEach((el,j)=>el.classList.toggle('removed',removed.includes('ABC'[j])));
+  document.querySelector('#rules [role=status]').textContent='答對 '+score+' / 10 題。'+reason;
+},0);
+choices('#models',i=>{
+  const costs=[9,4,1],scores=[[99,96,92],[97,94,84],[96,88,75]][i];
+  const winner=scores.findLastIndex(score=>score>=90);
+  byId('task').textContent=document.querySelectorAll('#models button')[i].textContent+' · 每輪 100 題';
+  byId('scores').innerHTML=scores.map((score,j)=>
+    '<div class="state '+(score>=90?'good':'')+'"><span>模型 '+'ABC'[j]+'</span><i style="width:'+score+'%"></i><strong>'+score+'% ／ '+costs[j]+' 倍</strong></div>').join('');
+  byId('pick').textContent='選模型 '+'ABC'[winner]+'。達到門檻的模型中，它的測試成本最低。';
+},0);
+const checks=[...document.querySelectorAll('#checks input')];
+function countChecks(){byId('count').textContent='已檢查 '+checks.filter(c=>c.checked).length+' / '+checks.length}
+checks.forEach(c=>c.onchange=countChecks);
+byId('reset').onclick=()=>{checks.forEach(c=>c.checked=false);countChecks()};
+addEventListener('pageshow',countChecks);
+</script></body></html>
