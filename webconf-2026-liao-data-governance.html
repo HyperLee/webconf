@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>當 AI 成為資料使用者：產品團隊如何學得比別人快｜WebConf Taiwan 2026 會議筆記</title>
+<style>
+:root{--bg:#faf9f5;--ink:#18203c;--sub:#576077;--blue:#394ecc;--soft:#eaeefa;--rule:#d8dae0;--paper:#fff;--warm:#ac4019;--peach:#fff0e4;--green:#14725d;--mono:ui-monospace,Menlo,monospace}
+@media screen{
+html.dark{color-scheme:dark;--bg:#121625;--ink:#f0f1fa;--sub:#b4bdd7;--blue:#a3b4ff;--soft:#242e52;--rule:#343d58;--paper:#1a2135;--warm:#ffaf86;--peach:#39261f;--green:#81dfbe}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 -apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--blue);text-underline-offset:4px}
+.wrap{width:min(1140px,91%);margin:auto}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule)}
+header .wrap,.actions,.meta,.brand,figcaption,.kicker{display:flex;align-items:center;gap:12px}
+header .wrap{height:64px;justify-content:space-between}
+.brand{color:var(--ink);text-decoration:none;font:bold 18px Arial;letter-spacing:-.6px}
+.brand svg{width:32px;color:var(--blue)}
+.brand span{color:var(--blue)}
+button,select{font-weight:600;line-height:1.5;font-family:inherit;font-size:14px;cursor:pointer;padding:7px 12px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:8px}
+button:hover,button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+#bar{position:absolute;bottom:-1px;height:3px;background:var(--blue);width:0}
+.hero{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;padding:54px 0 44px;border-bottom:2px solid var(--ink);gap:12px}
+.tag,.kicker,figcaption,nav b{font:700 13px/1.6 var(--mono);letter-spacing:1px;color:var(--blue)}
+.tag:before,nav b:before{content:"";display:inline-block;background:#fa713c;width:9px;height:9px;margin-right:10px}
+h1{font-size:clamp(32px,4.55vw,59px);line-height:1.28;margin:16px 0 24px;letter-spacing:-.04em}
+h1 span{color:var(--blue);display:block;font-size:.79em;letter-spacing:-.035em}
+.meta{font-size:15px;color:var(--sub);flex-wrap:wrap;gap:8px 20px}
+.meta strong{color:var(--ink)}
+.hero svg{width:100%;color:var(--blue)}
+.layout{display:grid;grid-template-columns:232px minmax(0,800px);gap:8%;align-items:start}
+nav{position:sticky;top:84px;max-height:calc(100vh - 98px);overflow:auto;padding:13px 0}
+nav b{display:block;margin:0 0 15px 12px;color:var(--ink)}
+nav a{display:flex;align-items:center;gap:12px;color:var(--sub);padding:7px 12px;text-decoration:none;font-size:15px;border-radius:6px}
+nav a span{font:13px var(--mono)}
+nav a:hover,nav a[aria-current]{background:var(--soft);color:var(--blue);font-weight:bold}
+section,footer{padding:46px 0;border-bottom:1px solid var(--rule);scroll-margin-top:55px}
+.kicker:after{content:"";flex:1;border-bottom:1px solid var(--rule)}
+.kicker a{order:1;font-size:14px;font-family:inherit;color:var(--sub);letter-spacing:0;text-decoration:none}
+.kicker a:hover{text-decoration:underline}
+h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.025em;line-height:1.42;margin:12px 0 18px;text-wrap:balance}
+p{margin:14px 0}
+.lead{font-size:1.2em;font-weight:600;line-height:1.75}
+ul,ol{padding-left:1.45em}li{margin:8px 0}li::marker{color:var(--blue);font-weight:700}
+aside,figure,table,pre{margin:22px 0}
+aside{background:var(--soft);padding:15px 21px;border-left:3px solid var(--blue)}
+aside strong{color:var(--blue);display:block;font-size:15px}
+.extra{background:var(--peach);border-color:var(--warm)}.extra strong{color:var(--warm)}
+figure{background:var(--paper);border:1px solid var(--rule);padding:22px;border-radius:12px}
+figcaption{margin-bottom:16px;letter-spacing:.4px}
+.flow,.row,.timeline{display:flex;align-items:center;gap:10px;font-size:15px;text-align:center}
+.flow span,.row span{background:var(--soft);border-radius:6px;padding:10px 4px;flex:1}
+.flow i,.row i{font-style:normal;color:var(--blue)}
+.flow .human,.row .human,.bad{color:var(--warm);background:var(--peach)}
+.row+.row,.flow+.flow{margin-top:12px}
+.row b{width:5em;text-align:left}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:16px}
+td,th{border-bottom:1px solid var(--rule);padding:12px 10px;vertical-align:top}
+th{background:var(--soft);color:var(--blue)}
+td:first-child{font-weight:bold;width:22%}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19213a;color:#e4ebff;padding:20px;border-radius:10px;font:14px/1.7 var(--mono)}
+code{font: .9em var(--mono);color:var(--blue)}
+.switch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}
+label{display:flex;align-items:baseline;gap:10px;cursor:pointer;padding:10px 0;border-bottom:1px solid var(--rule)}
+input{accent-color:var(--blue);width:18px;height:18px;flex:none}
+footer{font-size:15px;color:var(--sub);padding-bottom:70px}
+footer a{display:inline-block;margin-right:18px}
+select{display:none}
+@media(max-width:930px){
+.layout{display:block;max-width:780px;margin:auto}nav{display:none}select{display:block;max-width:28vw}
+}
+@media(max-width:680px){
+body{font-size:16px}.hero{display:block;padding:32px 0 24px}.hero svg{display:none}
+h1{font-size:clamp(28px,7.95vw,43px)}.meta{gap:6px 12px;font-size:13px}
+.brand{font-size:15px;gap:6px}.brand svg{width:24px}.brand span,#print{display:none}
+.actions{gap:6px}button,select{font-size:13px;padding:7px}
+section{padding:32px 0}figure{padding:14px}
+.flow{flex-direction:column;gap:2px}.flow span{width:100%;padding:6px}.flow i{transform:rotate(90deg);line-height:1.3}
+.row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:5px;font-size:14px}
+.row b{grid-column:1/-1;width:auto}
+td,th{padding:9px 5px;font-size:14px}td:first-child{width:26%}
+}
+@media print{
+@page{size:A4;margin:16mm}
+body{background:white;font-size:11pt;line-height:1.6}
+header,nav,.switch,#reset,footer a:last-child{display:none}
+.wrap{width:100%}.layout{display:block}.hero{padding:8px 0 16px}
+h1{font-size:30pt}h2{font-size:18pt}section,footer{padding:18px 0}
+figure,aside,table,tr,pre,label,li,.hero,footer{break-inside:avoid}
+.kicker,h2,figcaption{break-after:avoid}
+td,th,.flow,.row{font-size:10pt}pre{color:black;border:1px solid #aaa}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tiles>div{background:var(--soft);border-radius:8px;padding:16px;font-size:16px}
+.tiles b,.amount{display:block;color:var(--blue)}
+.tiles .accent{background:var(--peach)}.accent b{color:var(--warm)}
+.amount{font:700 clamp(24px,4vw,36px)/1.4 var(--mono);letter-spacing:-.04em}
+.meter{display:flex;height:16px;border-radius:4px;overflow:hidden;background:var(--rule);margin:15px 0}
+.meter span{width:80%;background:var(--blue)}.meter i{width:20%;background:#f47842}
+#answer{display:block;padding:14px 0 0;border-top:1px solid var(--rule)}
+#answer b{color:var(--blue)}
+.cost{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:10px;text-align:center;font-size:15px}
+.cost b{display:grid;align-items:end;padding:6px;font:700 24px var(--mono);background:var(--soft);color:var(--blue);border-top:3px solid}
+.cost div:nth-child(2) b{height:80px}.cost div:last-child b{height:120px;background:var(--peach);color:var(--warm)}
+td,th{overflow-wrap:anywhere}.kicker{flex-wrap:wrap}.kicker a{white-space:nowrap}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.tiles>div{padding:12px}.cost{font-size:13px}}
+.print-summary{display:none}
+@media print{
+figure,.tiles,.meter,.cost{print-color-adjust:exact}
+h1{font-size:25pt}.tiles>div{font-size:10pt}.kicker a{color:inherit}
+#s12{break-before:page;padding:0}#s12 label{padding:6px 0}
+#answer,.meter,.meter~small{display:none}.print-summary{display:block}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+<a class="brand" href="#top"><svg viewBox="0 0 36 28" aria-hidden="true"><path d="M2 3l8 22 8-22 8 22 8-22" fill="none" stroke="currentColor" stroke-width="4"/></svg>WebConf <span>TW 2026</span></a>
+<div class="actions"><select id="jump" aria-label="章節目錄">
+<option value="s1">01 三分鐘掌握重點</option>
+<option value="s2">02 對話式分析</option>
+<option value="s3">03 推動資料治理</option>
+<option value="s4">04 美妝業數據問答</option>
+<option value="s5">05 資料脈絡與營收</option>
+<option value="s6">06 資料管理四大支柱</option>
+<option value="s7">07 主資料</option>
+<option value="s8">08 詮釋資料</option>
+<option value="s9">09 資料品質</option>
+<option value="s10">10 資料安全</option>
+<option value="s11">11 產品團隊的責任</option>
+<option value="s12">12 實務檢查清單</option>
+</select><button id="theme">深色模式</button><button id="print">列印</button></div></div><div id="bar"></div></header>
+<div class="wrap">
+<div class="hero"><div><div class="tag">SESSION NOTES　 /　資料治理</div>
+<h1>當 AI 成為資料使用者<span>產品團隊如何學得比別人快</span></h1>
+<div class="meta"><strong>廖力寬 Damon Liao　資料治理學院創辦人</strong>
+<time datetime="2026-12-12T13:30:00+08:00">2026.12.12　13:30–14:15</time><span>A2 棟</span></div></div>
+<svg viewBox="0 0 440 244" role="img" aria-label="同一份訂單分成兩種營收口徑，其中一種包含橘色的員工購買金額">
+<defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="currentColor" opacity=".22"/></pattern></defs>
+<rect width="440" height="244" fill="url(#dots)"/>
+<g stroke="currentColor" stroke-width="3" fill="var(--paper)">
+<path d="M68 122H152Q175 122 175 99V85Q175 62 198 62H255M152 122Q175 122 175 145V159Q175 182 198 182H255" fill="none"/>
+<path d="M24 85V159a48 15 0 0 0 96 0V85Z"/><ellipse cx="72" cy="85" rx="48" ry="15"/>
+<path d="M24 109a48 15 0 0 0 96 0M24 134a48 15 0 0 0 96 0" fill="none"/>
+<rect x="224" y="20" width="201" height="84" rx="10"/><rect x="224" y="140" width="201" height="84" rx="10"/>
+</g><g fill="currentColor"><rect x="242" y="67" width="130" height="17"/><rect x="242" y="187" width="130" height="17"/>
+<text x="242" y="53" font-size="17" font-weight="bold">公司整體營收</text><text x="242" y="173" font-size="17" font-weight="bold">對外銷售</text></g>
+<g fill="#fa713c"><rect x="372" y="67" width="33" height="17"/><path d="M160 122l15-15 15 15-15 15Z"/></g></svg></div>
+<div class="layout"><nav aria-label="章節導覽"><b>目錄 ／ 12 章</b>
+<a href="#s1"><span>01</span>三分鐘掌握重點</a>
+<a href="#s2"><span>02</span>對話式分析</a>
+<a href="#s3"><span>03</span>推動資料治理</a>
+<a href="#s4"><span>04</span>美妝業數據問答</a>
+<a href="#s5"><span>05</span>資料脈絡與營收</a>
+<a href="#s6"><span>06</span>資料管理四大支柱</a>
+<a href="#s7"><span>07</span>主資料</a>
+<a href="#s8"><span>08</span>詮釋資料</a>
+<a href="#s9"><span>09</span>資料品質</a>
+<a href="#s10"><span>10</span>資料安全</a>
+<a href="#s11"><span>11</span>產品團隊的責任</a>
+<a href="#s12"><span>12</span>實務檢查清單</a>
+</nav><main>
+<section id="s1">
+<div class="kicker">01　三分鐘掌握重點<a href="https://drive.google.com/file/d/1jphrjhja3r_O9UM_Cc7ga8KSoGNoGIju/view" target="_blank" rel="noopener">PDF 1–3 頁 ↗</a></div>
+<h2>營收突然上升，該加碼廣告嗎？</h2>
+
+<p class="lead">行銷團隊看見營收曲線往上走，想知道哪一檔活動奏效了。把訂單拆開才發現，報表連員工購買都算了進去。這個總額能回答公司收了多少錢，卻還不能說明外部顧客買得更多。</p>
+<p>廖力寬用這個案例說明，Data Agent 讓每個人都能開口問數字，也讓原本由分析師追問的細節更容易被跳過。團隊要縮短從提出假設到驗證的時間，得讓下一個提問的人也能看懂答案的來由。</p>
+<ul><li><b>先釐清要做的決定。</b> 把「營收多少」改成「這次活動期間，外部顧客的購買金額比上期多多少」。</li>
+<li><b>留下可重用的定義。</b> 讓人和 AI 都能查到員購如何識別、該用哪份訂單，以及誰核准這個算法。</li>
+<li><b>保留人的判斷。</b> 即使對外銷售上升，還要排除季節、價格與其他活動的影響，才能討論追加預算。</li></ul>
+<aside><strong>閱讀路線</strong>想看導入成效，先讀<a href="#s4">美妝業案例</a>。想知道同一句話為何有兩個答案，試試<a href="#s5">營收模擬器</a>。準備開案時，可以直接使用<a href="#s12">檢查清單</a>。</aside>
+</section>
+<section id="s2">
+<div class="kicker">02　對話式分析<a href="https://drive.google.com/file/d/1jphrjhja3r_O9UM_Cc7ga8KSoGNoGIju/view" target="_blank" rel="noopener">PDF 3–5 頁 ↗</a></div>
+<h2>少了排隊等分析師的時間，誰來確認答案？</h2>
+
+<p>對話式分析（Conversational Analytics）讓 PM、營運或主管直接用日常語言查詢公司資料，接著追問某個門市或族群。講者引用 OpenAI 超過 3,500 名內部使用者的例子，再用 Anthropic 的做法說明這種服務如何運作。</p>
+<figure><figcaption>圖 01　從一句提問到可以檢查的答案｜依講者架構整理</figcaption>
+<div class="flow"><span>提出問題<br>哪些店下滑？</span><i>→</i><span>讀取定義<br>比較哪兩期？</span><i>→</i><span>查可信資料<br>依門市彙總</span><i>→</i><span>檢查結果<br>附計算依據</span><i>→</i><span class="human">人決定<br>下一步查什麼</span></div></figure>
+<p>Anthropic 的自助分析架構可以由下往上讀。每一層都處理一種會讓分析失準的問題。</p>
+<ol><li><b>資料基礎</b>　整理標準資料集和欄位說明，讓持續整合流程自動檢查規格。</li>
+<li><b>可信來源</b>　記錄資料從哪裡來、如何轉換，以及業務如何解讀指標。</li>
+<li><b>技能（Skills）</b>　依問題選擇領域知識與分析步驟，讓常見問題有一致的處理方式。</li>
+<li><b>驗證</b>　事先用已知答案評測，上線後也檢查實際查詢。</li></ol>
+<p>投影片分別列出約 95% 的商業分析查詢自動完成，以及約 95% 的整體準確率。前者看系統接手多少工作，後者看結果是否正確。兩個數字都來自講者引用的 Anthropic 案例。</p>
+</section>
+<section id="s3">
+<div class="kicker">03　推動資料治理<a href="https://drive.google.com/file/d/1jphrjhja3r_O9UM_Cc7ga8KSoGNoGIju/view" target="_blank" rel="noopener">PDF 6–14 頁 ↗</a></div>
+<h2>PM 正忙著交付，怎麼讓治理工作排進來？</h2>
+
+<p>同一個事件，前端知道何時送出，資料工程師知道它落在哪張表，PM 知道它代表哪一段轉換。任何一方單獨修正資料，都可能漏掉另一方的判斷。講者從組建數據小隊的經驗談起，指出跨部門協調和品質問題經常一起出現。</p>
+<p>共筆記下了一個很實際的提問。當 PM 已經排滿工作，怎麼開口請他投入？講者提出兩種切入方式。</p>
+<div class="tiles"><div><b>選一件下次還能用的工作</b>找出最關鍵的十個追蹤事件，一次補齊測試。以後每次改版都能先發現漏送，減少上線後重查報表的時間。</div><div><b>從業務正在等的答案開始</b>先列出要做的決定，再找出少了哪些資料會影響判斷。把改善品質和限制存取的工作排在這些資料上。</div></div>
+<p>管理者要決定哪些資料值得投入、可以接受多少風險，再指派人員負責。小隊則能用第一個案例說明省下了哪些等待、哪些錯誤可以提早發現，讓下一次協作有具體依據。</p>
+</section>
+<section id="s4">
+<div class="kicker">04　美妝業數據問答<a href="https://drive.google.com/file/d/1jphrjhja3r_O9UM_Cc7ga8KSoGNoGIju/view" target="_blank" rel="noopener">PDF 15–19 頁 ↗</a></div>
+<h2>兩句話查到數字，分析師接下來做什麼？</h2>
+
+<p>在講者分享的美妝業案例裡，一位分析師同時服務電商與門市。十位同事每週約有十個臨時需求，問題散落在超過 160 張表、2,800 個欄位裡。</p>
+<figure><figcaption>圖 02　同事想查一個數字時｜講者客戶案例，2026 年 10–11 月</figcaption>
+<div class="tiles"><div class="accent"><b>導入前 · 平均等待</b><strong class="amount">2 小時</strong>同事提出需求，分析師排入工作、查詢後回覆。</div><div><b>導入後 · 數據問答示例</b><strong class="amount">20 秒</strong>同事用兩句話取得結果，能立即接著追問。</div></div>
+<p>每月約 980 次查詢，約 10 位同仁使用。只計有使用的日子，每人當天平均查詢 12 次。</p></figure>
+<p>新到任的行銷經理先問各門市的業績，看見九家店都比前期低 20%，與主管先前口述的情況一致。這次比對讓他有了繼續追問的起點，也提醒團隊，後續仍要查明下滑原因。</p>
+<p>臨時取數需求大幅減少後，分析師得以處理複雜判斷，並把反覆出現的需求做成標準資料集。講者再以 Spotify 為例，說明一段 SQL 即使曾經算對，仍要知道它適用的情境、誰驗證過，以及規則改變時由誰更新。</p>
+<aside><strong>數字怎麼讀</strong>兩小時含排隊時間，20 秒描述這個案例的問答體驗。兩者不能直接換算成資料庫效能提升倍數。</aside>
+</section>
+<section id="s5">
+<div class="kicker">05　資料脈絡與營收<a href="https://drive.google.com/file/d/1jphrjhja3r_O9UM_Cc7ga8KSoGNoGIju/view" target="_blank" rel="noopener">PDF 20–29 頁 ↗</a></div>
+<h2>同一批訂單，為什麼一份報表成長、另一份持平？</h2>
+
+<p>一家公司把舊報表搬到新工具後，少數人發現某個月營收突然增加。公司要看整體交易，行銷想知道外部顧客的反應。兩邊都用「營收」提問，對員工購買的處理卻不同。</p>
+<figure><figcaption>圖 03　切換營收口徑｜編者模擬，金額為新臺幣</figcaption>
+<table><thead><tr><th>訂單來源</th><th>上期</th><th>本期</th></tr></thead><tbody><tr><td>外部顧客</td><td>80,000</td><td>80,000</td></tr><tr><td>員工購買</td><td>0</td><td>20,000</td></tr></tbody></table>
+<div class="switch" role="group" aria-label="選擇營收計算範圍"><button aria-pressed="true">公司整體（含員購）</button><button aria-pressed="false">對外銷售（排除員購）</button></div>
+<div class="meter" aria-hidden="true"><span></span><i id="staff"></i></div>
+<output id="answer" aria-live="polite"><b>公司整體 · 本期 NT$100,000，成長 25%</b><br>增加的 20,000 元全來自員購。切換到對外銷售，檢查外部需求有沒有改變。</output>
+<small>藍色代表外部顧客，橘色代表員購。全條為 100,000 元。</small>
+<p class="print-summary">含員購時，本期營收 100,000 元，較上期成長 25%。排除員購後，兩期對外銷售都是 80,000 元，成長率為 0%。</p></figure>
+<p>另一個案例問「25–29 歲活躍用戶的使用量如何變化？」若每期都選出當時滿 25–29 歲的人，趨勢下降。若固定今天 25–29 歲的這群人再回看歷史，趨勢反而上升。前者比較年齡層，後者追蹤同一群人。</p>
+<aside><strong>交給 Agent 的三種脈絡</strong>以行銷分析為例，先寫下怎麼評估廣告成效的<b>業務知識</b>，再補上營收、轉換率和商品關係的<b>語意定義</b>，最後提供核准的查詢與來源表等<b>技術資訊</b>。團隊可透過 MCP 讓模型查到這些內容。若仍有兩種合理解讀，先請提問者選擇。</aside>
+</section>
+<section id="s6">
+<div class="kicker">06　資料管理四大支柱<a href="https://drive.google.com/file/d/1jphrjhja3r_O9UM_Cc7ga8KSoGNoGIju/view" target="_blank" rel="noopener">PDF 30–35 頁 ↗</a></div>
+<h2>生日改成選填，一年後誰還記得？</h2>
+
+<p>註冊表單把生日從必填改為選填，轉換率上升，專案順利結束。一年後，AI 根據年齡報表提醒團隊年輕會員正在流失。這時得先確認，報表裡少掉的是會員，還是有填生日的會員？</p>
+<figure><figcaption>圖 04　同一個會員問題，從四個方向查證｜依投影片情境延伸</figcaption>
+<div class="tiles"><div><b>01　主資料 · 誰</b>註冊、購物與客服系統能否對應到同一個會員？</div><div><b>02　詮釋資料 · 意義</b>哪天開始允許空值？年齡以哪一天計算？</div><div><b>03　資料品質 · 適用性</b>改版前後生日填寫率差多少？缺值集中在哪些渠道？</div><div><b>04　資料安全 · 範圍</b>分析只需要年齡區間，是否還需要讀取完整生日？</div></div></figure>
+<p>功能有結案日，報表可能繼續使用多年。保留規則的生效時間與受影響的欄位，後來接手的人才有機會辨認這個斷點。</p>
+</section>
+<section id="s7">
+<div class="kicker">07　主資料<a href="https://drive.google.com/file/d/1jphrjhja3r_O9UM_Cc7ga8KSoGNoGIju/view" target="_blank" rel="noopener">PDF 36–42、81 頁 ↗</a></div>
+<h2>王小明和王曉明，是同一位學員嗎？</h2>
+
+<p>主資料（Master Data）描述會被不同業務重複使用的實體，例如學員和課程。報名、付款與出席是發生在這些實體上的交易或事件。報名系統能回答誰付了錢，學習平台才知道誰到課，跨系統分析需要可靠的對應關係。</p>
+<figure><figcaption>圖 05　王小明繳費了嗎？上了幾堂課？｜PDF 第 81 頁</figcaption>
+<div class="tiles"><div class="accent"><b>尚未建立對應</b>報名系統寫王小明，學習平台寫王曉明。僅憑相近姓名，無法確認兩筆紀錄能否合併。</div><div><b>確認身分後共用 C-001</b>兩套系統的紀錄都能對應到同一位學員。現在可以回答，這位學員已繳費，出席 8 堂。</div></div></figure>
+<p>姓名適合顯示，穩定的識別碼才方便串接。講者建議先按效益和複雜度排序。例如課程或方案的數量較少、規則較清楚，可以先統一這部分，再處理需要辨認重複身分的學員資料。</p>
+</section>
+<section id="s8">
+<div class="kicker">08　詮釋資料<a href="https://drive.google.com/file/d/1jphrjhja3r_O9UM_Cc7ga8KSoGNoGIju/view" target="_blank" rel="noopener">PDF 43–52 頁 ↗</a></div>
+<h2>看到「活躍用戶 12,480」，還要知道什麼？</h2>
+
+<p>詮釋資料（Metadata，也稱後設資料）像圖書館的館藏卡。同一本書可以依作者、書名或主題找到，卡片也能獨立更新。指標有了自己的說明，使用者就能先看定義，再決定要不要拿它回答眼前的問題。</p>
+<table><caption>活躍用戶的指標說明｜PDF 第 43 頁</caption><thead><tr><th>項目</th><th>範例</th><th>幫讀者釐清的問題</th></tr></thead><tbody>
+<tr><td>定義</td><td>30 天內曾登入</td><td>只瀏覽、未登入的人會算進去嗎？</td></tr>
+<tr><td>來源</td><td>App 事件</td><td>這個數字能代表網站使用者嗎？</td></tr>
+<tr><td>負責人</td><td>成長團隊</td><td>改用另一套登入機制時，誰確認前後可比較？</td></tr></tbody></table>
+<p>講者引用的研究展示兩種用途。把欄位意義提供給 AI，有助於選對查詢。部分情境也可以先提供結構說明，讓模型產生分析步驟，原始資料留在受控環境執行。</p>
+<p>詮釋資料本身也可能透露敏感資訊。僅看通話對象、時間和長度，就可能推測某人的生活狀況。因此連資料目錄也需要負責人、維護標準、存取規則和回報錯誤的管道。</p>
+</section>
+<section id="s9">
+<div class="kicker">09　資料品質<a href="https://drive.google.com/file/d/1jphrjhja3r_O9UM_Cc7ga8KSoGNoGIju/view" target="_blank" rel="noopener">PDF 53–61 頁 ↗</a></div>
+<h2>資料要多準，才夠做這個決定？</h2>
+
+<p>導航預估還要 25 分鐘，即使有幾分鐘誤差，仍能幫人判斷何時出門。換成結帳金額，同樣比例的誤差就可能無法接受。品質標準要從使用情境倒推。</p>
+<p>講者曾遇到新功能漏送國家欄位，團隊無法依地區計算成效，後續花了兩年處理這筆技術債。若事件在送出前就檢查必填欄位，修正工作可以留在原開發流程中。</p>
+<figure><figcaption>圖 06　1–10–100 法則｜愈晚發現，補救牽涉的人愈多</figcaption>
+<div class="cost"><div><b>1</b>源頭預防<br>審查與測試</div><div><b>10</b>倉庫修正<br>清洗、重跑</div><div><b>100</b>業務受損<br>誤判與客訴</div></div>
+<small>數字示意相對成本，圖高依階段排列。實際費用取決於事件影響範圍。</small></figure>
+<p>講者將品質管理歸納成四項持續工作。先和使用者確認資料用途，把標準寫進資料生命週期，持續監測實際品質，再把經常發生的問題帶回源頭改善。</p>
+<aside class="extra"><strong>編者練習 · 回到生日選填案例</strong>每週同時看註冊人數、生日填寫率及未知年齡人數。若總人數持平、填寫率驟降，就先檢查表單改版日期，再判斷是否需要推出挽留方案。</aside>
+</section>
+<section id="s10">
+<div class="kicker">10　資料安全<a href="https://drive.google.com/file/d/1jphrjhja3r_O9UM_Cc7ga8KSoGNoGIju/view" target="_blank" rel="noopener">PDF 62–69 頁 ↗</a></div>
+<h2>查門市業績，Agent 需要看見顧客電話嗎？</h2>
+
+<p>講者在企業實作時，連主管看到的消費者個資也會遮蔽。要比較各門市業績，可以只提供門市、期間與彙總金額。把欄位敏感度和角色需求寫進詮釋資料，才能逐一檢查使用者及 AI 各自能取得什麼。</p>
+<table><caption>4A + E 存取管理｜以門市分析為例，情境為編者整理</caption><thead><tr><th>環節</th><th>檢查問題</th></tr></thead><tbody>
+<tr><td>認證<br>Authentication</td><td>誰在提問？系統如何確認身分？</td></tr>
+<tr><td>授權<br>Authorization</td><td>這位主管可查哪些門市、能否匯出？</td></tr>
+<tr><td>存取<br>Access</td><td>這次實際連到哪個資料集，執行哪種操作？</td></tr>
+<tr><td>稽核<br>Audit</td><td>事後能否查到誰在何時讀過哪份資料？</td></tr>
+<tr><td>權利總和<br>Entitlement</td><td>一次授權讓 Agent 取得多少列、哪些欄位？即使回答只顯示總額，也要檢查它讀到的明細。</td></tr></tbody></table>
+<p>簡報以關鍵、高度和中度風險（CRD、HRD、MRD）示範分級。這套方法以資料集中最敏感的項目決定整體等級。團隊先辨識要求、盤點並分類資料，實施控制後再監測與檢討。新增資料來源或開放新的查詢角色時，都要重新檢視。</p>
+</section>
+<section id="s11">
+<div class="kicker">11　產品團隊的責任<a href="https://drive.google.com/file/d/1jphrjhja3r_O9UM_Cc7ga8KSoGNoGIju/view" target="_blank" rel="noopener">PDF 70–82 頁 ↗</a></div>
+<h2>專案結束後，誰還能解釋當時的決定？</h2>
+
+<p>把資料當成產品，先說清楚誰會用、支援哪個決定、多久更新一次，以及何時可以下架。講者用「兩頂帽子」區分兩段責任。專案成員記下當時為何這樣做，長期的業務負責人接著維護核心資料。</p>
+<figure><figcaption>圖 07　第一頂帽子 · 專案期間留下脈絡｜以一鍵回購延伸示範</figcaption>
+<div class="tiles"><div><b>PM → 指標與依據</b>決定回購成功要以付款完成計算，並寫下採用此定義的理由。</div><div><b>UX → 使用者情境</b>保留訪談中顧客想快速補貨的情境，連回設計決定。</div><div><b>前端 → 事件觸發時機</b>記錄回購按鈕點擊與確認送單各在何時觸發。</div><div><b>後端 → 欄位與規則</b>說明訂單狀態的變化，以及取消、退款如何影響回購統計。</div></div></figure>
+<p><b>第二頂帽子是持續維護。</b> 在簡報的課程案例中，課程營運負責學員資料，產品負責人維護課程，財務負責訂單。即使原團隊解散，仍有人能判斷定義要不要改、哪些使用者需要收到通知。</p>
+<p>這套做法也適用於文件。有人問早鳥價為什麼這樣定，光查價格表只能得到金額。把需求 F-017 連到會議紀錄與學員訪談，就能追到誰拍板和採用的理由。系統留下結果，文件保留決策過程。</p>
+<aside><strong>從一項資料產品開始</strong>挑一個常被問、範圍小且有負責人的問題。讓分析師和業務先核對答案，再整理成可查詢的定義與文件。下一位同事能自行重現結果，也能回報錯誤，團隊才有機會持續改善。</aside>
+</section>
+<section id="s12">
+<div class="kicker">12　實務檢查清單<a href="https://drive.google.com/file/d/1jphrjhja3r_O9UM_Cc7ga8KSoGNoGIju/view" target="_blank" rel="noopener">PDF 83–85 頁 ↗</a></div>
+<h2>開案問一題，結案前再問三題</h2>
+
+<p>講者在結尾提醒，團隊可以用 AI 更快取得證據，仍要有人提出值得驗證的問題，並承擔高價值決策的責任。以下前四題依 PDF 第 83 頁整理，後四題是編者延伸。勾選狀態只保留在目前頁面。</p>
+<h3>開案與結案</h3>
+<label><input type="checkbox">開案時，誰會使用這項功能產生的資料？要做哪個決定？</label>
+<label><input type="checkbox">結案前，是否已列出本次新增或改動的資料？</label>
+<label><input type="checkbox">是否已查出受影響的既有報表？</label>
+<label><input type="checkbox">負責這些指標的 PM 是否已知道變更及影響？</label>
+<h3>開放給 Data Agent 前</h3>
+<label><input type="checkbox">跨系統的會員或商品能否用可靠的識別碼對應？</label>
+<label><input type="checkbox">指標是否附上適用範圍、生效日期、來源與負責人？</label>
+<label><input type="checkbox">是否用已知答案驗證過查詢，並測過缺值或資料遲到的情況？</label>
+<label><input type="checkbox">是否確認實際讀取的欄位都在授權範圍內，且能回查紀錄？</label>
+<p><output id="count">已檢查 0 / 8</output>　<button id="reset">清除勾選</button></p>
+</section>
+<footer><b>資料來源與整理說明</b>
+<p>場次名稱依官方議程。講者簡報封面題為「當 AI 也成為資料使用者／產品團隊如何釋放資料價值」。各章標記使用 85 頁 PDF 的檔案順序，與部分頁尾印刷編號不同。點選頁碼可開啟完整簡報，再依頁序查閱。</p>
+<p>本文依講者投影片與現場共筆重述。圖解為編者重繪，營收模擬器使用虛構訂單金額，僅在瀏覽器運算。</p>
+<a href="https://webconf.tw/agenda?speaker=liao-li-kuan">官方議程 ↗</a><a href="https://drive.google.com/file/d/1jphrjhja3r_O9UM_Cc7ga8KSoGNoGIju/view">講者投影片 ↗</a><a href="https://hackmd.io/@webconf/S1trYGikXx/%2F56neucgwTHyhNhbLCfIOjQ">HackMD 共筆 ↗</a><a href="#top">回到頁首 ↑</a>
+</footer></main></div></div>
+<script>
+const byId=id=>document.getElementById(id);
+const jump=byId('jump'), links=[...document.querySelectorAll('nav a')];
+const chapters=[...document.querySelectorAll('section')];
+jump.onchange=()=>{if(jump.value)location.hash=jump.value};
+jump.add(new Option('章節目錄',''),0);
+function track(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const index=scrollY>=max-1?chapters.length-1:Math.max(0,chapters.findLastIndex(s=>s.getBoundingClientRect().top<=100));
+  byId('bar').style.width=Math.min(100,100*scrollY/(max||1))+'%';
+  jump.selectedIndex=chapters[0].getBoundingClientRect().top>100?0:index+1;
+  if(links[index].hasAttribute('aria-current'))return;
+  links.forEach(a=>a.removeAttribute('aria-current'));
+  const a=links[index],nav=a.parentElement;
+  a.setAttribute('aria-current','location');
+  if(a.offsetTop<nav.scrollTop || a.offsetTop+a.offsetHeight>nav.scrollTop+nav.clientHeight) nav.scrollTop=a.offsetTop-nav.clientHeight/2;
+}
+addEventListener('scroll',track,{passive:true});
+addEventListener('resize',track);
+track();
+byId('theme').onclick=event=>{
+  const dark=document.documentElement.classList.toggle('dark');
+  event.currentTarget.textContent=dark?'淺色模式':'深色模式';
+};
+byId('print').onclick=()=>window.print();
+
+const choices=[...document.querySelectorAll('.switch button')];
+const answer=byId('answer'), initial=answer.innerHTML;
+choices.forEach((button,index)=>button.onclick=()=>{
+  choices.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+  byId('staff').hidden=index===1;
+  answer.innerHTML=index===0?initial:'<b>對外銷售 · 本期 NT$80,000，成長 0%</b><br>兩期的外部顧客都買了 80,000 元。這批訂單沒有顯示外部需求成長。';
+  track();
+});
+const checks=[...document.querySelectorAll('input')];
+function countChecks(){byId('count').textContent='已檢查 '+checks.filter(c=>c.checked).length+' / '+checks.length}
+checks.forEach(c=>c.onchange=countChecks);
+byId('reset').onclick=()=>{checks.forEach(c=>c.checked=false);countChecks()};
+addEventListener('pageshow',countChecks);
+</script></body></html>
