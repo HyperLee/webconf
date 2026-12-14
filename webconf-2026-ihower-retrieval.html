@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 時代的檢索工程：從搜尋、重排到決策｜WebConf Taiwan 2026 會議筆記</title>
+<style>
+:root{--bg:#faf9f5;--ink:#18203c;--sub:#576077;--blue:#394ecc;--soft:#eaeefa;--rule:#d8dae0;--paper:#fff;--warm:#ac4019;--peach:#fff0e4;--green:#14725d;--mono:ui-monospace,Menlo,monospace}
+@media screen{
+html.dark{color-scheme:dark;--bg:#121625;--ink:#f0f1fa;--sub:#b4bdd7;--blue:#a3b4ff;--soft:#242e52;--rule:#343d58;--paper:#1a2135;--warm:#ffaf86;--peach:#39261f;--green:#81dfbe}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 -apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--blue);text-underline-offset:4px}
+.wrap{width:min(1140px,91%);margin:auto}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule)}
+header .wrap,.actions,.meta,.brand,figcaption,.kicker{display:flex;align-items:center;gap:12px}
+header .wrap{height:64px;justify-content:space-between}
+.brand{color:var(--ink);text-decoration:none;font:bold 18px Arial;letter-spacing:-.6px}
+.brand svg{width:32px;color:var(--blue)}
+.brand span{color:var(--blue)}
+button,select{font-weight:600;line-height:1.5;font-family:inherit;font-size:14px;cursor:pointer;padding:7px 12px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:8px}
+button:hover,button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+#bar{position:absolute;bottom:-1px;height:3px;background:var(--blue);width:0}
+.hero{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;padding:54px 0 44px;border-bottom:2px solid var(--ink);gap:12px}
+.tag,.kicker,figcaption,nav b{font:700 13px/1.6 var(--mono);letter-spacing:1px;color:var(--blue)}
+.tag:before,nav b:before{content:"";display:inline-block;background:#fa713c;width:9px;height:9px;margin-right:10px}
+h1{font-size:clamp(32px,4.55vw,59px);line-height:1.28;margin:16px 0 24px;letter-spacing:-.04em}
+h1 span{color:var(--blue);display:block;font-size:.79em;letter-spacing:-.035em}
+.meta{font-size:15px;color:var(--sub);flex-wrap:wrap;gap:8px 20px}
+.meta strong{color:var(--ink)}
+.hero svg{width:100%;color:var(--blue)}
+.layout{display:grid;grid-template-columns:232px minmax(0,800px);gap:8%;align-items:start}
+nav{position:sticky;top:84px;max-height:calc(100vh - 98px);overflow:auto;padding:13px 0}
+nav b{display:block;margin:0 0 15px 12px;color:var(--ink)}
+nav a{display:flex;align-items:center;gap:12px;color:var(--sub);padding:7px 12px;text-decoration:none;font-size:15px;border-radius:6px}
+nav a span{font:13px var(--mono)}
+nav a:hover,nav a[aria-current]{background:var(--soft);color:var(--blue);font-weight:bold}
+section,footer{padding:46px 0;border-bottom:1px solid var(--rule);scroll-margin-top:55px}
+.kicker:after{content:"";flex:1;border-bottom:1px solid var(--rule)}
+.kicker a{order:1;font-size:14px;font-family:inherit;color:var(--sub);letter-spacing:0;text-decoration:none}
+.kicker a:hover{text-decoration:underline}
+h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.025em;line-height:1.42;margin:12px 0 18px;text-wrap:balance}
+p{margin:14px 0}
+.lead{font-size:1.2em;font-weight:600;line-height:1.75}
+ul,ol{padding-left:1.45em}li{margin:8px 0}li::marker{color:var(--blue);font-weight:700}
+aside,figure,table,pre{margin:22px 0}
+aside{background:var(--soft);padding:15px 21px;border-left:3px solid var(--blue)}
+aside strong{color:var(--blue);display:block;font-size:15px}
+.extra{background:var(--peach);border-color:var(--warm)}.extra strong{color:var(--warm)}
+figure{background:var(--paper);border:1px solid var(--rule);padding:22px;border-radius:12px}
+figcaption{margin-bottom:16px;letter-spacing:.4px}
+.flow,.row,.timeline{display:flex;align-items:center;gap:10px;font-size:15px;text-align:center}
+.flow span,.row span{background:var(--soft);border-radius:6px;padding:10px 4px;flex:1}
+.flow i,.row i{font-style:normal;color:var(--blue)}
+.flow .human,.row .human,.bad{color:var(--warm);background:var(--peach)}
+.row+.row,.flow+.flow{margin-top:12px}
+.row b{width:5em;text-align:left}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:16px}
+td,th{border-bottom:1px solid var(--rule);padding:12px 10px;vertical-align:top}
+th{background:var(--soft);color:var(--blue)}
+td:first-child{font-weight:bold;width:22%}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19213a;color:#e4ebff;padding:20px;border-radius:10px;font:14px/1.7 var(--mono)}
+.switch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}
+.rank{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px;padding:9px 0;font-size:15px}
+.rank i{height:5px;background:var(--blue);border-radius:4px;grid-column:1/-1}
+small{color:var(--sub);font-size:14px}
+.switch,#reset{margin-top:16px}
+summary{cursor:pointer;padding:12px;color:var(--blue);background:var(--soft);font-weight:bold}
+.quote,.no{background:var(--peach);color:var(--warm)}
+.quote{padding:10px}
+.matrix,.stats{display:grid;gap:6px;text-align:center;margin:10px 0;align-items:center}
+.matrix{grid-template-columns:3em repeat(5,1fr)}
+.matrix span,.stats span{border-radius:6px}
+.yes,.stats span{background:var(--soft);color:var(--blue)}
+.out{color:var(--sub);border:1px dashed var(--rule)}
+.stats{grid-template-columns:repeat(4,1fr);font-size:14px}
+.stats b{display:block;font-size:21px}
+label:has(input[type=range]){align-items:center}
+input[type=range]{flex:1;min-width:0}
+label{display:flex;align-items:baseline;gap:10px;cursor:pointer;padding:10px 0;border-bottom:1px solid var(--rule)}
+input{accent-color:var(--blue);width:18px;height:18px;flex:none}
+footer{font-size:15px;color:var(--sub);padding-bottom:70px}
+footer a{display:inline-block;margin-right:18px}
+select{display:none}
+@media(max-width:930px){
+.layout{display:block;max-width:780px;margin:auto}nav{display:none}select{display:block;max-width:28vw}
+}
+@media(max-width:680px){
+body{font-size:16px}.hero{display:block;padding:32px 0 24px}.hero svg{display:none}
+h1{font-size:clamp(28px,7.95vw,43px)}.meta{gap:6px 12px;font-size:13px}
+.brand{font-size:15px;gap:6px}.brand svg{width:24px}.brand span,#print{display:none}
+.actions{gap:6px}button,select{font-size:13px;padding:7px}
+section{padding:32px 0}figure{padding:14px}
+.flow{flex-direction:column;gap:2px}.flow span{width:100%;padding:6px}.flow i{transform:rotate(90deg);line-height:1.3}
+.row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:5px;font-size:14px}
+.row b{grid-column:1/-1;width:auto}
+@media(max-width:480px){.stats{grid-template-columns:1fr 1fr}.kicker{gap:4px;letter-spacing:0}.kicker a{font-size:12px}.brand{gap:3px}.rank{grid-template-columns:1fr}}
+td,th{padding:9px 5px;font-size:14px}td:first-child{width:26%}
+.state{gap:5px}.timeline,.timeline small{font-size:13px}.tag,.kicker{font-size:12px}
+}
+@media print{
+@page{size:A4;margin:16mm}
+body{background:white;font-size:11pt;line-height:1.6}
+header,nav,.switch,#reset,footer a:last-child{display:none}
+.wrap{width:100%}.layout{display:block}.hero{padding:8px 0 16px}
+h1{font-size:30pt}h2{font-size:18pt}section,footer{padding:18px 0}
+figure,aside,table,tr,pre,label,li,.hero,footer{break-inside:avoid}
+.kicker,h2,figcaption{break-after:avoid}
+td,th,.flow,.row{font-size:10pt}pre{color:black;border:1px solid #aaa}
+#trace li[hidden]{display:list-item}
+input[type=range]{display:none}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+<a class="brand" href="#top"><svg viewBox="0 0 36 28" aria-hidden="true"><path d="M2 3l8 22 8-22 8 22 8-22" fill="none" stroke="currentColor" stroke-width="4"/></svg>WebConf <span>TW 2026</span></a>
+<div class="actions"><select id="jump" aria-label="章節目錄"><option value="s1">01 三分鐘掌握重點</option><option value="s2">02 RAG 與脈絡工程</option><option value="s3">03 關鍵字搜尋與 BM25</option><option value="s4">04 向量與混合搜尋</option><option value="s5">05 檢索品質評估</option><option value="s6">06 Small-to-Big</option><option value="s7">07 二階段檢索</option><option value="s8">08 Agentic Search</option><option value="s9">09 決策模型與信心校準</option><option value="s10">10 RAG 各階段的決策</option><option value="s11">11 地端部署與成本</option><option value="s12">12 實務導入與心得</option></select><button id="theme">深色模式</button><button id="print">列印</button></div></div><div id="bar"></div></header>
+<div class="wrap">
+<div class="hero"><div><div class="tag">SESSION NOTES　 /　AI × BACKEND</div>
+<h1>AI 時代的檢索工程<span>從搜尋、重排到決策</span></h1>
+<div class="meta"><strong>講者　ihower 張文鈿</strong><time datetime="2026-12-12T11:50:00+08:00">2026.12.12　11:50–12:35</time><span>Day 2　M 棟</span></div></div>
+<svg viewBox="0 0 440 230" role="img" aria-label="多份文件經過檢索與重排，選出可引用的段落">
+<defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="currentColor" opacity=".2"/></pattern>
+<g id="doc" stroke="currentColor" stroke-width="2" fill="var(--paper)"><rect width="34" height="42" rx="5"/><path d="M7 12h20M7 20h20M7 28h13"/></g></defs>
+<rect width="440" height="230" fill="url(#dots)"/>
+<g stroke="currentColor" fill="none" stroke-width="2.5"><path d="M144 48C183 48 173 115 218 115S261 48 310 48M144 115H336M144 182C183 182 173 115 218 115S261 182 310 182"/><circle cx="210" cy="104" r="28" fill="var(--soft)"/><path d="M230 124l24 24" stroke-width="9"/></g>
+<use href="#doc" x="11" y="27"/><use href="#doc" x="61" y="27"/><use href="#doc" x="111" y="27"/><use href="#doc" x="11" y="94"/><use href="#doc" x="61" y="94"/><use href="#doc" x="111" y="94"/><use href="#doc" x="11" y="161"/><use href="#doc" x="61" y="161"/><use href="#doc" x="111" y="161"/>
+<use href="#doc" x="290" y="27"/><use href="#doc" x="290" y="161"/><use href="#doc" x="162" y="36" transform="scale(2)"/>
+<path d="M339 112h39" stroke="#fa713c" stroke-width="8"/><circle cx="397" cy="153" r="20" fill="#fa713c"/><path d="M386 153l8 8 15-17" fill="none" stroke="#18203c" stroke-width="4"/></svg></div>
+<div class="layout"><nav aria-label="章節導覽"><b>目錄 ／ 12 章</b>
+<a href="#s1"><span>01</span>三分鐘掌握重點</a>
+<a href="#s2"><span>02</span>RAG 與脈絡工程</a>
+<a href="#s3"><span>03</span>關鍵字搜尋與 BM25</a>
+<a href="#s4"><span>04</span>向量與混合搜尋</a>
+<a href="#s5"><span>05</span>檢索品質評估</a>
+<a href="#s6"><span>06</span>Small-to-Big</a>
+<a href="#s7"><span>07</span>二階段檢索</a>
+<a href="#s8"><span>08</span>Agentic Search</a>
+<a href="#s9"><span>09</span>決策模型與信心校準</a>
+<a href="#s10"><span>10</span>RAG 各階段的決策</a>
+<a href="#s11"><span>11</span>地端部署與成本</a>
+<a href="#s12"><span>12</span>實務導入與心得</a>
+</nav><main>
+<section id="s1">
+<div class="kicker">01　三分鐘掌握重點<a href="https://ihower.tw/presentation/retrieval.html#1" target="_blank" rel="noopener">投影片 1–3 ↗</a></div>
+<h2>搜尋結果有「AX-7」，為什麼還是答錯？</h2>
+<p class="lead">同事問「AX-7 斷電後，排程會自己恢復嗎？」系統找到了 AX-7 的型錄，也找到了別款機器的復電說明。兩份文件都沾到邊，哪一份能支持答案？</p>
+<p>這是本文用來串起演講的虛構維修案例。ihower 從應用開發者能掌握的資料談起，把一個看似簡單的「查一下」拆成幾個可以分別測量的步驟。</p>
+<figure><figcaption>圖解 01　從問題到有根據的回答</figcaption>
+<div class="flow"><span>搜尋<br>找齊候選</span><i>→</i><span>重排<br>挑出證據</span><i>→</i><span>組合脈絡<br>補足條件</span><i>→</i><span class="human">回答<br>核對引用</span></div></figure>
+<ul><li><b>先找對文件。</b>型號交給關鍵字搜尋，「斷電」與「供電中斷」的用詞差異交給向量搜尋。先看正解有沒有進入候選集。</li>
+<li><b>再看文件排第幾。</b>重排模型能把第十名推到第一名。若正解根本沒被找回來，就要回頭查索引和查詢條件。</li>
+<li><b>保留會改變結論的上下文。</b>假如手冊下一行寫著「僅限已開啟自動續行的設備」，回答就必須帶上這個限制。</li></ul>
+<aside><strong>講者觀點</strong>應用團隊最熟悉自家資料，也最有條件判斷模型回答前該讀到哪些內容。檢索品質可以在更換生成模型前先行驗證。</aside>
+</section>
+<section id="s2">
+<div class="kicker">02　RAG 與脈絡工程<a href="https://ihower.tw/presentation/retrieval.html#4" target="_blank" rel="noopener">投影片 4–9 ↗</a></div>
+<h2>能讀長文件、會呼叫工具，還需要檢索嗎？</h2>
+<p>ihower 用 <b>Agent = Model × Harness × Context</b> 描述三者的關係。模型負責理解與推理，執行框架提供工具與流程，脈絡則包含這一次任務可用的證據。這個乘式提醒我們，任何一環都可能限制成果。</p>
+<p>檢索增強生成（RAG）把外部資料帶進回答。當資料能完整放入模型時，直接閱讀很方便。換成經常改版的手冊庫，仍要處理版本、雜訊、讀取時間與輸入成本。即使 Agent 自己決定何時搜尋，工具後面也需要一套可靠的檢索機制。</p>
+<aside class="extra"><strong>延伸應用｜把一次錯答拆開查</strong>留下查詢、候選文件 ID、重排名次、實際送入模型的段落與回答引用。若 AX-7 手冊出現在候選裡，卻沒進入提示內容，就能先檢查排序和截斷位置。</aside>
+</section>
+<section id="s3">
+<div class="kicker">03　關鍵字搜尋與 BM25<a href="https://ihower.tw/presentation/retrieval.html#10" target="_blank" rel="noopener">投影片 10–16 ↗</a></div>
+<h2>為什麼一串型號能比整句描述更有用？</h2>
+<p>倒排索引把每個詞指向含有它的文件。以三份文件為例，查「AX-7」能直接找到 A、B，查「排程」則找到 B、C。兩者交集先把注意力帶到 B。</p>
+<figure><figcaption>圖解 02　倒排索引示意，假設型號完整保留</figcaption>
+<div class="row"><b>AX-7</b><span>A 型錄</span><i>＋</i><span class="human">B 操作手冊</span><i>→</i><span>A、B</span></div>
+<div class="row"><b>排程</b><span class="human">B 操作手冊</span><i>＋</i><span>C 通用指南</span><i>→</i><span>B、C</span></div></figure>
+<p>BM25 再替命中的文件打分。少見的詞通常更有辨識力，同一個詞多出現幾次會加分，但增益逐漸縮小。公式也考慮文件長度，避免長文只因字數多就占優勢。</p>
+<p>實務上可以提高標題或型號欄位的權重，也能加入點閱等行為訊號。若檢索詞和文件完全沒有字面重疊，再調欄位權重也很難救回這份文件。</p>
+</section>
+<section id="s4">
+<div class="kicker">04　向量與混合搜尋<a href="https://ihower.tw/presentation/retrieval.html#17" target="_blank" rel="noopener">投影片 17–21 ↗</a></div>
+<h2>如何同時找到正確型號和不同說法？</h2>
+<p>Embedding 模型把文字轉成向量。建索引時先算好文件片段的向量，查詢時再把問題轉成同一空間的向量，利用餘弦相似度找出意思接近的片段。「復電後續跑」可能因此命中「電力恢復時繼續執行」。</p>
+<p>混合搜尋保留兩路候選。BM25 與餘弦相似度的尺度不同，可以先正規化再加權，也可以用倒數排名融合（RRF）。下例每一路貢獻 <code>1 / (60 + 名次)</code>，未入榜貢獻 0，最後依總分排序。</p>
+<figure><figcaption>互動 01　同一個問題，三種排序 · 模擬資料</figcaption>
+<b>AX-7 斷電後，排程會自己恢復嗎？</b>
+<div class="switch" id="modes"><button>BM25</button><button>Embedding</button><button>混合搜尋</button></div>
+<div id="ranking" aria-live="polite"></div>
+<small>兩路各取前三名，名次為教學預設。混合榜由瀏覽器即時計算，長條以本榜最高分為基準。</small></figure>
+</section>
+<section id="s5">
+<div class="kicker">05　檢索品質評估<a href="https://ihower.tw/presentation/retrieval.html#22" target="_blank" rel="noopener">投影片 22–28 ↗</a></div>
+<h2>前五名有答案，和第一名就有答案，差多少？</h2>
+<p>準備一批問題，為每題標出相關文件，再固定只看前 K 筆。以下採文件為單位，各題先算分再取平均。若用段落評估，標註和計分也要一起改成段落。</p>
+<table><thead><tr><th>指標</th><th>每題怎麼算</th><th>想知道什麼</th></tr></thead><tbody>
+<tr><td>Recall</td><td>找回的相關數 ÷ 全部相關數</td><td>漏掉多少證據？</td></tr>
+<tr><td>Precision</td><td>找回的相關數 ÷ K</td><td>讀到多少雜訊？</td></tr>
+<tr><td>Hit Rate</td><td>至少命中一份得 1，否則 0</td><td>幾題有線索？</td></tr>
+<tr><td>MRR</td><td>首筆相關名次的倒數，未中得 0，再跨題平均</td><td>多快能看到第一份正解？</td></tr>
+</tbody></table>
+<figure><figcaption>互動 02　拉動 Top-K，觀察三題的平均分數 · 模擬資料</figcaption>
+<label for="k">Top-K <output id="kv"></output><input type="range" id="k" min="1" max="5" value="3"></label>
+<div id="hits"></div><small>✓ 相關　× 無關　淡色格在前 K 名之外。每題所有相關文件都列在五格中。</small>
+<div class="stats" id="metrics" aria-live="polite"></div></figure>
+<p>試著把 K 從 3 調到 5。第二題多找回一份文件，第三題才首次命中。平均召回率從 50% 升到 100%，精確率卻從 44.4% 降到 40%，因為新增的六筆結果中只有兩筆相關。若每題只有一份正解，Recall 和 Hit Rate 會一致，多份正解時就可能分開。</p>
+<aside><strong>講者評測｜投影片 25–26</strong>DRCD 與 TWSE 合併後有 1,651 份文件、5,081 題。這批問題和原文用字重疊度高，BM25 在 33 組比較中排名第 8。選型時要看自己的查詢分布。可從文件產生問題並保留來源 ID，再以真實問法與人工複核補足偏差。</aside>
+</section>
+<section id="s6">
+<div class="kicker">06　Small-to-Big<a href="https://ihower.tw/presentation/retrieval.html#29" target="_blank" rel="noopener">投影片 29–33 ↗</a></div>
+<h2>切小段方便找，回答時要讀多少？</h2>
+<p>Small-to-Big 將「拿來比對的範圍」和「回答所需的範圍」分開。短片段容易聚焦在特定問題，卻可能剛好切掉上一段的標題或下一段的例外。保留父文件 ID 和段落位置，命中後就可以向外展開。</p>
+<figure><figcaption>互動 03　點開命中的片段，看結論如何改變 · 虛構手冊</figcaption>
+<details id="manual"><summary>命中 § 4.2　電力恢復時，系統會繼續執行原排程。</summary>
+<p><b>AX-7 操作手冊 ／ 第四章　自動續行</b></p>
+<p>§ 4.1　只有管理員可以開啟此功能，出廠設定為關閉。</p>
+<p class="quote">§ 4.2　電力恢復時，系統會繼續執行原排程。</p>
+<p>§ 4.3　若停電期間已超過排程截止時間，系統會略過該次工作。</p>
+<aside><strong>補齊脈絡後的回答</strong>預設不會。事先開啟自動續行，且復電時尚未超過截止時間，才會恢復原排程。</aside></details></figure>
+<p>一問一答且內容完整的 FAQ 可以直接提供給模型。長手冊則可展開相鄰段落或整節，合併重複範圍，再檢查輸入長度。切段大小可用同一組問題比較召回率，並同時記錄展開後的 token 數。</p>
+</section>
+<section id="s7">
+<div class="kicker">07　二階段檢索<a href="https://ihower.tw/presentation/retrieval.html#34" target="_blank" rel="noopener">投影片 34–43 ↗</a></div>
+<h2>第一輪要找得廣，第二輪要排得準</h2>
+<p>向量搜尋可以事先算好文件向量。重排模型（Reranker）常用 Cross-Encoder，把問題和每份候選一起讀，能直接比較型號、動作和條件是否相符，但每一對都要花推論時間。</p>
+<figure><figcaption>圖解 03　二階段檢索 · 數量為示意</figcaption>
+<div class="flow"><span>整庫<br>20 萬份</span><i>→</i><span>混合搜尋<br>100 份</span><i>→</i><span class="human">重排<br>前 5 份</span><i>→</i><span>補上脈絡<br>交給 LLM</span></div>
+<p>若 B 手冊原本排第 18，重排有機會將它提前。若第一輪只取 10 份，第二輪就看不到 B。</p></figure>
+<p>講者的重排評測每題取 100 份候選，各組命中率接近約 97.28% 的候選上限，差異主要反映在 MRR@5。首份正解從第五名移到第一名，這題的倒數排名分數就從 0.2 提高到 1。</p>
+<aside><strong>講者經驗｜資料量與架構</strong>不到千筆時，可以先測全量重排。不到十萬筆時，可以先測逐筆向量比對。規模再擴大時，才考慮用近似最近鄰索引（ANN）換取速度。這些數字是試驗起點，仍要量測向量維度、併發、更新頻率和延遲。</aside>
+</section>
+<section id="s8">
+<div class="kicker">08　Agentic Search<a href="https://ihower.tw/presentation/retrieval.html#44" target="_blank" rel="noopener">投影片 44–54 ↗</a></div>
+<h2>搜完第一輪，下一個問題才浮現</h2>
+<p>固定的 RAG 流程事先決定搜尋步驟。Agentic Search 讓模型看過結果後，再決定是否改寫關鍵字、加上篩選條件、讀全文或停止。遇到比較題，第一輪常常只拿到一半的證據。</p>
+<figure><figcaption>互動 04　財報搜尋 · 公司與數字均為虛構</figcaption>
+<b>甲、乙兩家公司第二季的毛利率，誰比第一季改善更多？</b>
+<div class="switch" id="rounds"><button>1 拆題</button><button>2 初查</button><button>3 補查</button><button>4 比較</button></div>
+<ol id="trace" aria-live="polite">
+<li>拆成兩家公司的第一季與第二季，共四個欄位。先確認同年度、合併報表、單季口徑。</li>
+<li>甲公司為 30% 和 34%。乙公司第一季為 25%，另一份摘要只有上半年累計數字，第二季仍缺資料。</li>
+<li>改查「乙公司 第二季 單季 合併損益表」，讀到營收 200 萬、毛利 56 萬。單季毛利率為 56 ÷ 200 = 28%。</li>
+<li>甲增加 4 個百分點，乙增加 3 個百分點。甲多改善 1 個百分點。附上兩家公司對應的季報欄位後停止搜尋。</li></ol></figure>
+<table><thead><tr><th>方向</th><th>講者案例</th><th>取捨</th></tr></thead><tbody>
+<tr><td>速度優先</td><td>財報工具內由搜尋子代理負責多輪查找，主代理收到整理好的結果。</td><td>減少主模型往返，需保留來源供複查。</td></tr>
+<tr><td>品質優先</td><td>PDF 合約先以條號或語意找片段，再選頁閱讀表格與附註。</td><td>讀取更完整，增加工具呼叫與等待。</td></tr></tbody></table>
+<aside class="extra"><strong>延伸應用</strong>設定搜尋輪數和時間上限。若仍然只找到乙公司的半年數字，回答應指出缺少哪一季的資料，保留甲公司的已知結果。</aside>
+</section>
+<section id="s9">
+<div class="kicker">09　決策模型與信心校準<a href="https://ihower.tw/presentation/retrieval.html#55" target="_blank" rel="noopener">投影片 55–75 ↗</a></div>
+<h2>模型給出 0.8，程式可以直接採用嗎？</h2>
+<p>講者借用 System 1 與 System 2 說明分工。大量、固定格式的小判斷可以交給決策模型，複雜推理與文字說明再交給生成模型。以 Jev 的設計為例，同一份輸入可以同時回答是非題、選擇題和等級題。</p>
+<p>例如客服信件可以分別判斷「是否描述故障」、「屬於哪條產品線」、「急迫程度多高」。程式拿到各項結果後再套用分派規則，日後調整門檻也能重跑歷史樣本。</p>
+<aside><strong>共筆補充｜如何解讀信心校準</strong>把預測機率接近 0.8 的案例收集起來，若其中約八成真的成立，這個區間才算校準得好。單筆分數無法保證正確。更換資料來源後，也要用新樣本複查。</aside>
+<figure><figcaption>互動 05　客服信件是否自動分派到維修組？ · 模擬機率</figcaption>
+<label for="cut">門檻 <output id="cv"></output><input type="range" min="50" max="100" value="80" id="cut"></label>
+<div id="routes" aria-live="polite"></div>
+<small>分數達門檻就自動分派，其餘交給人工。調高門檻會增加待審量。要估算誤派率，還需要實際標註。</small></figure>
+</section>
+<section id="s10">
+<div class="kicker">10　RAG 各階段的決策<a href="https://ihower.tw/presentation/retrieval.html#76" target="_blank" rel="noopener">投影片 76–94 ↗</a></div>
+<h2>從建索引到回答後，哪一步值得多問一題？</h2>
+<p>傳統重排通常只看相關程度。決策模型還能分開問「文件提到 AX-7 嗎？」和「這一節足以回答復電行為嗎？」型錄可能通過第一題，操作手冊才同時通過兩題。</p>
+<table><thead><tr><th>階段</th><th>可提出的判斷</th><th>程式如何使用</th></tr></thead><tbody>
+<tr><td>建索引</td><td>這是規格表、操作手冊或維修紀錄？</td><td>儲存分類供篩選，低信心項目待確認。</td></tr>
+<tr><td>查詢</td><td>使用者在查型號還是描述狀況？</td><td>選擇精確、語意或混合搜尋。</td></tr>
+<tr><td>組合脈絡</td><td>哪段有直接答案？哪段補充適用條件？</td><td>排序後保留能改變結論的例外條款。</td></tr>
+<tr><td>生成後</td><td>「預設開啟」是否有原文支持？</td><td>若與手冊衝突，要求修正並記錄失敗案例。</td></tr>
+</tbody></table>
+<p>講者比較了逐份打分（Pointwise）、兩兩比較（Pairwise）與整批排序（Listwise）。他的評測採逐份判斷，可將各份候選平行處理。若將多項分數合併，應用同一批標註題驗證權重調整是否真的改善排名。</p>
+<aside class="extra"><strong>延伸應用｜哪些條件應交給程式？</strong>已知的租戶、文件權限、版本生效日期可以直接查資料庫。先限定可讀集合，再用模型判斷內容是否有用。相關性再高也不能越過權限限制。</aside>
+</section>
+<section id="s11">
+<div class="kicker">11　地端部署與成本<a href="https://ihower.tw/presentation/retrieval.html#95" target="_blank" rel="noopener">投影片 95–106 ↗</a></div>
+<h2>推論很快時，網路往返占了多少時間？</h2>
+<p>Embedding、Reranker 和決策模型都會大量讀入文字，輸出卻很短。講者特別看重讀入階段（prefill）的平行運算能力。當單次推論只花幾十毫秒，跨區連線的等待就可能比計算更久。</p>
+<figure><figcaption>圖解 04　多張 GPU 分攤獨立請求</figcaption>
+<div class="flow"><span>應用程式<br>單一端點</span><i>→</i><span class="human">Gateway<br>排隊與分派</span><i>→</i><span>GPU A · 批次 1<br>GPU B · 批次 2</span></div></figure>
+<p>講者以 16 GB 顯卡部署小模型及多卡分流為例，並以世界地圖示範大量獨立判斷。多卡能同時接更多工作，單一查詢的時間仍取決於模型、批次大小和排隊情形。顯存需求也隨權重精度與輸入長度改變。</p>
+<aside class="extra"><strong>延伸應用｜怎麼比較地端與雲端？</strong>重播同一批短查詢與長文件，在相同併發下記錄端到端 P95 延遲、每秒處理量和每千次成本。地端要納入設備、電力及維護費，雲端要納入網路延遲與用量費。</aside>
+</section>
+<section id="s12">
+<div class="kicker">12　實務導入與心得<a href="https://ihower.tw/presentation/retrieval.html#107" target="_blank" rel="noopener">投影片 107–109 ↗</a></div>
+<h2>回到既有系統，第一個實驗怎麼做？</h2>
+<p class="lead">我會先挑一批曾經答錯的問題，逐題指出應該讀哪份文件、哪一節，以及哪一句會改變答案。</p>
+<p>以下是編者將演講觀念套用到 ASP.NET Core 與 SQL Server 內部文件系統的做法。</p>
+<ol><li><b>建立基準。</b>從型號、口語描述、跨文件比較各取一批查詢，另加查無資料與無權限情境。保留現有搜尋的排名和耗時。</li>
+<li><b>建立可追溯的索引。</b>SQL Server 保存原文、版本、權限與段落關聯。索引記錄文件 ID、版本及段落位置，文件改版時更新索引。</li>
+<li><b>一次只改一項。</b>先測關鍵字，再加向量融合。候選召回足夠但首筆排名差，才加重排。若命中正確段落仍答錯，檢查上下文與引用。</li>
+<li><b>抽查實際輸出。</b>ASP.NET Core 在讀取原文時再次核對使用者權限與版本，對照回答中的每項主張。把錯誤案例加入下次回歸測試。</li></ol>
+<figure><figcaption>導入前自我檢查　<output id="count" aria-live="polite"></output></figcaption>
+<div id="checks"><label><input type="checkbox">每題都有預期來源，查無資料時也有預期行為。</label>
+<label><input type="checkbox">已比較關鍵字、向量和混合搜尋的結果。</label>
+<label><input type="checkbox">已分開追蹤候選召回率與重排後的 MRR。</label>
+<label><input type="checkbox">展開段落後保留條件、例外和文件版本。</label>
+<label><input type="checkbox">已測試跨租戶、撤銷權限和文件下架。</label>
+<label><input type="checkbox">多輪搜尋有停止條件，缺少證據時會明確說明。</label>
+<label><input type="checkbox">已用真實樣本檢查分流門檻、延遲與成本。</label></div>
+<button id="reset">重設清單</button></figure>
+</section>
+<footer><b>資料來源與整理說明</b>
+<p>依 ihower 張文鈿在 WebConf Taiwan 2026 的講義及場次共筆整理。章節頁碼連至線上投影片。手冊、財報與分流互動皆為編者設計的教學示例，未連接外部模型。評測數字採演講當時的資料。</p>
+<a href="https://ihower.tw/presentation/retrieval.html#1">講者投影片 ↗</a>
+<a href="https://hackmd.io/@webconf/S1trYGikXx/%2FIrF7il_1RUurHEKhDMtaiQ">HackMD 共筆 ↗</a>
+<a href="https://webconf.tw/agenda?speaker=ihower">官方議程 ↗</a>
+<a href="#top">回到頁首 ↑</a></footer>
+</main></div></div>
+<script>
+const byId=id=>document.getElementById(id);
+const jump=byId('jump'), links=[...document.querySelectorAll('nav a')];
+const chapters=[...document.querySelectorAll('section')];
+jump.onchange=()=>{
+  if(!jump.value)return;
+  if(location.hash==='#'+jump.value)byId(jump.value).scrollIntoView();
+  else location.hash=jump.value;
+};
+jump.add(new Option('章節目錄',''),0);
+function track(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const index=scrollY>=max-1?chapters.length-1:Math.max(0,chapters.findLastIndex(s=>s.getBoundingClientRect().top<=100));
+  byId('bar').style.width=Math.min(100,100*scrollY/(max||1))+'%';
+  jump.selectedIndex=chapters[0].getBoundingClientRect().top>100?0:index+1;
+  if(links[index].hasAttribute('aria-current'))return;
+  links.forEach(a=>a.removeAttribute('aria-current'));
+  const a=links[index],nav=a.parentElement;
+  a.setAttribute('aria-current','location');
+  if(a.offsetTop<nav.scrollTop || a.offsetTop+a.offsetHeight>nav.scrollTop+nav.clientHeight) nav.scrollTop=a.offsetTop-nav.clientHeight/2;
+}
+addEventListener('scroll',track,{passive:true});
+addEventListener('resize',track);
+track();
+byId('theme').onclick=event=>{
+  const dark=document.documentElement.classList.toggle('dark');
+  event.currentTarget.textContent=dark?'淺色模式':'深色模式';
+};
+byId('print').onclick=()=>window.print();
+function switches(id,initial,render){
+  const buttons=[...byId(id).querySelectorAll('button')];
+  function select(i){
+    buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+    render(i,buttons[i].textContent);
+  }
+  buttons.forEach((b,i)=>b.onclick=()=>select(i));
+  select(initial);
+}
+const docs=[
+  ['A　AX-7 型錄與排程規格',1,0],
+  ['B　AX-7 手冊 · 自動續行',2,2],
+  ['C　通用指南 · 斷電後恢復排程',0,1],
+  ['D　AX-7 排程匯出',3,0],
+  ['E　AX-8 復電後繼續工作',0,3]
+];
+switches('modes',2,(mode,title)=>{
+  const rr=r=>r?1/(60+r):0;
+  const rows=docs.map(([name,a,b])=>({
+    name,a,b,score:mode===2?rr(a)+rr(b):rr(mode===0?a:b)
+  })).filter(d=>d.score).sort((x,y)=>y.score-x.score);
+  byId('ranking').innerHTML='<b>'+title+' · '+['型號與用詞相符的型錄居首。','通用指南語意接近，未限定型號。','兩路都找到的 B 手冊升到第一。'][mode]+'</b>'+
+    rows.map(({name,a,b,score},i)=>`<div class="rank"><span>${i+1}. ${name}</span><small>${mode===2?'兩路名次 '+(a||'–')+' / '+(b||'–')+'　RRF '+score.toFixed(5):'第 '+(i+1)+' 名'}</small><i style="width:${100*score/rows[0].score}%"></i></div>`).join('');
+});
+const questions=[['復電',[1,1,1,0,0]],['匯出',[0,1,0,1,0]],['更新',[0,0,0,0,1]]];
+function metrics(){
+  const k=Number(byId('k').value), totals=[0,0,0,0];
+  byId('kv').value=k;
+  byId('hits').innerHTML=questions.map(([name,row])=>{
+    const top=row.slice(0,k), found=top.filter(Boolean).length, rank=top.indexOf(1)+1;
+    const scores=[found/row.filter(Boolean).length,found/k,Number(found>0),rank?1/rank:0];
+    scores.forEach((score,i)=>totals[i]+=score);
+    return '<div class="matrix">'+name+row.map((v,i)=>`<span class="${i>=k?'out':v?'yes':'no'}">${v?'✓':'×'}</span>`).join('')+'</div>';
+  }).join('');
+  byId('metrics').innerHTML=['Recall','Precision','Hit Rate','MRR'].map((name,i)=>{
+    const avg=totals[i]/questions.length;
+    return `<span>${name}@${k}<b>${i===3?avg.toFixed(3):(100*avg).toFixed(1)+'%'}</b></span>`;
+  }).join('');
+}
+byId('k').oninput=metrics;
+metrics();
+switches('rounds',0,i=>[...byId('trace').children].forEach((li,j)=>li.hidden=j>i));
+function route(){
+  const cut=Number(byId('cut').value);
+  byId('cv').value=cut+'%';
+  const cases=[['無法開機',97],['排程異常',80],['詢問保固',56]];
+  byId('routes').innerHTML=cases.map(([name,p])=>`<div class="rank"><span>${name} · ${p}%</span><b>${p>=cut?'自動分派':'人工審核'}</b><i style="width:${p}%;background:var(--${p>=cut?'green':'warm'})"></i></div>`).join('');
+}
+byId('cut').oninput=route;
+route();
+const checks=[...byId('checks').querySelectorAll('input')];
+function count(){byId('count').value=checks.filter(c=>c.checked).length+' / '+checks.length}
+byId('checks').onchange=count;
+byId('reset').onclick=()=>{checks.forEach(c=>c.checked=false);count()};
+count();
+let wasOpen;
+addEventListener('beforeprint',()=>{wasOpen=byId('manual').open;byId('manual').open=true});
+addEventListener('afterprint',()=>{byId('manual').open=wasOpen});
+</script>
+</body>
+</html>

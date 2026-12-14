@@ -1,6 +1,6 @@
 # WebConf Taiwan 2026｜AI Agent 議程筆記與跨場心得
 
-這裡收錄 WebConf Taiwan 2026（12 月 11、12 日）的 **7 場議程互動筆記、1 篇跨場心得與 3 份講者投影片**。筆記與心得以繁體中文撰寫，搭配圖解、互動示範與實務檢查清單。
+這裡收錄 WebConf Taiwan 2026（12 月 11、12 日）的 **8 場議程互動筆記、1 篇跨場心得與 3 份講者投影片**。筆記與心得以繁體中文撰寫，搭配圖解、互動示範與實務檢查清單。
 
 ## 建議從這篇開始閱讀
 
@@ -17,6 +17,7 @@
 | --- | --- | --- |
 | 如何讓鍵盤使用者、螢幕閱讀器與 AI 辨識收藏按鈕？ | 蔡承軒 · [Web a11y: For Humans, and Now AI](./webconf-2026-web-a11y.html) | [場次共筆](https://hackmd.io/@webconf/S1trYGikXx/%2FuLNFpgV5Qoabek_Kiq0dwg) |
 | 工作怎麼拆，才能讓另一位 Agent 獨立找出盲點？ | 古古 · [一個 AI 不夠，那就再來幾個：Subagent 的分工與協作](./webconf-2026-gugu-subagent.html) | [場次共筆](https://hackmd.io/@webconf/S1trYGikXx/%2FW1xDaGM6SiOI2cbUkdJTlQ) |
+| 搜尋有命中，為什麼 AI 還是答錯？ | ihower 張文鈿 · [AI 時代的檢索工程：從搜尋、重排到決策](./webconf-2026-ihower-retrieval.html) | [線上投影片 · 109 頁](https://ihower.tw/presentation/retrieval.html#1) |
 | 三位顧問只有兩位完成，畫面該顯示哪些結果？ | Summer Tang · [從畫資料到畫過程：Agentic AI 如何改寫前端](./webconf-2026-agentic-ai-frontend.html) | [PDF · 20 頁](./how-agentic-ai-rewrites-frontend.pdf) |
 | Agent 提出退款後，怎麼讓使用者確認或拒絕？ | PJCHENder 陳柏融 · [AI 都會寫程式了，前端還剩下什麼？從串接 Agent 看前端的新戰場](./webconf-2026-pjchender-agent.html) | [場次共筆](https://hackmd.io/@webconf/S1trYGikXx/%2FskWnpXILT3201qLNHUaezg) |
 | 產品 UI、內建 Agent 和外部 Agent 如何遵守同一套權限規則？ | Ian 陳葵懋 · [當 Agent 成為另一個 User：AI 時代的產品架構重構](./webconf-2026-ian-agent-as-user.html) | [PDF · 42 頁](./當%20Agent%20成為另一個%20User：AI%20時代的產品架構重構.pdf) |
@@ -30,6 +31,7 @@
 | 網頁無障礙（Web Accessibility） | [無障礙樹](./webconf-2026-web-a11y.html#s4) · [鍵盤操作](./webconf-2026-web-a11y.html#s5) · [ARIA 使用原則](./webconf-2026-web-a11y.html#s6) |
 | Browser Agent | [透過瀏覽器操作網站](./webconf-2026-agentic-ai-insights.html#browser-agent) · [判斷收藏狀態](./webconf-2026-agentic-ai-insights.html#accessibility) |
 | Subagent | [任務拆分](./webconf-2026-gugu-subagent.html#s10) · [獨立審查](./webconf-2026-gugu-subagent.html#s8) · [交叉驗證提示詞](./webconf-2026-gugu-subagent.html#s11) |
+| 檢索工程（RAG） | [混合搜尋](./webconf-2026-ihower-retrieval.html#s4) · [檢索品質評估](./webconf-2026-ihower-retrieval.html#s5) · [決策模型](./webconf-2026-ihower-retrieval.html#s9) |
 | SSE | [串流事件設計](./webconf-2026-agentic-ai-insights.html#s3) · [區分完成、斷線與主動停止](./webconf-2026-agentic-ai-frontend.html#s6) |
 | MCP | [從任務設計工具](./webconf-2026-ian-agent-as-user.html#s6) · [MCP 與 SSE 的分工](./webconf-2026-agentic-ai-insights.html#s5) |
 | 工具呼叫（Tool Calling） | [三種工具執行方式](./webconf-2026-pjchender-agent.html#s11) · [退款前的人工確認](./webconf-2026-pjchender-agent.html#s10) |
@@ -49,11 +51,11 @@ cd webconf
 
 每篇都把樣式、圖解和 JavaScript 放在同一份 HTML，無需安裝套件、啟動伺服器或設定 API 金鑰。正文與互動範例可離線使用，外部共筆、照片與講者網站則需要網路。
 
-- **查閱投影片**　請保留三份 PDF 的原檔名，並與 HTML 放在同一層。Summer、Ian 和艦長篇的章節頁碼會連到對應投影片。Bo Yi Wu 篇的頁碼連到線上簡報。若閱讀器未自動跳頁，可依連結標示手動翻頁。
-- **快速複習**　七篇議程筆記都從「三分鐘掌握重點」開始。筆記與跨場心得都可用章節目錄跳讀、切換深色模式，或用「列印」開啟瀏覽器的列印預覽。
+- **查閱投影片**　請保留三份 PDF 的原檔名，並與 HTML 放在同一層。Summer、Ian 和艦長篇的章節頁碼會連到對應投影片。Bo Yi Wu 與 ihower 篇的頁碼連到線上簡報。若閱讀器未自動跳頁，可依連結標示手動翻頁。
+- **快速複習**　八篇議程筆記都從「三分鐘掌握重點」開始。筆記與跨場心得都可用章節目錄跳讀、切換深色模式，或用「列印」開啟瀏覽器的列印預覽。
 - **自我檢查**　各篇文末都有可勾選、計數與重設的清單。頁面沒有永久儲存勾選進度的功能。
 
-## 六個值得動手試的案例
+## 七個值得動手試的案例
 
 ### 用鍵盤收藏議程
 
@@ -62,6 +64,10 @@ cd webconf
 ### 讓 Subagent 找出反例
 
 在古古的[程式碼審查示範](./webconf-2026-gugu-subagent.html#s8)依序切換「撰寫、審查、修正、驗證」，看看審查者提出的反例如何變成測試。接著到[提示詞範本](./webconf-2026-gugu-subagent.html#s11)，複製三方辯論、獨立 Code Review、平行調查或交叉驗證的指令，換成自己的任務。最後用[六項檢查清單](./webconf-2026-gugu-subagent.html#s12)確認分工是否清楚。
+
+### 找到答案需要的證據
+
+在 ihower 篇的[混合搜尋](./webconf-2026-ihower-retrieval.html#s4)比較型錄與手冊的名次，再到[檢索指標計算器](./webconf-2026-ihower-retrieval.html#s5)把 Top-K 從 3 調到 5，觀察召回率和精確率如何變化。最後展開[手冊原文](./webconf-2026-ihower-retrieval.html#s6)，看看哪兩個條件會改變回答。
 
 ### 看懂部分失敗與中途停止
 
@@ -81,7 +87,7 @@ cd webconf
 
 ## 來源與示範範圍
 
-各篇頁尾列出整理依據與延伸閱讀。Bo Yi Wu 篇依講者文章、線上投影片與 HackMD 共筆整理。Summer 篇可對照講者逐字稿與投影片，艦長篇依公開版投影片和 HackMD 共筆整理，Ian 篇可對照講者分享的簡報。蔡承軒、古古與 PJCHENder 三篇以官方議程和 HackMD 共筆為主，PJCHENder 篇另附現場投影片照片連結。
+各篇頁尾列出整理依據與延伸閱讀。ihower 篇依官方議程、線上投影片與 HackMD 共筆整理。Bo Yi Wu 篇依講者文章、線上投影片與 HackMD 共筆整理。Summer 篇可對照講者逐字稿與投影片，艦長篇依公開版投影片和 HackMD 共筆整理，Ian 篇可對照講者分享的簡報。蔡承軒、古古與 PJCHENder 三篇以官方議程和 HackMD 共筆為主，PJCHENder 篇另附現場投影片照片連結。
 
 跨場心得以四篇議程筆記為基礎，整體架構圖、收藏互動、事件範例與 ASP.NET Core 導入路線均為編者延伸整理。
 
